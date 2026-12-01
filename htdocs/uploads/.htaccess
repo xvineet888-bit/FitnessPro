@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "(?i)^(?!user_[0-9]+\.(jpg|jpeg|png|gif)$|default\.png$).*">
+Require all denied
+</FilesMatch>

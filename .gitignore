@@ -1,0 +1,23 @@
+# Private credentials
+fitnesspro-secrets.php
+.env
+.env.*
+
+# User uploads
+htdocs/uploads/*
+!htdocs/uploads/.htaccess
+
+# Database backups
+*.sql
+*.sql.gz
+
+# Archives and backups
+*.zip
+*.bak
+*.backup
+
+# Logs
+*.log
+
+# Editor settings
+.vscode/
