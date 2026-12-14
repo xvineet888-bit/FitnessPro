@@ -196,7 +196,7 @@ function isLive($last_seen) {
             <?php while($row = mysqli_fetch_assoc($conversations)): 
                 $is_unread = ($row['is_read'] == 0 && $row['sender_id'] != $user_id);
                 $is_active = isLive($row['last_seen']);
-                $pic = "uploads/" . ($row['profile_pic'] && $row['profile_pic'] !== 'default.png' ? $row['profile_pic'] : 'default.png');
+                $pic = "avatar.php?file=" . ($row['profile_pic'] && $row['profile_pic'] !== 'default.png' ? $row['profile_pic'] : 'default.png');
                 $is_mine = ($row['sender_id'] == $user_id);
             ?>
                 <!-- LINKED TO NEXUS_SYNC.PHP TO BYPASS 403 FILTERS -->

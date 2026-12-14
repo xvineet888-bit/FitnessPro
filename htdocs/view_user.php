@@ -130,7 +130,7 @@ $meal_count = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total F
         <a href="admin.php" class="back-btn"><i class="fa-solid fa-arrow-left"></i> RETURN TO MEMBERS</a>
 
         <div class="profile-header">
-            <img src="uploads/<?php echo ($user['profile_pic'] && $user['profile_pic'] !== 'default.png') ? $user['profile_pic'] : 'default.png'; ?>" 
+            <img src="avatar.php?file=<?php echo ($user['profile_pic'] && $user['profile_pic'] !== 'default.png') ? $user['profile_pic'] : 'default.png'; ?>" 
                  class="profile-pic" 
                  onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'">
             <div>

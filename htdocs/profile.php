@@ -12,56 +12,55 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
-$user_id = $_SESSION['user_id'];
+$user_id = (int) $_SESSION['user_id'];
 $message = "";
 
-// --- HANDLE SUBMISSION ---
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $age = (int)$_POST['age'];
-    $gender = mysqli_real_escape_string($conn, $_POST['gender']);
-    $height = (float)$_POST['height'];
-    $goal = mysqli_real_escape_string($conn, $_POST['goal']);
-
-    // 1. Handle Text Data
-    $sql_update = "UPDATE users SET age='$age', gender='$gender', height='$height', goal='$goal' WHERE id='$user_id'";
-    mysqli_query($conn, $sql_update);
-    $message = "Profile updated!";
-
-    // 2. Handle Image Upload
-    if (isset($_FILES['avatar']) && $_FILES['avatar']['error'] == 0) {
-        $target_dir = "uploads/";
-        // Ensure folder exists
-        if (!is_dir($target_dir)) { mkdir($target_dir, 0755, true); }
-
-        $file_ext = strtolower(pathinfo($_FILES["avatar"]["name"], PATHINFO_EXTENSION));
-        $allowed = ['jpg', 'jpeg', 'png', 'gif'];
-
-        if (in_array($file_ext, $allowed, true) && $_FILES['avatar']['size'] <= 5 * 1024 * 1024 && (@getimagesize($_FILES['avatar']['tmp_name'])[2] ?? 0) === ['jpg'=>IMAGETYPE_JPEG,'jpeg'=>IMAGETYPE_JPEG,'png'=>IMAGETYPE_PNG,'gif'=>IMAGETYPE_GIF][$file_ext]) {
-            // Rename file to user_ID.ext (e.g., user_5.jpg) to prevent duplicates
-            $new_filename = "user_" . $user_id . "." . $file_ext;
-            $target_file = $target_dir . $new_filename;
-
-            if (move_uploaded_file($_FILES["avatar"]["tmp_name"], $target_file)) {
-                $sql_pic = "UPDATE users SET profile_pic='$new_filename' WHERE id='$user_id'";
-                mysqli_query($conn, $sql_pic);
-                $message .= " Photo uploaded!";
-            } else {
-                $message .= " Failed to move file.";
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!hash_equals($_SESSION['csrf_token'], (string)($_POST['csrf_token'] ?? ''))) {
+        $message = 'Invalid session or upload too large. Please try again.';
+    } else {
+        try {
+            $age = (int)($_POST['age'] ?? 0);
+            $gender = (string)($_POST['gender'] ?? '');
+            $height = (float)($_POST['height'] ?? 0);
+            $goal = (string)($_POST['goal'] ?? '');
+            $stmt = $conn->prepare('UPDATE users SET age=?, gender=?, height=?, goal=? WHERE id=?');
+            $stmt->bind_param('isdsi', $age, $gender, $height, $goal, $user_id);
+            if (!$stmt->execute()) throw new RuntimeException('Profile update failed.');
+            $stmt->close();
+            $message = 'Profile updated!';
+            $file = $_FILES['avatar'] ?? null;
+            if ($file && $file['error'] !== UPLOAD_ERR_NO_FILE) {
+                if ($file['error'] !== UPLOAD_ERR_OK) throw new RuntimeException('Photo upload failed (code ' . (int)$file['error'] . '). Try a smaller image.');
+                $types = [IMAGETYPE_JPEG => 'jpg', IMAGETYPE_PNG => 'png', IMAGETYPE_GIF => 'gif'];
+                $info = @getimagesize($file['tmp_name']);
+                if (!$info || !isset($types[$info[2]]) || $file['size'] > 5 * 1024 * 1024) throw new RuntimeException('Use a valid JPG, PNG or GIF under 5 MB.');
+                $filename = 'user_' . $user_id . '_' . bin2hex(random_bytes(8)) . '.' . $types[$info[2]];
+                $dir = __DIR__ . '/uploads/';
+                $path = $dir . $filename;
+                if (!is_dir($dir) || !move_uploaded_file($file['tmp_name'], $path)) throw new RuntimeException('Could not save photo on server.');
+                try {
+                    $stmt = $conn->prepare('UPDATE users SET profile_pic=? WHERE id=?');
+                    $stmt->bind_param('si', $filename, $user_id);
+                    if (!$stmt->execute()) throw new RuntimeException('Could not update photo in database.');
+                    $stmt->close();
+                } catch (Throwable $e) {
+                    @unlink($path);
+                    throw new RuntimeException('Could not update photo in database.');
+                }
+                $message .= ' Photo uploaded!';
             }
-        } else {
-            $message .= " Invalid file type. Use JPG/PNG.";
+        } catch (Throwable $e) {
+            $message .= ' ' . ($e instanceof RuntimeException ? $e->getMessage() : 'Unable to save changes. Please try again.');
         }
     }
 }
 
-// --- FETCH DATA ---
-$sql_fetch = "SELECT * FROM users WHERE id='$user_id'";
-$result = mysqli_query($conn, $sql_fetch);
+$result = mysqli_query($conn, "SELECT * FROM users WHERE id=$user_id");
 $user = mysqli_fetch_assoc($result);
-
-// Determine Profile Pic
-$pic_path = "uploads/" . ($user['profile_pic'] ? $user['profile_pic'] : 'default.png');
-if (!file_exists($pic_path)) { $pic_path = "https://via.placeholder.com/150"; } // Fallback
+$filename = basename((string)($user['profile_pic'] ?? ''));
+if ($filename === '' || !is_file(__DIR__ . '/uploads/' . $filename)) $filename = 'default.png';
+$pic_path = 'avatar.php?file=' . rawurlencode($filename);
 ?>
 
 <!DOCTYPE html>
@@ -112,16 +111,16 @@ if (!file_exists($pic_path)) { $pic_path = "https://via.placeholder.com/150"; } 
             <h2>Edit Profile</h2>
         </div>
 
-        <?php if($message): ?><div class="message"><?php echo $message; ?></div><?php endif; ?>
+        <?php if($message): ?><div class="message"><?php echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8'); ?></div><?php endif; ?>
 
         <form method="post" enctype="multipart/form-data">
 <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8'); ?>">
             
             <!-- Image Upload -->
             <div class="avatar-wrapper">
-                <img src="<?php echo $pic_path; ?>" class="current-avatar">
+                <img src="<?php echo htmlspecialchars($pic_path, ENT_QUOTES, 'UTF-8'); ?>" class="current-avatar">
                 <label for="file-input" class="upload-icon"><i class="fa-solid fa-camera"></i></label>
-                <input id="file-input" type="file" name="avatar" accept="image/*" onchange="document.querySelector('.current-avatar').src = window.URL.createObjectURL(this.files[0])">
+                <input id="file-input" type="file" name="avatar" accept="image/jpeg,image/png,image/gif" onchange="if(this.files.length) document.querySelector('.current-avatar').src = window.URL.createObjectURL(this.files[0])">
             </div>
 
             <label>Full Name / Username</label>

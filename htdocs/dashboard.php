@@ -131,7 +131,7 @@ if (tableExists($conn, 'messages')) {
     $unread_res = mysqli_query($conn, "SELECT COUNT(*) as unread FROM messages WHERE receiver_id = '$user_id' AND is_read = 0");
     $unread_count = mysqli_fetch_assoc($unread_res)['unread'] ?? 0;
 }
-$pic_path = "uploads/" . ($user_data['profile_pic'] ? $user_data['profile_pic'] : 'default.png');
+$pic_path = "avatar.php?file=" . ($user_data['profile_pic'] ? $user_data['profile_pic'] : 'default.png');
 
 // --- MAINTENANCE GUARD ---
 if ($is_maintenance == '1' && $role !== 'admin') {

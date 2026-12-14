@@ -235,14 +235,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['admin_action'])) {
                 if (!mysqli_stmt_execute($d2)) throw new Exception("Execute d2 failed");
                 mysqli_stmt_close($d2);
 
+                // Remove dependent InnoDB records before deleting the member.
+                foreach (['nutrition_log', 'sleep_log', 'water_log', 'weight_log'] as $table) {
+                    $stmt = mysqli_prepare($conn, "DELETE FROM `$table` WHERE user_id = ?");
+                    if (!$stmt) throw new Exception("Dependent record preparation failed");
+                    mysqli_stmt_bind_param($stmt, "i", $tid);
+                    if (!mysqli_stmt_execute($stmt)) {
+                        mysqli_stmt_close($stmt);
+                        throw new Exception("Dependent record deletion failed");
+                    }
+                    mysqli_stmt_close($stmt);
+                }
+
                 $d3 = mysqli_prepare($conn, "DELETE FROM users WHERE id = ?");
                 if (!$d3) throw new Exception("Prepare d3 failed");
                 mysqli_stmt_bind_param($d3, "i", $tid);
                 if (!mysqli_stmt_execute($d3)) throw new Exception("Execute d3 failed");
+                if (mysqli_stmt_affected_rows($d3) !== 1) throw new Exception("Member not found");
                 mysqli_stmt_close($d3);
 
                 // Commit Transaction FIRST
-                mysqli_commit($conn);
+                if (!mysqli_commit($conn)) throw new Exception("Commit failed");
 
                 // FIX ISSUE 1: Delete physical files ONLY AFTER successful DB commit
                 foreach ($files_to_delete as $file_path) {
@@ -256,6 +269,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['admin_action'])) {
                 exit();
             } catch (Exception $e) {
                 mysqli_rollback($conn);
+                error_log("FitnessPro member deletion failed: " . $e->getMessage());
                 header("Location: admin.php?error=delete_failed");
                 exit();
             }
@@ -635,7 +649,9 @@ if ($stmt_all) {
                         if ($_GET['error'] === 'last_admin') echo "Action Denied: System requires at least one active administrator.";
                         elseif ($_GET['error'] === 'self_action') echo "Action Denied: You cannot modify rank or delete your current session account.";
                         elseif ($_GET['error'] === 'sys_fail') echo "Database Warning: One or more system settings failed to save.";
-                        else echo "Operation failed. Security check triggered.";
+                        elseif ($_GET['error'] === 'delete_failed') echo "Member deletion failed. Database changes were rolled back.";
+                        elseif ($_GET['error'] === 'csrf') echo "Security token expired. Reload the page and try again.";
+                        else echo "Operation failed.";
                     ?>
                 </div>
             <?php endif; ?>
@@ -688,7 +704,7 @@ if ($stmt_all) {
                                     $is_online = ($diff_seconds < 60);
 
                                     $raw_pic = basename($u['profile_pic'] ?? '');
-                                    $pic = "uploads/" . (!empty($raw_pic) && $raw_pic !== 'default.png' ? $raw_pic : 'default.png');
+                                    $pic = "avatar.php?file=" . (!empty($raw_pic) && $raw_pic !== 'default.png' ? $raw_pic : 'default.png');
                                     
                                     $today_date = date('Y-m-d');
                                     $seen_date = date('Y-m-d', $last_seen_ts);

@@ -195,7 +195,7 @@ $db_error = mysqli_error($conn);
         <?php if($community_res && mysqli_num_rows($community_res) > 0): ?>
             <?php while($post = mysqli_fetch_assoc($community_res)): 
                 $img_url = "media.php?id=" . (int)$post['id'];
-                $avatar_path = ($post['profile_pic'] && $post['profile_pic'] !== 'default.png') ? "uploads/" . $post['profile_pic'] : 'https://cdn-icons-png.flaticon.com/512/149/149071.png';
+                $avatar_path = ($post['profile_pic'] && $post['profile_pic'] !== 'default.png') ? "avatar.php?file=" . $post['profile_pic'] : 'https://cdn-icons-png.flaticon.com/512/149/149071.png';
             ?>
             <div class="post-card">
                 <!-- Poster Header -->

@@ -230,7 +230,7 @@ $workout_count = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as tota
 
     <!-- PROFILE HEADER -->
     <header class="profile-header">
-        <img src="uploads/<?php echo ($athlete['profile_pic'] && $athlete['profile_pic'] !== 'default.png' ? $athlete['profile_pic'] : 'default.png'); ?>" 
+        <img src="avatar.php?file=<?php echo ($athlete['profile_pic'] && $athlete['profile_pic'] !== 'default.png' ? $athlete['profile_pic'] : 'default.png'); ?>" 
              class="avatar-main" onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'">
         <div class="athlete-details">
             <span class="athlete-status"><?php echo htmlspecialchars($athlete['goal'] ?: 'General Fitness'); ?></span>

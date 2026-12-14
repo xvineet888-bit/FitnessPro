@@ -205,7 +205,7 @@ function isLive($ts) { return (strtotime($ts) > strtotime("-3 minutes")); }
 <body class="fp-cinema fp-nexus_sync">
     <div class="header">
         <a href="inbox.php" style="color:white; text-decoration:none; padding: 5px;"><i class="fa-solid fa-chevron-left"></i></a>
-        <img src="uploads/<?php echo ($target['profile_pic'] ? $target['profile_pic'] : 'default.png'); ?>" class="t-pic" onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'">
+        <img src="avatar.php?file=<?php echo ($target['profile_pic'] ? $target['profile_pic'] : 'default.png'); ?>" class="t-pic" onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'">
         <div style="flex:1;">
             <div style="font-weight:700; font-size: 0.95rem;"><?php echo htmlspecialchars($target['username']); ?></div>
             <div style="font-size:0.6rem; color:<?php echo isLive($target['last_seen']) ? '#2ecc71' : '#64748b'; ?>; text-transform:uppercase; font-weight:900; letter-spacing: 0.5px;">

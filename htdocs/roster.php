@@ -323,7 +323,7 @@ function isOnline($last_seen) {
         <?php if (mysqli_num_rows($result) > 0): ?>
             <?php while($athlete = mysqli_fetch_assoc($result)): 
                 $pic_file = ($athlete['profile_pic'] && $athlete['profile_pic'] !== 'default.png') ? $athlete['profile_pic'] : 'default.png';
-                $pic = "uploads/" . $pic_file;
+                $pic = "avatar.php?file=" . $pic_file;
                 $online = isOnline($athlete['last_seen']);
             ?>
             <div class="athlete-card">

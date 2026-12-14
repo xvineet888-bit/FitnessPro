@@ -228,7 +228,7 @@ $res_active = mysqli_query($conn, $sql_active);
                 $rank = 1;
                 if ($res_streaks && mysqli_num_rows($res_streaks) > 0) {
                     while($row = mysqli_fetch_assoc($res_streaks)): 
-                        $pic = "uploads/" . ($row['profile_pic'] && $row['profile_pic'] !== 'default.png' ? $row['profile_pic'] : 'default.png');
+                        $pic = "avatar.php?file=" . ($row['profile_pic'] && $row['profile_pic'] !== 'default.png' ? $row['profile_pic'] : 'default.png');
                 ?>
                     <div class="user-row">
                         <div class="rank-num">#<?php echo $rank++; ?></div>
@@ -256,7 +256,7 @@ $res_active = mysqli_query($conn, $sql_active);
                 $rank = 1;
                 if ($res_active && mysqli_num_rows($res_active) > 0) {
                     while($row = mysqli_fetch_assoc($res_active)): 
-                        $pic = "uploads/" . ($row['profile_pic'] && $row['profile_pic'] !== 'default.png' ? $row['profile_pic'] : 'default.png');
+                        $pic = "avatar.php?file=" . ($row['profile_pic'] && $row['profile_pic'] !== 'default.png' ? $row['profile_pic'] : 'default.png');
                 ?>
                     <div class="user-row">
                         <div class="rank-num">#<?php echo $rank++; ?></div>
