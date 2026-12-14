@@ -459,15 +459,15 @@ if ($stmt_all) {
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
     <style>
         :root { 
-            --brand: #00f0ff; 
-            --brand-glow: rgba(0, 240, 255, 0.4);
+            --brand: #b9f34b; 
+            --brand-glow: rgba(185,243,75, 0.4);
             --danger: #ff4757;
-            --accent: #00f0ff;
-            --bg: #030712; 
-            --card: rgba(17, 24, 39, 0.95); 
-            --border: rgba(255, 255, 255, 0.08); 
+            --accent: #b9f34b;
+            --bg: #101210; 
+            --card: rgba(27,32,27, 0.95); 
+            --border: rgba(255,255,255, 0.08); 
             --text-main: #f8fafc;
-            --text-dim: #64748b;
+            --text-dim: #9ca89b;
             --success: #2ed573; 
         }
 
@@ -480,7 +480,7 @@ if ($stmt_all) {
         .logo-area span { color: var(--brand); text-shadow: 0 0 10px var(--brand-glow); }
         #clock { font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: var(--accent); font-weight: 700; background: rgba(0,0,0,0.5); padding: 6px 15px; border-radius: 12px; border: 1px solid var(--border); }
         .exit-btn { color: white; text-decoration: none; font-size: 0.75rem; font-weight: 900; padding: 10px 20px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); transition: 0.3s; text-transform: uppercase; }
-        .exit-btn:hover { background: var(--danger); border-color: var(--danger); box-shadow: 0 0 20px rgba(255, 71, 87, 0.4); }
+        .exit-btn:hover { background: var(--danger); border-color: var(--danger); box-shadow: 0 0 20px rgba(255,71,87, 0.4); }
 
         .card { background: var(--card); border-radius: 25px; padding: 25px; border: 1px solid var(--border); margin-bottom: 20px; backdrop-filter: blur(20px); }
         .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; color: var(--text-dim); text-transform: uppercase; font-size: 0.7rem; font-weight: 900; letter-spacing: 2px; }
@@ -490,7 +490,7 @@ if ($stmt_all) {
         .audit-timeline::-webkit-scrollbar { width: 4px; }
         .audit-timeline::-webkit-scrollbar-thumb { background: var(--brand); border-radius: 10px; }
         .log-entry { position: relative; margin-bottom: 15px; }
-        .log-entry::before { content: ""; position: absolute; left: -16px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: #0f172a; border: 2px solid var(--text-dim); }
+        .log-entry::before { content: ""; position: absolute; left: -16px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: #151815; border: 2px solid var(--text-dim); }
         .type-BAN::before, .type-DELETE_USER::before { border-color: var(--danger); background: var(--danger); }
         .type-PROMOTE::before { border-color: var(--brand); background: var(--brand); }
         .log-content { background: rgba(0,0,0,0.4); padding: 12px; border-radius: 15px; }
@@ -510,7 +510,7 @@ if ($stmt_all) {
         .btn-push { width: 100%; padding: 15px; background: var(--brand); color: #000; border: none; border-radius: 15px; font-weight: 900; cursor: pointer; text-transform: uppercase; font-size: 0.8rem; transition: 0.3s; }
         .btn-push:hover { background: white; transform: translateY(-3px); box-shadow: 0 5px 15px var(--brand-glow); }
 
-        .table-card { background: var(--card); border-radius: 30px; padding: 25px; border: 1px solid var(--border); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); overflow: hidden; }
+        .table-card { background: var(--card); border-radius: 30px; padding: 25px; border: 1px solid var(--border); box-shadow: 0 20px 50px rgba(0,0,0, 0.5); overflow: hidden; }
         .table-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px; }
         .filter-group { display: flex; gap: 8px; }
         .filter-btn { text-decoration: none; padding: 10px 18px; border-radius: 12px; background: rgba(255,255,255,0.05); color: var(--text-dim); font-size: 0.7rem; font-weight: 900; border: 1px solid var(--border); transition: 0.3s; text-transform: uppercase; }
@@ -524,14 +524,14 @@ if ($stmt_all) {
         table { width: 100%; border-collapse: collapse; min-width: 800px; }
         th { text-align: left; padding: 20px 15px; font-size: 0.65rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 2px; border-bottom: 2px solid var(--border); }
         td { padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.03); vertical-align: middle; transition: 0.3s; }
-        tr:hover td { background: rgba(255, 255, 255, 0.02); }
+        tr:hover td { background: rgba(255,255,255, 0.02); }
         
         .user-identity { display: flex; align-items: center; gap: 12px; }
         .user-avatar { width: 45px; height: 45px; border-radius: 12px; object-fit: cover; border: 2px solid var(--border); background: #000; }
         .user-name { font-weight: 800; font-size: 1rem; color: white; display: block; }
         .status-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 15px; border-radius: 50px; font-size: 0.6rem; font-weight: 900; text-transform: uppercase; }
-        .online-pill { background: rgba(46, 213, 115, 0.1); color: var(--success); border: 1px solid rgba(46, 213, 115, 0.3); }
-        .offline-pill { background: rgba(255, 255, 255, 0.05); color: var(--text-dim); border: 1px solid var(--border); }
+        .online-pill { background: rgba(46,213,115, 0.1); color: var(--success); border: 1px solid rgba(46,213,115, 0.3); }
+        .offline-pill { background: rgba(255,255,255, 0.05); color: var(--text-dim); border: 1px solid var(--border); }
         .status-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
 
         .action-tray { display: flex; gap: 8px; justify-content: flex-end; }
@@ -546,13 +546,16 @@ if ($stmt_all) {
         .page-info { font-size: 0.75rem; color: var(--text-dim); font-weight: 700; }
 
         .banner-alert { padding: 15px 20px; border-radius: 15px; margin-bottom: 20px; font-weight: bold; font-size: 0.85rem; display: flex; align-items: center; gap: 10px; }
-        .banner-success { background: rgba(46, 213, 115, 0.15); border: 1px solid var(--success); color: var(--success); }
-        .banner-error { background: rgba(255, 71, 87, 0.15); border: 1px solid var(--danger); color: var(--danger); }
+        .banner-success { background: rgba(46,213,115, 0.15); border: 1px solid var(--success); color: var(--success); }
+        .banner-error { background: rgba(255,71,87, 0.15); border: 1px solid var(--danger); color: var(--danger); }
 
         @media (max-width: 1100px) { .layout-wrapper { grid-template-columns: 1fr; } }
     </style>
+<link rel="stylesheet" href="premium-athletic.css">
+
+<link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body>
+<body class="fp-cinema fp-admin">
 
     <div class="layout-wrapper">
         <header class="top-bar">

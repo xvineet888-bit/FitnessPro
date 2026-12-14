@@ -97,12 +97,12 @@ $res_recent = mysqli_query($conn, $sql_recent);
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-        body { margin: 0; background: #0f172a; color: white; display: flex; justify-content: center; padding: 40px 20px; min-height: 100vh; }
+        body { margin: 0; background: #151815; color: white; display: flex; justify-content: center; padding: 40px 20px; min-height: 100vh; }
         .container { width: 100%; max-width: 800px; }
 
         .glass-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255,255,255, 0.03);
+            border: 1px solid rgba(255,255,255, 0.1);
             border-radius: 30px;
             padding: 30px;
             backdrop-filter: blur(15px);
@@ -112,15 +112,15 @@ $res_recent = mysqli_query($conn, $sql_recent);
         }
 
         h1 { font-size: 1.8rem; margin: 0; color: #3498db; text-transform: uppercase; letter-spacing: 1px; }
-        .subtitle { color: #94a3b8; font-size: 0.85rem; margin-bottom: 25px; }
+        .subtitle { color: #a9b3a8; font-size: 0.85rem; margin-bottom: 25px; }
 
         /* --- BOTTLE ANIMATION --- */
         .bottle-wrapper { display: flex; flex-direction: column; align-items: center; margin-bottom: 20px; }
         .bottle-container {
             width: 100px;
             height: 180px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 3px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255,255,255, 0.05);
+            border: 3px solid rgba(255,255,255, 0.2);
             border-radius: 0 0 25px 25px;
             position: relative;
             overflow: hidden;
@@ -149,12 +149,12 @@ $res_recent = mysqli_query($conn, $sql_recent);
         @keyframes wave { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
         .current-val { font-size: 3rem; font-weight: 800; display: block; line-height: 1; margin-top: 15px; }
-        .goal-val { color: #64748b; font-size: 0.9rem; font-weight: bold; }
+        .goal-val { color: #9ca89b; font-size: 0.9rem; font-weight: bold; }
 
         /* --- BUTTONS --- */
         .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
         .btn-water {
-            background: rgba(52, 152, 219, 0.1);
+            background: rgba(52,152,219, 0.1);
             border: 1px solid #3498db;
             color: white;
             padding: 12px;
@@ -184,13 +184,13 @@ $res_recent = mysqli_query($conn, $sql_recent);
 
         /* --- HISTORY TABLE --- */
         .history-table { width: 100%; border-collapse: collapse; margin-top: 10px; text-align: left; }
-        .history-table th { font-size: 0.7rem; color: #64748b; text-transform: uppercase; padding: 10px; border-bottom: 1px solid #334155; }
+        .history-table th { font-size: 0.7rem; color: #9ca89b; text-transform: uppercase; padding: 10px; border-bottom: 1px solid #394239; }
         .history-table td { padding: 12px 10px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.9rem; }
         .btn-del { color: #e74c3c; cursor: pointer; transition: 0.2s; opacity: 0.6; }
         .btn-del:hover { opacity: 1; transform: scale(1.1); }
 
         .chart-container { height: 200px; margin-top: 10px; }
-        .back-link { display: block; text-align: center; margin-top: 30px; color: #64748b; text-decoration: none; font-size: 0.9rem; }
+        .back-link { display: block; text-align: center; margin-top: 30px; color: #9ca89b; text-decoration: none; font-size: 0.9rem; }
         .back-link:hover { color: white; }
 
         /* TOAST */
@@ -211,8 +211,11 @@ $res_recent = mysqli_query($conn, $sql_recent);
         }
         @keyframes slideDown { 0%, 100% { top: -60px; opacity: 0; } 10%, 90% { top: 20px; opacity: 1; } }
     </style>
+<link rel="stylesheet" href="premium-athletic.css">
+
+<link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body>
+<body class="fp-cinema fp-workspace fp-water_log"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="dashboard.php">Home</a><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="msg-toast"><?php echo $message; ?></div>
 

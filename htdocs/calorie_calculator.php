@@ -71,9 +71,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['save_goal'])) {
     <style>
         :root { 
             --brand: #f1c40f; 
-            --bg: #030712; 
-            --card: rgba(255, 255, 255, 0.05); 
-            --border: rgba(255, 255, 255, 0.1);
+            --bg: #101210; 
+            --card: rgba(255,255,255, 0.05); 
+            --border: rgba(255,255,255, 0.1);
             --danger: #ff4757;
             --success: #2ecc71;
         }
@@ -101,7 +101,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['save_goal'])) {
             border-radius: 24px; 
             padding: 30px 20px; 
             backdrop-filter: blur(15px); 
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); 
+            box-shadow: 0 25px 50px -12px rgba(0,0,0, 0.5); 
             margin-bottom: 40px;
         }
 
@@ -115,12 +115,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['save_goal'])) {
             margin-bottom: 20px; 
         }
         
-        .nav-link { color: #94a3b8; text-decoration: none; font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; gap: 6px; }
-        .exit-btn { background: rgba(255, 71, 87, 0.1); color: var(--danger); padding: 8px 15px; border-radius: 10px; border: 1px solid rgba(255, 71, 87, 0.2); text-decoration: none; font-size: 0.8rem; font-weight: 800; }
+        .nav-link { color: #a9b3a8; text-decoration: none; font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+        .exit-btn { background: rgba(255,71,87, 0.1); color: var(--danger); padding: 8px 15px; border-radius: 10px; border: 1px solid rgba(255,71,87, 0.2); text-decoration: none; font-size: 0.8rem; font-weight: 800; }
 
         .header { text-align: center; margin-bottom: 30px; }
         .header h1 { color: var(--brand); margin: 0; font-size: 1.8rem; text-transform: uppercase; letter-spacing: -0.5px; }
-        .header p { color: #64748b; font-size: 0.85rem; margin-top: 5px; }
+        .header p { color: #9ca89b; font-size: 0.85rem; margin-top: 5px; }
 
         /* FORM SCALING */
         form { display: flex; flex-direction: column; gap: 15px; }
@@ -136,8 +136,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['save_goal'])) {
         input, select { 
             width: 100%; 
             padding: 14px; 
-            background: rgba(0, 0, 0, 0.4); 
-            border: 1px solid #334155; 
+            background: rgba(0,0,0, 0.4); 
+            border: 1px solid #394239; 
             border-radius: 12px; 
             color: white; 
             font-size: 16px; /* 16px is required to stop iOS Auto-Zoom */
@@ -163,7 +163,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['save_goal'])) {
 
         /* RESULTS BOX */
         .result-box { 
-            background: rgba(241, 196, 15, 0.05); 
+            background: rgba(241,196,15, 0.05); 
             border: 1px solid var(--brand); 
             border-radius: 20px; 
             padding: 25px 15px; 
@@ -174,7 +174,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['save_goal'])) {
         @keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
 
         .tdee-val { font-size: 3rem; font-weight: 900; color: var(--brand); line-height: 1; }
-        .tdee-lbl { color: #64748b; font-size: 0.7rem; text-transform: uppercase; font-weight: 800; margin-top: 5px; letter-spacing: 1.5px; }
+        .tdee-lbl { color: #9ca89b; font-size: 0.7rem; text-transform: uppercase; font-weight: 800; margin-top: 5px; letter-spacing: 1.5px; }
 
         /* GOAL BUTTONS - Responsive Grid */
         .goal-grid { 
@@ -190,19 +190,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['save_goal'])) {
             padding: 15px 10px; 
             border-radius: 12px; 
             cursor: pointer; 
-            border: 1px solid #334155; 
+            border: 1px solid #394239; 
             color: white; 
             transition: 0.2s;
             display: flex;
             flex-direction: column;
             gap: 4px;
         }
-        .goal-card span { font-size: 0.75rem; font-weight: 600; color: #94a3b8; }
+        .goal-card span { font-size: 0.75rem; font-weight: 600; color: #a9b3a8; }
         .goal-card b { font-size: 1.1rem; color: var(--brand); }
-        .goal-card:active { border-color: var(--brand); background: rgba(241, 196, 15, 0.1); transform: scale(0.96); }
+        .goal-card:active { border-color: var(--brand); background: rgba(241,196,15, 0.1); transform: scale(0.96); }
 
         .success-toast { 
-            background: rgba(46, 204, 113, 0.1); 
+            background: rgba(46,204,113, 0.1); 
             border: 1px solid var(--success); 
             color: var(--success); 
             padding: 12px; 
@@ -217,14 +217,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['save_goal'])) {
             margin-top: auto; 
             padding: 20px 0 40px; 
             text-align: center; 
-            color: #475569; 
+            color: #879486; 
             font-size: 0.75rem; 
             line-height: 1.4;
             max-width: 500px;
         }
     </style>
+<link rel="stylesheet" href="premium-athletic.css">
+
+<link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body>
+<body class="fp-cinema fp-workspace fp-calorie_calculator"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="dashboard.php">Home</a><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="nav-bar">
         <a href="nutrition_log.php" class="nav-link"><i class="fa-solid fa-utensils"></i> Back</a>

@@ -13,7 +13,7 @@
         
         body {
             margin: 0;
-            background: #0f172a; /* Dark Slate */
+            background: #151815; /* Dark Slate */
             color: white;
             padding-bottom: 50px;
         }
@@ -43,19 +43,19 @@
         .tab-container {
             display: flex;
             justify-content: center;
-            background: #1e293b;
+            background: #202520;
             position: sticky;
             top: 0;
             z-index: 100;
             box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-            border-bottom: 1px solid #334155;
+            border-bottom: 1px solid #394239;
         }
 
         .tab-btn {
             padding: 20px 40px;
             background: transparent;
             border: none;
-            color: #94a3b8;
+            color: #a9b3a8;
             font-size: 1.1rem;
             font-weight: bold;
             cursor: pointer;
@@ -71,7 +71,7 @@
         }
 
         .tab-btn:hover { color: white; background: rgba(255,255,255,0.05); }
-        .tab-btn.active { color: #f39c12; border-bottom: 3px solid #f39c12; background: rgba(243, 156, 18, 0.05); }
+        .tab-btn.active { color: #f39c12; border-bottom: 3px solid #f39c12; background: rgba(243,156,18, 0.05); }
 
         /* --- SPLIT SELECTOR --- */
         .split-selector {
@@ -85,8 +85,8 @@
 
         .split-btn {
             padding: 12px 25px;
-            background: #1e293b;
-            border: 1px solid #475569;
+            background: #202520;
+            border: 1px solid #879486;
             color: #cbd5e1;
             border-radius: 30px;
             cursor: pointer;
@@ -102,7 +102,7 @@
         }
 
         .split-btn:hover { border-color: #f39c12; color: white; }
-        .split-btn.active-split { background: #f39c12; color: #0f172a; border-color: #f39c12; box-shadow: 0 0 15px rgba(243, 156, 18, 0.4); }
+        .split-btn.active-split { background: #f39c12; color: #151815; border-color: #f39c12; box-shadow: 0 0 15px rgba(243,156,18, 0.4); }
 
         /* --- CONTENT WRAPPER --- */
         .content-area {
@@ -138,17 +138,17 @@
 
         /* --- ACCORDION & CARDS --- */
         .day-card {
-            background: #1e293b;
+            background: #202520;
             margin-bottom: 20px;
             border-radius: 12px;
             overflow: hidden;
-            border: 1px solid #334155;
+            border: 1px solid #394239;
             box-shadow: 0 4px 6px rgba(0,0,0,0.2);
         }
 
         .day-header {
             padding: 25px;
-            background: linear-gradient(to right, #334155, #1e293b);
+            background: linear-gradient(to right, #394239, #202520);
             cursor: pointer;
             display: flex;
             justify-content: space-between;
@@ -159,7 +159,7 @@
         }
         @media (max-width: 480px) { .day-header { padding: 18px; font-size: 1.1rem; } }
 
-        .day-header:hover { background: #475569; padding-left: 30px; }
+        .day-header:hover { background: #879486; padding-left: 30px; }
         .day-header span { color: #f39c12; font-size: 0.8em; }
 
         .day-content { padding: 0; display: none; }
@@ -170,9 +170,9 @@
             display: grid;
             grid-template-columns: 120px 1fr auto;
             gap: 25px;
-            background: #0f172a;
+            background: #151815;
             padding: 20px;
-            border-bottom: 1px solid #334155;
+            border-bottom: 1px solid #394239;
             align-items: center;
         }
         
@@ -198,7 +198,7 @@
         }
 
         .exercise-item:last-child { border-bottom: none; }
-        .exercise-item:hover { background: #152036; }
+        .exercise-item:hover { background: #202520; }
 
         .ex-img {
             width: 100%;
@@ -206,22 +206,22 @@
             background: #000;
             border-radius: 8px;
             object-fit: cover;
-            border: 1px solid #334155;
+            border: 1px solid #394239;
         }
 
         .ex-details h3 { margin: 0 0 8px 0; font-size: 1.2rem; color: white; display: flex; align-items: center; gap: 10px; }
-        .ex-details p { margin: 0; color: #94a3b8; font-size: 0.95rem; line-height: 1.4; }
+        .ex-details p { margin: 0; color: #a9b3a8; font-size: 0.95rem; line-height: 1.4; }
         
         .sets-badge {
             display: inline-block;
-            background: rgba(243, 156, 18, 0.1);
+            background: rgba(243,156,18, 0.1);
             color: #f39c12;
             padding: 4px 10px;
             border-radius: 4px;
             font-weight: bold;
             font-size: 0.9rem;
             margin-top: 10px;
-            border: 1px solid rgba(243, 156, 18, 0.3);
+            border: 1px solid rgba(243,156,18, 0.3);
         }
 
         .tag { font-size: 0.7em; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; font-weight: bold; }
@@ -244,11 +244,11 @@
             transition: 0.3s;
             border: 1px solid #c0392b;
         }
-        .video-btn:hover { background: #c0392b; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3); }
+        .video-btn:hover { background: #c0392b; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(231,76,60, 0.3); }
 
         /* --- NUTRITION --- */
         .meal-card {
-            background: #1e293b;
+            background: #202520;
             border-radius: 15px;
             padding: 30px;
             margin-bottom: 30px;
@@ -260,12 +260,12 @@
         .meal-title { font-size: 1.6rem; color: #2ecc71; margin-bottom: 20px; font-weight: bold; }
         @media (max-width: 480px) { .meal-title { font-size: 1.3rem; } }
 
-        .food-option { background: rgba(0,0,0,0.2); padding: 15px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #334155; }
+        .food-option { background: rgba(0,0,0,0.2); padding: 15px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #394239; }
         .food-option strong { display: block; margin-bottom: 5px; color: white; font-size: 1.1rem; }
-        .food-option span { color: #94a3b8; font-size: 0.95rem; }
+        .food-option span { color: #a9b3a8; font-size: 0.95rem; }
 
-        .back-btn { display: inline-block; margin-top: 40px; padding: 15px 30px; background: #334155; color: white; text-decoration: none; border-radius: 30px; font-weight: bold; margin-bottom: 40px; transition: 0.3s; border: 1px solid #475569; }
-        .back-btn:hover { background: #f39c12; color: #0f172a; border-color: #f39c12; }
+        .back-btn { display: inline-block; margin-top: 40px; padding: 15px 30px; background: #394239; color: white; text-decoration: none; border-radius: 30px; font-weight: bold; margin-bottom: 40px; transition: 0.3s; border: 1px solid #879486; }
+        .back-btn:hover { background: #f39c12; color: #151815; border-color: #f39c12; }
         
         .center-btn-container { text-align: center; } 
                          
@@ -275,8 +275,11 @@
                          
 
     </style>
+<link rel="stylesheet" href="premium-athletic.css">
+
+<link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body>
+<body class="fp-cinema fp-workspace fp-muscle_gain"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="dashboard.php">Home</a><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="hero">
         <h1>Muscle <span>Gain</span></h1>

@@ -36,11 +36,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <style>
         :root {
             --brand: #e74c3c;
-            --brand-glow: rgba(231, 76, 60, 0.3);
-            --bg: #030712;
-            --card: rgba(17, 24, 39, 0.8);
-            --border: rgba(255, 255, 255, 0.08);
-            --text-dim: #94a3b8;
+            --brand-glow: rgba(231,76,60, 0.3);
+            --bg: #101210;
+            --card: rgba(27,32,27, 0.8);
+            --border: rgba(255,255,255, 0.08);
+            --text-dim: #a9b3a8;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Segoe UI', sans-serif; }
@@ -49,8 +49,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             background: var(--bg); 
             color: white; 
             min-height: 100vh;
-            background-image: radial-gradient(circle at 0% 0%, rgba(231, 76, 60, 0.05) 0%, transparent 50%),
-                              radial-gradient(circle at 100% 100%, rgba(0, 240, 255, 0.05) 0%, transparent 50%);
+            background-image: radial-gradient(circle at 0% 0%, rgba(231,76,60, 0.05) 0%, transparent 50%),
+                              radial-gradient(circle at 100% 100%, rgba(185,243,75, 0.05) 0%, transparent 50%);
             padding: 40px 20px;
         }
 
@@ -60,7 +60,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         .nav-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; padding: 0 10px; }
         .nav-link { color: var(--text-dim); text-decoration: none; font-size: 0.85rem; font-weight: 700; display: flex; align-items: center; gap: 8px; transition: 0.3s; }
         .nav-link:hover { color: var(--brand); }
-        .exit-btn { background: rgba(231, 76, 60, 0.1); color: var(--brand); padding: 8px 18px; border-radius: 12px; border: 1px solid rgba(231, 76, 60, 0.2); text-decoration: none; font-size: 0.85rem; font-weight: 800; transition: 0.3s; }
+        .exit-btn { background: rgba(231,76,60, 0.1); color: var(--brand); padding: 8px 18px; border-radius: 12px; border: 1px solid rgba(231,76,60, 0.2); text-decoration: none; font-size: 0.85rem; font-weight: 800; transition: 0.3s; }
         .exit-btn:hover { background: var(--brand); color: white; border-color: var(--brand); transform: translateY(-2px); }
 
         /* HEADER */
@@ -97,8 +97,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             transition: 0.3s;
             outline: none;
         }
-        input:focus, select:focus { border-color: var(--brand); box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.1); }
-        option { background: #0f172a; }
+        input:focus, select:focus { border-color: var(--brand); box-shadow: 0 0 0 4px rgba(231,76,60, 0.1); }
+        option { background: #151815; }
 
         .btn-calc {
             width: 100%;
@@ -122,7 +122,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         .result-stats {
             text-align: center;
             padding: 30px;
-            background: rgba(231, 76, 60, 0.05);
+            background: rgba(231,76,60, 0.05);
             border: 1px solid var(--brand);
             border-radius: 20px;
             margin-top: 35px;
@@ -138,7 +138,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         .table-title { font-size: 1rem; font-weight: 800; text-transform: uppercase; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
         
         .p-table { width: 100%; border-collapse: collapse; }
-        .p-table th { text-align: left; font-size: 0.65rem; color: #4b5563; text-transform: uppercase; font-weight: 900; border-bottom: 1px solid var(--border); padding: 12px 10px; }
+        .p-table th { text-align: left; font-size: 0.65rem; color: #929e91; text-transform: uppercase; font-weight: 900; border-bottom: 1px solid var(--border); padding: 12px 10px; }
         .p-table td { padding: 15px 10px; border-bottom: 1px solid rgba(255,255,255,0.02); font-size: 0.95rem; }
         
         .p-val { font-weight: 800; color: var(--brand); }
@@ -148,8 +148,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         .back-link { display: block; text-align: center; margin-top: 50px; color: var(--text-dim); text-decoration: none; font-weight: 800; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
         .back-link:hover { color: white; }
     </style>
+<link rel="stylesheet" href="premium-athletic.css">
+
+<link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body>
+<body class="fp-cinema fp-workspace fp-onerepmax"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="dashboard.php">Home</a><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="container">
         <div class="nav-bar">

@@ -52,13 +52,13 @@ function isOnline($last_seen) {
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
     <style>
         :root { 
-            --brand: #00f0ff; 
-            --brand-glow: rgba(0, 240, 255, 0.4);
-            --bg: #030712; 
-            --card: rgba(17, 24, 39, 0.85); 
-            --border: rgba(255, 255, 255, 0.08); 
+            --brand: #b9f34b; 
+            --brand-glow: rgba(185,243,75, 0.4);
+            --bg: #101210; 
+            --card: rgba(27,32,27, 0.85); 
+            --border: rgba(255,255,255, 0.08); 
             --text-main: #f8fafc;
-            --text-dim: #64748b;
+            --text-dim: #9ca89b;
             --success: #2ed573;
         }
 
@@ -69,8 +69,8 @@ function isOnline($last_seen) {
             color: var(--text-main); 
             min-height: 100vh;
             background-image: 
-                radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.05) 0%, transparent 50%),
-                radial-gradient(circle at 0% 100%, rgba(112, 0, 255, 0.03) 0%, transparent 40%);
+                radial-gradient(circle at 50% 0%, rgba(185,243,75, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 0% 100%, rgba(121,169,45, 0.03) 0%, transparent 40%);
             padding-bottom: 50px;
         }
 
@@ -157,7 +157,7 @@ function isOnline($last_seen) {
         .athlete-card:hover { 
             transform: translateY(-10px); 
             border-color: var(--brand); 
-            box-shadow: 0 15px 35px rgba(0, 240, 255, 0.2); 
+            box-shadow: 0 15px 35px rgba(185,243,75, 0.2); 
             background: rgba(255,255,255,0.03);
         }
 
@@ -174,10 +174,10 @@ function isOnline($last_seen) {
             color: var(--success); 
             text-transform: uppercase; 
             letter-spacing: 1px;
-            background: rgba(46, 213, 115, 0.08);
+            background: rgba(46,213,115, 0.08);
             padding: 3px 8px;
             border-radius: 20px;
-            border: 1px solid rgba(46, 213, 115, 0.2);
+            border: 1px solid rgba(46,213,115, 0.2);
         }
         .dot { 
             width: 6px; 
@@ -291,8 +291,11 @@ function isOnline($last_seen) {
             .stat-val { font-size: 0.85rem; }
         }
     </style>
+<link rel="stylesheet" href="premium-athletic.css">
+
+<link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body>
+<body class="fp-cinema fp-workspace fp-roster"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="dashboard.php">Home</a><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
 <div class="container">
     <a href="dashboard.php" class="nav-back"><i class="fa-solid fa-chevron-left"></i>Hub</a>

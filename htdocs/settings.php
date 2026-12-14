@@ -117,12 +117,12 @@ if (isset($_POST['delete_account'])) {
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
 
     <style>
-        :root { --brand: #00f0ff; --danger: #e74c3c; --bg: #0f172a; --card: rgba(255, 255, 255, 0.05); }
+        :root { --brand: #b9f34b; --danger: #e74c3c; --bg: #151815; --card: rgba(255,255,255, 0.05); }
         * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif; }
         
         body { 
             margin: 0; min-height: 100vh; 
-            background: linear-gradient(135deg, #0f172a, #1e293b); 
+            background: linear-gradient(135deg, #151815, #202520); 
             color: white; display: flex; flex-direction: column; align-items: center; 
             padding: 20px 15px 50px 15px; 
         }
@@ -131,11 +131,11 @@ if (isset($_POST['delete_account'])) {
 
         .header { text-align: center; margin-bottom: 35px; }
         .header h1 { color: var(--brand); margin: 0; font-size: 2.2rem; text-transform: uppercase; letter-spacing: -1px; }
-        .header p { color: #94a3b8; font-size: 0.9rem; margin-top: 5px; }
+        .header p { color: #a9b3a8; font-size: 0.9rem; margin-top: 5px; }
 
         .card {
             background: var(--card);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255,255,255, 0.1);
             border-radius: 20px;
             padding: 25px;
             margin-bottom: 25px;
@@ -151,7 +151,7 @@ if (isset($_POST['delete_account'])) {
             width: 100%;
             padding: 14px;
             background: rgba(0,0,0,0.3);
-            border: 1px solid #334155;
+            border: 1px solid #394239;
             border-radius: 12px;
             color: white;
             font-size: 16px; /* FIXED: 16px prevents iOS zoom on focus */
@@ -177,52 +177,55 @@ if (isset($_POST['delete_account'])) {
             letter-spacing: 1px;
         }
 
-        .btn-blue { background: var(--brand); color: #0f172a; }
+        .btn-blue { background: var(--brand); color: #151815; }
         .btn-blue:active { transform: scale(0.98); background: white; }
 
-        .btn-green { background: #2ecc71; color: #0f172a; }
+        .btn-green { background: #2ecc71; color: #151815; }
         .btn-green:active { transform: scale(0.98); background: white; }
 
-        .btn-red { background: rgba(231, 76, 60, 0.1); color: var(--danger); border: 1px solid var(--danger); margin-top: 10px; }
+        .btn-red { background: rgba(231,76,60, 0.1); color: var(--danger); border: 1px solid var(--danger); margin-top: 10px; }
         .btn-red:active { background: var(--danger); color: white; }
         
         .delete-actions { display: flex; justify-content: space-between; gap: 10px; }
         @media (max-width: 480px) { .delete-actions { flex-direction: column; } }
 
-        .btn-cancel { background: #334155; color: white; flex: 1; }
+        .btn-cancel { background: #394239; color: white; flex: 1; }
         .btn-confirm { background: var(--danger); color: white; flex: 1; }
 
         .alert { padding: 15px; border-radius: 12px; margin-bottom: 20px; text-align: center; font-weight: bold; font-size: 0.9rem; }
-        .alert-success { background: rgba(46, 204, 113, 0.15); border: 1px solid #2ecc71; color: #2ecc71; }
-        .alert-error { background: rgba(231, 76, 60, 0.15); border: 1px solid var(--danger); color: var(--danger); }
+        .alert-success { background: rgba(46,204,113, 0.15); border: 1px solid #2ecc71; color: #2ecc71; }
+        .alert-error { background: rgba(231,76,60, 0.15); border: 1px solid var(--danger); color: var(--danger); }
 
-        .back-link { display: block; text-align: center; color: #94a3b8; text-decoration: none; margin-top: 25px; font-weight: 800; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+        .back-link { display: block; text-align: center; color: #a9b3a8; text-decoration: none; margin-top: 25px; font-weight: 800; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
         .back-link:hover { color: white; }
 
         .format-selector { display: flex; gap: 10px; margin-bottom: 15px; }
         .radio-label {
             flex: 1;
             background: rgba(255,255,255,0.03);
-            border: 1px solid #334155;
+            border: 1px solid #394239;
             padding: 12px;
             border-radius: 12px;
             text-align: center;
             cursor: pointer;
             transition: 0.3s;
-            color: #94a3b8;
+            color: #a9b3a8;
             font-size: 0.85rem;
             font-weight: 700;
         }
         
         input[type="radio"] { display: none; }
         input[type="radio"]:checked + .radio-label {
-            background: rgba(0, 240, 255, 0.15);
+            background: rgba(185,243,75, 0.15);
             border-color: var(--brand);
             color: var(--brand);
         }
     </style>
+<link rel="stylesheet" href="premium-athletic.css">
+
+<link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body>
+<body class="fp-cinema fp-workspace fp-settings"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="dashboard.php">Home</a><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="container">
         <div class="header">

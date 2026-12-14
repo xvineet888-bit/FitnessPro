@@ -38,12 +38,12 @@ $res_active = mysqli_query($conn, $sql_active);
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
     <style>
         :root { 
-            --brand: #00f0ff; 
-            --brand-glow: rgba(0, 240, 255, 0.4);
-            --bg: #030712; 
-            --card: rgba(17, 24, 39, 0.8); 
-            --border: rgba(255, 255, 255, 0.08); 
-            --text-dim: #64748b;
+            --brand: #b9f34b; 
+            --brand-glow: rgba(185,243,75, 0.4);
+            --bg: #101210; 
+            --card: rgba(27,32,27, 0.8); 
+            --border: rgba(255,255,255, 0.08); 
+            --text-dim: #9ca89b;
             --streak-color: #e74c3c;
             --gold: #f1c40f;
             --silver: #e0e0e0;
@@ -57,8 +57,8 @@ $res_active = mysqli_query($conn, $sql_active);
             color: white; 
             min-height: 100vh;
             background-image: 
-                radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.05) 0%, transparent 50%),
-                radial-gradient(circle at 100% 100%, rgba(112, 0, 255, 0.05) 0%, transparent 50%);
+                radial-gradient(circle at 50% 0%, rgba(185,243,75, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(121,169,45, 0.05) 0%, transparent 50%);
             padding: 40px 20px;
             overflow-x: hidden;
         }
@@ -68,7 +68,7 @@ $res_active = mysqli_query($conn, $sql_active);
         /* --- HEADER --- */
         .header { text-align: center; margin-bottom: 60px; }
         .header h1 { font-size: 3rem; font-weight: 900; text-transform: uppercase; letter-spacing: -2px; margin: 0; }
-        .header h1 span { color: #f1c40f; text-shadow: 0 0 20px rgba(241, 196, 15, 0.3); }
+        .header h1 span { color: #f1c40f; text-shadow: 0 0 20px rgba(241,196,15, 0.3); }
         .header p { color: var(--text-dim); font-size: 1.1rem; margin-top: 10px; font-weight: 500; }
 
         /* --- LEADERBOARD GRID --- */
@@ -118,8 +118,8 @@ $res_active = mysqli_query($conn, $sql_active);
         
         .user-row:hover { 
             transform: translateX(8px) scale(1.02); 
-            background: rgba(255, 255, 255, 0.07);
-            border-color: rgba(255, 255, 255, 0.15);
+            background: rgba(255,255,255, 0.07);
+            border-color: rgba(255,255,255, 0.15);
             box-shadow: 0 10px 30px rgba(0,0,0,0.4);
         }
 
@@ -175,7 +175,7 @@ $res_active = mysqli_query($conn, $sql_active);
             text-align: center;
             margin-top: 50px;
             padding: 15px 35px;
-            background: #334155;
+            background: #394239;
             color: white;
             text-decoration: none;
             border-radius: 40px;
@@ -190,7 +190,7 @@ $res_active = mysqli_query($conn, $sql_active);
         }
         .back-btn:hover { 
             background: var(--brand); 
-            color: #0f172a; 
+            color: #151815; 
             transform: translateY(-3px);
             box-shadow: 0 10px 20px var(--brand-glow);
         }
@@ -204,8 +204,11 @@ $res_active = mysqli_query($conn, $sql_active);
             .stat-val { font-size: 0.8rem; }
         }
     </style>
+<link rel="stylesheet" href="premium-athletic.css">
+
+<link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body>
+<body class="fp-cinema fp-workspace fp-leaderboard"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="dashboard.php">Home</a><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="container">
         <div class="header">

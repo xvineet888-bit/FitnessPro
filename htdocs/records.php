@@ -35,12 +35,12 @@ $result = mysqli_query($conn, $sql);
     <style>
         :root { 
             --brand: #f1c40f; 
-            --brand-glow: rgba(241, 196, 15, 0.4);
-            --bg: #030712; 
-            --card: rgba(17, 24, 39, 0.85); 
-            --border: rgba(255, 255, 255, 0.08); 
+            --brand-glow: rgba(241,196,15, 0.4);
+            --bg: #101210; 
+            --card: rgba(27,32,27, 0.85); 
+            --border: rgba(255,255,255, 0.08); 
             --text-main: #f8fafc;
-            --text-dim: #64748b;
+            --text-dim: #9ca89b;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
@@ -50,8 +50,8 @@ $result = mysqli_query($conn, $sql);
             color: var(--text-main); 
             min-height: 100vh;
             background-image: 
-                radial-gradient(circle at 50% 0%, rgba(241, 196, 15, 0.05) 0%, transparent 50%),
-                radial-gradient(circle at 100% 100%, rgba(0, 240, 255, 0.03) 0%, transparent 50%);
+                radial-gradient(circle at 50% 0%, rgba(241,196,15, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(185,243,75, 0.03) 0%, transparent 50%);
             padding: 40px 20px;
             overflow-x: hidden;
         }
@@ -87,7 +87,7 @@ $result = mysqli_query($conn, $sql);
         .pr-card:hover {
             transform: translateY(-8px);
             border-color: var(--brand);
-            box-shadow: 0 20px 40px rgba(241, 196, 15, 0.15);
+            box-shadow: 0 20px 40px rgba(241,196,15, 0.15);
         }
 
         /* Decorative Background Icon */
@@ -96,7 +96,7 @@ $result = mysqli_query($conn, $sql);
             top: -15px;
             right: -15px;
             font-size: 6rem;
-            color: rgba(255, 255, 255, 0.02);
+            color: rgba(255,255,255, 0.02);
             transform: rotate(15deg);
             pointer-events: none;
             z-index: 0;
@@ -190,8 +190,11 @@ $result = mysqli_query($conn, $sql);
             .pr-card { padding: 30px 20px; }
         }
     </style>
+<link rel="stylesheet" href="premium-athletic.css">
+
+<link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body>
+<body class="fp-cinema fp-workspace fp-records"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="dashboard.php">Home</a><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="container">
         <div class="header">

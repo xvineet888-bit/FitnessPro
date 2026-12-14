@@ -2,16 +2,21 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Privacy Policy | FitnessPro</title>
     <style>
-        body { font-family: 'Segoe UI', sans-serif; background: #0f172a; color: white; padding: 50px; line-height: 1.6; }
-        .container { max-width: 800px; margin: 0 auto; background: #1e293b; padding: 40px; border-radius: 20px; }
-        h1 { color: #00d2ff; }
+        body { font-family: 'Segoe UI', sans-serif; background: #151815; color: white; padding: 50px; line-height: 1.6; }
+        .container { max-width: 800px; margin: 0 auto; background: #202520; padding: 40px; border-radius: 20px; }
+        h1 { color: #b9f34b; }
         h2 { color: #3498db; margin-top: 30px; }
-        a { color: #00d2ff; text-decoration: none; }
+        a { color: #b9f34b; text-decoration: none; }
     </style>
+<link rel="stylesheet" href="premium-athletic.css">
+
+<link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body>
+<body class="fp-cinema fp-privacy">
+    <nav class="fp-public-nav" aria-label="Public navigation"><a class="fp-brand" href="index.php">FITNESS<span>PRO</span></a><a href="index.php">Back to home</a></nav>
     <div class="container">
         <h1>Privacy Policy</h1>
         <p>Last Updated: <?php echo date('M d, Y'); ?></p>

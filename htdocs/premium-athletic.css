@@ -1,0 +1,14 @@
+/* FitnessPro Premium Athletic | shared presentation layer */
+:root { color-scheme: dark; --fp-accent:#b9f34b; --fp-bg:#101210; --fp-panel:#1b201b; --fp-line:#394239; --fp-muted:#a9b3a8; }
+body { background-color:var(--fp-bg); font-family:Inter, system-ui, -apple-system, sans-serif; }
+body, input, select, textarea, button { -webkit-font-smoothing:antialiased; }
+:is(.glass-card,.tool-card,.feature-card,.login-card,.register-card,.card,.table-card,.macro-target-card,.tactical-sync-card,.ai-box) { border-radius:16px; box-shadow:0 8px 24px rgba(0,0,0,.18); backdrop-filter:none; }
+:is(.navbar,.top-bar) { backdrop-filter:blur(12px); }
+:is(.logo,.logo-area) span { text-shadow:none; }
+:is(.btn-primary,.btn-push,.level-badge) { box-shadow:none; }
+:is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea) { border-radius:10px; }
+:is(a,button,input,select,textarea):focus-visible { outline:2px solid var(--fp-accent); outline-offset:3px; }
+button, a { -webkit-tap-highlight-color:transparent; }
+::selection { background:#b9f34b; color:#101210; }
+@media(max-width:600px) { .glass-card,.card,.table-card,.ai-box { padding:18px; } .nav-inner { padding-inline:12px; } .nav-right { gap:8px; } .container { min-width:0; } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; } }

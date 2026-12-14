@@ -61,13 +61,13 @@ $workout_count = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as tota
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
     <style>
         :root { 
-            --brand: #00f0ff; 
-            --brand-glow: rgba(0, 240, 255, 0.4);
-            --bg: #030712; 
-            --card: rgba(17, 24, 39, 0.85); 
-            --border: rgba(255, 255, 255, 0.08); 
+            --brand: #b9f34b; 
+            --brand-glow: rgba(185,243,75, 0.4);
+            --bg: #101210; 
+            --card: rgba(27,32,27, 0.85); 
+            --border: rgba(255,255,255, 0.08); 
             --text-main: #f8fafc;
-            --text-dim: #64748b;
+            --text-dim: #9ca89b;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
@@ -77,8 +77,8 @@ $workout_count = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as tota
             color: var(--text-main); 
             min-height: 100vh;
             background-image: 
-                radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.05) 0%, transparent 50%),
-                radial-gradient(circle at 0% 100%, rgba(112, 0, 255, 0.03) 0%, transparent 40%);
+                radial-gradient(circle at 50% 0%, rgba(185,243,75, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 0% 100%, rgba(121,169,45, 0.03) 0%, transparent 40%);
             padding-bottom: 120px; 
         }
 
@@ -128,13 +128,13 @@ $workout_count = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as tota
         .athlete-status { color: var(--brand); font-weight: 800; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2.5px; display: block; margin-bottom: 15px; }
         
         .streak-pill { 
-            background: rgba(241, 196, 15, 0.1); 
+            background: rgba(241,196,15, 0.1); 
             color: #f1c40f; 
             padding: 8px 20px; 
             border-radius: 50px; 
             font-size: 0.75rem; 
             font-weight: 900; 
-            border: 1px solid rgba(241, 196, 15, 0.3); 
+            border: 1px solid rgba(241,196,15, 0.3); 
             display: inline-flex; 
             align-items: center; 
             gap: 8px;
@@ -202,14 +202,14 @@ $workout_count = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as tota
         .btn-sync { 
             width: 100%; 
             background: var(--brand); 
-            color: #030712; 
+            color: #101210; 
             padding: 20px; 
             border-radius: 24px; 
             font-weight: 900; 
             text-transform: uppercase; 
             letter-spacing: 2px; 
             cursor: pointer; 
-            box-shadow: 0 20px 40px rgba(0, 240, 255, 0.3); 
+            box-shadow: 0 20px 40px rgba(185,243,75, 0.3); 
             display: flex; 
             align-items: center; 
             justify-content: center; 
@@ -219,8 +219,11 @@ $workout_count = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as tota
         }
         .btn-sync:hover { transform: translateY(-8px); background: white; box-shadow: 0 25px 50px rgba(255,255,255,0.2); }
     </style>
+<link rel="stylesheet" href="premium-athletic.css">
+
+<link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body>
+<body class="fp-cinema fp-workspace fp-view_athlete"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="dashboard.php">Home</a><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
 <div class="container">
     <a href="roster.php" class="back-nav"><i class="fa-solid fa-chevron-left"></i> Member Directory</a>

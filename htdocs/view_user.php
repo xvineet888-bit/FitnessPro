@@ -53,7 +53,7 @@ $meal_count = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total F
     <title>Inspecting: <?php echo htmlspecialchars($user['username']); ?> | FitnessPro</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root { --brand: #00f0ff; --bg: #030712; --card: #111827; --border: rgba(255, 255, 255, 0.1); }
+        :root { --brand: #b9f34b; --bg: #101210; --card: #1b201b; --border: rgba(255,255,255, 0.1); }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
         
         body { background: var(--bg); color: white; padding: 40px; }
@@ -62,7 +62,7 @@ $meal_count = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total F
         /* Profile Header */
         .profile-header { display: flex; align-items: center; gap: 30px; background: var(--card); padding: 30px; border-radius: 24px; border: 1px solid var(--border); margin-bottom: 30px; }
         .profile-pic { width: 100px; height: 100px; border-radius: 50%; border: 3px solid var(--brand); object-fit: cover; }
-        .stat-pill { background: rgba(0,240,255,0.1); color: var(--brand); padding: 5px 15px; border-radius: 30px; font-size: 0.75rem; font-weight: bold; }
+        .stat-pill { background: rgba(185,243,75,0.1); color: var(--brand); padding: 5px 15px; border-radius: 30px; font-size: 0.75rem; font-weight: bold; }
 
         .section-title { font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px; color: var(--brand); margin: 40px 0 20px 0; border-bottom: 1px solid var(--border); padding-bottom: 10px; display: flex; align-items: center; gap: 10px; }
         
@@ -86,7 +86,7 @@ $meal_count = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total F
         .grid-info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
         @media (max-width: 600px) { .grid-info { grid-template-columns: 1fr; } }
         .info-box { background: var(--card); padding: 20px; border-radius: 15px; border: 1px solid var(--border); }
-        .info-lbl { font-size: 0.65rem; color: #64748b; text-transform: uppercase; font-weight: bold; margin-bottom: 5px; }
+        .info-lbl { font-size: 0.65rem; color: #9ca89b; text-transform: uppercase; font-weight: bold; margin-bottom: 5px; }
         .info-val { font-size: 1.1rem; font-weight: 800; color: white; }
 
         /* FULL SCREEN IMAGE MODAL */
@@ -111,7 +111,7 @@ $meal_count = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total F
         .arrow-left { left: 30px; }
         .arrow-right { right: 30px; }
 
-        .back-btn { text-decoration: none; color: #64748b; font-weight: bold; display: inline-block; margin-bottom: 20px; transition: 0.3s; font-size: 0.9rem; }
+        .back-btn { text-decoration: none; color: #9ca89b; font-weight: bold; display: inline-block; margin-bottom: 20px; transition: 0.3s; font-size: 0.9rem; }
         .back-btn:hover { color: white; }
 
         @media (max-width: 768px) {
@@ -120,8 +120,11 @@ $meal_count = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total F
             .arrow-right { right: 10px; }
         }
     </style>
+<link rel="stylesheet" href="premium-athletic.css">
+
+<link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body>
+<body class="fp-cinema fp-workspace fp-view_user"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="dashboard.php">Home</a><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="container">
         <a href="admin.php" class="back-btn"><i class="fa-solid fa-arrow-left"></i> RETURN TO MEMBERS</a>

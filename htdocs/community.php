@@ -53,14 +53,14 @@ $db_error = mysqli_error($conn);
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
     <style>
         :root { 
-            --brand: #00f0ff; 
-            --brand-glow: rgba(0, 240, 255, 0.4);
+            --brand: #b9f34b; 
+            --brand-glow: rgba(185,243,75, 0.4);
             --danger: #ff4757; 
-            --bg: #030712; 
-            --card: rgba(17, 24, 39, 0.8); 
-            --border: rgba(255, 255, 255, 0.1); 
+            --bg: #101210; 
+            --card: rgba(27,32,27, 0.8); 
+            --border: rgba(255,255,255, 0.1); 
             --text-main: #f8fafc;
-            --text-dim: #94a3b8;
+            --text-dim: #a9b3a8;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
@@ -69,7 +69,7 @@ $db_error = mysqli_error($conn);
             background-color: var(--bg); 
             color: var(--text-main); 
             min-height: 100vh;
-            background-image: radial-gradient(circle at top right, rgba(0, 240, 255, 0.05), transparent);
+            background-image: radial-gradient(circle at top right, rgba(185,243,75, 0.05), transparent);
             padding-bottom: 50px;
         }
 
@@ -80,7 +80,7 @@ $db_error = mysqli_error($conn);
             display: flex; 
             justify-content: space-between; 
             align-items: center; 
-            background: rgba(15, 23, 42, 0.9); 
+            background: rgba(21,24,21, 0.9); 
             backdrop-filter: blur(10px);
             padding: 15px 25px;
             border-radius: 20px;
@@ -92,7 +92,7 @@ $db_error = mysqli_error($conn);
         .page-header { text-align: center; margin: 40px 0; }
         .page-header h1 { font-size: 2.8rem; font-weight: 900; text-transform: uppercase; letter-spacing: -1.5px; }
         .page-header h1 span { color: var(--brand); text-shadow: 0 0 15px var(--brand-glow); }
-        .page-header p { color: #94a3b8; margin-top: 10px; font-weight: 600; }
+        .page-header p { color: #a9b3a8; margin-top: 10px; font-weight: 600; }
 
         /* COMMUNITY GRID */
         .community-grid {
@@ -112,7 +112,7 @@ $db_error = mysqli_error($conn);
             display: flex;
             flex-direction: column;
         }
-        .post-card:hover { transform: translateY(-8px); border-color: var(--brand); box-shadow: 0 15px 40px rgba(0, 240, 255, 0.15); }
+        .post-card:hover { transform: translateY(-8px); border-color: var(--brand); box-shadow: 0 15px 40px rgba(185,243,75, 0.15); }
 
         /* AUTHOR IDENTITY */
         .post-author { padding: 18px 22px; display: flex; align-items: center; gap: 15px; border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.02); }
@@ -143,7 +143,7 @@ $db_error = mysqli_error($conn);
         }
         .experience-text::before { content: "\f10d"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; top: -10px; left: 15px; background: var(--card); padding: 0 5px; color: var(--brand); font-size: 0.8rem; font-style: normal; }
 
-        .post-footer { display: flex; justify-content: space-between; padding: 0 22px 22px 22px; font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: #4b5563; font-weight: 700; text-transform: uppercase; }
+        .post-footer { display: flex; justify-content: space-between; padding: 0 22px 22px 22px; font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: #929e91; font-weight: 700; text-transform: uppercase; }
 
         /* MODAL */
         #wallModal {
@@ -157,7 +157,7 @@ $db_error = mysqli_error($conn);
 
         /* ADMIN REMOVE */
         .admin-remove-btn {
-            position: absolute; top: 85px; right: 15px; background: rgba(255, 71, 87, 0.9);
+            position: absolute; top: 85px; right: 15px; background: rgba(255,71,87, 0.9);
             color: white; width: 36px; height: 36px; border-radius: 12px;
             display: flex; align-items: center; justify-content: center;
             text-decoration: none; z-index: 10; opacity: 0; transition: 0.3s; border: 1px solid rgba(255,255,255,0.2);
@@ -165,10 +165,13 @@ $db_error = mysqli_error($conn);
         .post-card:hover .admin-remove-btn { opacity: 1; }
         .admin-remove-btn:hover { background: var(--danger); transform: scale(1.1); box-shadow: 0 0 15px var(--danger); }
 
-        .empty-wall { grid-column: 1/-1; text-align: center; padding: 100px; color: #334155; }
+        .empty-wall { grid-column: 1/-1; text-align: center; padding: 100px; color: #394239; }
     </style>
+<link rel="stylesheet" href="premium-athletic.css">
+
+<link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body>
+<body class="fp-cinema fp-workspace fp-community"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="dashboard.php">Home</a><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
 <div class="container">
     <nav class="nav-header">

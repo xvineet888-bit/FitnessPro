@@ -66,13 +66,13 @@ if ($display_height > 0 && $display_weight > 0) {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-        body { margin: 0; min-height: 100vh; background: #0f172a; color: white; display: flex; justify-content: center; padding: 40px 20px; }
+        body { margin: 0; min-height: 100vh; background: #151815; color: white; display: flex; justify-content: center; padding: 40px 20px; }
 
         .glass-card {
             width: 100%;
             max-width: 500px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255,255,255, 0.03);
+            border: 1px solid rgba(255,255,255, 0.1);
             border-radius: 30px;
             padding: 40px;
             backdrop-filter: blur(15px);
@@ -81,7 +81,7 @@ if ($display_height > 0 && $display_weight > 0) {
         }
 
         h1 { color: #2ecc71; margin: 0; font-size: 1.8rem; text-transform: uppercase; letter-spacing: 1px; }
-        .subtitle { color: #94a3b8; font-size: 0.85rem; margin-bottom: 30px; }
+        .subtitle { color: #a9b3a8; font-size: 0.85rem; margin-bottom: 30px; }
 
         /* GAUGE STYLING */
         .gauge-container { position: relative; width: 220px; height: 110px; margin: 0 auto 20px; overflow: hidden; }
@@ -115,10 +115,10 @@ if ($display_height > 0 && $display_weight > 0) {
 
         /* FORM */
         .input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 30px; text-align: left; }
-        label { display: block; font-size: 0.75rem; color: #64748b; margin-bottom: 5px; font-weight: bold; }
+        label { display: block; font-size: 0.75rem; color: #9ca89b; margin-bottom: 5px; font-weight: bold; }
         input {
             width: 100%; padding: 12px;
-            background: rgba(0,0,0,0.3); border: 1px solid #334155;
+            background: rgba(0,0,0,0.3); border: 1px solid #394239;
             border-radius: 12px; color: white; font-size: 1.1rem; outline: none;
             transition: border-color 0.3s;
         }
@@ -126,17 +126,20 @@ if ($display_height > 0 && $display_weight > 0) {
 
         .btn-sync {
             width: 100%; margin-top: 20px; padding: 14px;
-            background: #2ecc71; color: #0f172a; border: none;
+            background: #2ecc71; color: #151815; border: none;
             border-radius: 12px; font-weight: 800; cursor: pointer;
             transition: 0.3s; text-transform: uppercase;
         }
         .btn-sync:hover { background: white; transform: translateY(-2px); }
 
-        .back-link { display: block; margin-top: 30px; color: #64748b; text-decoration: none; font-size: 0.9rem; }
+        .back-link { display: block; margin-top: 30px; color: #9ca89b; text-decoration: none; font-size: 0.9rem; }
         .back-link:hover { color: white; }
     </style>
+<link rel="stylesheet" href="premium-athletic.css">
+
+<link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body>
+<body class="fp-cinema fp-workspace fp-bmi"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="dashboard.php">Home</a><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="glass-card">
         <h1><i class="fa-solid fa-weight-scale"></i> BMI Analyzer</h1>

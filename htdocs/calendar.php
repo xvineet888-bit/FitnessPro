@@ -57,12 +57,12 @@ $consistency = round((count($active_days) / $days_in_month) * 100);
     <style>
         :root { 
             --brand: #2ecc71; 
-            --brand-glow: rgba(46, 204, 113, 0.4);
-            --bg: #030712; 
-            --card: rgba(17, 24, 39, 0.85); 
-            --border: rgba(255, 255, 255, 0.08); 
+            --brand-glow: rgba(46,204,113, 0.4);
+            --bg: #101210; 
+            --card: rgba(27,32,27, 0.85); 
+            --border: rgba(255,255,255, 0.08); 
             --text-main: #f8fafc;
-            --text-dim: #64748b;
+            --text-dim: #9ca89b;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
@@ -72,8 +72,8 @@ $consistency = round((count($active_days) / $days_in_month) * 100);
             color: var(--text-main); 
             min-height: 100vh;
             background-image: 
-                radial-gradient(circle at 50% 0%, rgba(46, 204, 113, 0.04) 0%, transparent 50%),
-                radial-gradient(circle at 100% 100%, rgba(0, 240, 255, 0.04) 0%, transparent 50%);
+                radial-gradient(circle at 50% 0%, rgba(46,204,113, 0.04) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(185,243,75, 0.04) 0%, transparent 50%);
             padding: 40px 20px;
             display: flex;
             justify-content: center;
@@ -152,7 +152,7 @@ $consistency = round((count($active_days) / $days_in_month) * 100);
             font-family: 'JetBrains Mono', monospace;
             font-weight: 700;
             font-size: 0.9rem;
-            color: #475569;
+            color: #879486;
             transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             cursor: default;
         }
@@ -162,7 +162,7 @@ $consistency = round((count($active_days) / $days_in_month) * 100);
         /* ACTIVE DAY STYLE */
         .active-day {
             background: var(--brand);
-            color: #0f172a;
+            color: #151815;
             box-shadow: 0 0 20px var(--brand-glow);
             border: 1px solid var(--brand);
             font-weight: 900;
@@ -213,8 +213,11 @@ $consistency = round((count($active_days) / $days_in_month) * 100);
             .stat-num { font-size: 1.6rem; }
         }
     </style>
+<link rel="stylesheet" href="premium-athletic.css">
+
+<link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body>
+<body class="fp-cinema fp-workspace fp-calendar"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="dashboard.php">Home</a><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="container">
         <div class="header">

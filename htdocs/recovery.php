@@ -78,12 +78,12 @@ if (tableExists($conn, 'workouts')) {
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
     <style>
         :root { 
-            --brand: #00f0ff; 
-            --brand-glow: rgba(0, 240, 255, 0.4);
-            --bg: #030712; 
-            --card: rgba(17, 24, 39, 0.8); 
-            --border: rgba(255, 255, 255, 0.08); 
-            --text-dim: #64748b;
+            --brand: #b9f34b; 
+            --brand-glow: rgba(185,243,75, 0.4);
+            --bg: #101210; 
+            --card: rgba(27,32,27, 0.8); 
+            --border: rgba(255,255,255, 0.08); 
+            --text-dim: #9ca89b;
             --danger: #ff4757;
             --warning: #f1c40f;
             --success: #2ecc71;
@@ -95,7 +95,7 @@ if (tableExists($conn, 'workouts')) {
             background: var(--bg); 
             color: white; 
             min-height: 100vh;
-            background-image: radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.05) 0%, transparent 50%);
+            background-image: radial-gradient(circle at 50% 0%, rgba(185,243,75, 0.05) 0%, transparent 50%);
             padding-bottom: 60px;
         }
 
@@ -139,7 +139,7 @@ if (tableExists($conn, 'workouts')) {
 
         /* Body Part Styling */
         .muscle-part { 
-            fill: #1e293b; 
+            fill: #202520; 
             stroke: var(--border); 
             stroke-width: 0.5; 
             transition: 1s cubic-bezier(0.4, 0, 0.2, 1);
@@ -177,7 +177,7 @@ if (tableExists($conn, 'workouts')) {
             border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
             font-family: 'JetBrains Mono'; font-size: 0.75rem; font-weight: 800;
-            border: 4px solid #1e293b;
+            border: 4px solid #202520;
             position: relative;
         }
 
@@ -196,7 +196,7 @@ if (tableExists($conn, 'workouts')) {
         /* --- RECOMMENDATIONS --- */
         .command-center {
             grid-column: 1 / -1;
-            background: linear-gradient(90deg, rgba(0, 240, 255, 0.05), transparent);
+            background: linear-gradient(90deg, rgba(185,243,75, 0.05), transparent);
             border: 1px solid var(--border);
             padding: 30px;
             border-radius: 30px;
@@ -226,8 +226,11 @@ if (tableExists($conn, 'workouts')) {
         }
         .back-btn:hover { border-color: var(--brand); color: var(--brand); }
     </style>
+<link rel="stylesheet" href="premium-athletic.css">
+
+<link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body>
+<body class="fp-cinema fp-workspace fp-recovery"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="dashboard.php">Home</a><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="container">
         

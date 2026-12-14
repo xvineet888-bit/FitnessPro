@@ -58,13 +58,13 @@ function isLive($last_seen) {
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
     <style>
         :root { 
-            --brand: #00f0ff; 
-            --brand-glow: rgba(0, 240, 255, 0.4);
-            --bg: #030712; 
-            --card: rgba(17, 24, 39, 0.85); 
-            --border: rgba(255, 255, 255, 0.08); 
+            --brand: #b9f34b; 
+            --brand-glow: rgba(185,243,75, 0.4);
+            --bg: #101210; 
+            --card: rgba(27,32,27, 0.85); 
+            --border: rgba(255,255,255, 0.08); 
             --text-main: #f8fafc;
-            --text-dim: #64748b;
+            --text-dim: #9ca89b;
             --unread: #ff4757;
             --success: #2ed573;
         }
@@ -75,7 +75,7 @@ function isLive($last_seen) {
             background: var(--bg); 
             color: var(--text-main); 
             min-height: 100vh;
-            background-image: radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.05) 0%, transparent 50%);
+            background-image: radial-gradient(circle at 50% 0%, rgba(185,243,75, 0.05) 0%, transparent 50%);
             padding: 20px;
         }
 
@@ -116,7 +116,7 @@ function isLive($last_seen) {
         .conv-card:hover { 
             transform: translateX(10px); 
             border-color: var(--brand); 
-            background: rgba(255, 255, 255, 0.03);
+            background: rgba(255,255,255, 0.03);
             box-shadow: 0 15px 30px rgba(0,0,0,0.3);
         }
 
@@ -133,7 +133,7 @@ function isLive($last_seen) {
         .conv-card:hover .avatar { border-color: var(--brand); transform: scale(1.05); }
         
         /* Node Status Dot */
-        .live-dot { position: absolute; bottom: -2px; right: -2px; width: 14px; height: 14px; background: var(--success); border-radius: 50%; border: 3px solid #030712; box-shadow: 0 0 10px var(--success); }
+        .live-dot { position: absolute; bottom: -2px; right: -2px; width: 14px; height: 14px; background: var(--success); border-radius: 50%; border: 3px solid #101210; box-shadow: 0 0 10px var(--success); }
 
         .conv-info { flex: 1; min-width: 0; }
         .conv-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
@@ -164,7 +164,7 @@ function isLive($last_seen) {
             margin-top: 30px;
             padding: 14px 35px;
             background: var(--brand);
-            color: #030712;
+            color: #101210;
             text-decoration: none;
             border-radius: 16px;
             font-weight: 900;
@@ -179,8 +179,11 @@ function isLive($last_seen) {
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
     </style>
+<link rel="stylesheet" href="premium-athletic.css">
+
+<link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body>
+<body class="fp-cinema fp-workspace fp-inbox"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="dashboard.php">Home</a><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
 <div class="container">
     <header class="page-header">

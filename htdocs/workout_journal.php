@@ -124,11 +124,11 @@ unset($_SESSION['workout_msg'], $_SESSION['neural_strike']);
     <style>
         :root {
             --brand: #f39c12;
-            --brand-glow: rgba(243, 156, 18, 0.3);
-            --bg: #030712;
-            --card: rgba(17, 24, 39, 0.8);
-            --border: rgba(255, 255, 255, 0.08);
-            --text-dim: #94a3b8;
+            --brand-glow: rgba(243,156,18, 0.3);
+            --bg: #101210;
+            --card: rgba(27,32,27, 0.8);
+            --border: rgba(255,255,255, 0.08);
+            --text-dim: #a9b3a8;
             --danger: #ff4757;
         }
 
@@ -138,8 +138,8 @@ unset($_SESSION['workout_msg'], $_SESSION['neural_strike']);
             background: var(--bg); 
             color: white; 
             min-height: 100vh;
-            background-image: radial-gradient(circle at 0% 0%, rgba(243, 156, 18, 0.05) 0%, transparent 50%),
-                              radial-gradient(circle at 100% 100%, rgba(0, 240, 255, 0.05) 0%, transparent 50%);
+            background-image: radial-gradient(circle at 0% 0%, rgba(243,156,18, 0.05) 0%, transparent 50%),
+                              radial-gradient(circle at 100% 100%, rgba(185,243,75, 0.05) 0%, transparent 50%);
             padding: 20px 15px 120px 15px; /* Bottom padding for the timer dock */
         }
 
@@ -154,7 +154,7 @@ unset($_SESSION['workout_msg'], $_SESSION['neural_strike']);
         .header p { color: var(--text-dim); margin-top: 5px; font-size: 0.85rem; font-weight: 500; }
 
         /* TOAST */
-        .toast { background: rgba(46, 204, 113, 0.1); border: 1px solid #2ecc71; color: #2ecc71; padding: 12px; border-radius: 12px; text-align: center; margin-bottom: 20px; font-weight: bold; font-size: 0.9rem; }
+        .toast { background: rgba(46,204,113, 0.1); border: 1px solid #2ecc71; color: #2ecc71; padding: 12px; border-radius: 12px; text-align: center; margin-bottom: 20px; font-weight: bold; font-size: 0.9rem; }
 
         /* LOG PANEL */
         .log-panel { background: var(--card); backdrop-filter: blur(15px); border: 1px solid var(--border); border-radius: 24px; padding: 20px; margin-bottom: 35px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
@@ -168,7 +168,7 @@ unset($_SESSION['workout_msg'], $_SESSION['neural_strike']);
         input:focus, select:focus { border-color: var(--brand); background: rgba(0,0,0,0.5); }
 
         /* SET ROWS */
-        .matrix-header { display: grid; grid-template-columns: 45px 1fr 1fr 1fr 40px; gap: 8px; margin-bottom: 10px; color: #4b5563; font-size: 0.6rem; font-weight: 900; text-transform: uppercase; padding: 0 5px; }
+        .matrix-header { display: grid; grid-template-columns: 45px 1fr 1fr 1fr 40px; gap: 8px; margin-bottom: 10px; color: #929e91; font-size: 0.6rem; font-weight: 900; text-transform: uppercase; padding: 0 5px; }
         @media (max-width: 550px) { .matrix-header { display: none; } }
 
         .set-row { display: grid; grid-template-columns: 45px 1fr 1fr 1fr 40px; gap: 8px; align-items: center; margin-bottom: 12px; animation: fadeIn 0.3s ease-out; }
@@ -182,8 +182,8 @@ unset($_SESSION['workout_msg'], $_SESSION['neural_strike']);
             .btn-remove { grid-area: remove; }
         }
 
-        .set-badge { width: 32px; height: 32px; background: rgba(243, 156, 18, 0.1); color: var(--brand); display: flex; align-items: center; justify-content: center; border-radius: 50%; font-weight: 900; font-size: 0.75rem; border: 1px solid var(--brand); margin: 0 auto; }
-        .btn-remove { background: none; border: none; color: #4b5563; cursor: pointer; font-size: 1rem; text-align: center; }
+        .set-badge { width: 32px; height: 32px; background: rgba(243,156,18, 0.1); color: var(--brand); display: flex; align-items: center; justify-content: center; border-radius: 50%; font-weight: 900; font-size: 0.75rem; border: 1px solid var(--brand); margin: 0 auto; }
+        .btn-remove { background: none; border: none; color: #929e91; cursor: pointer; font-size: 1rem; text-align: center; }
 
         .actions-row { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
         @media (min-width: 600px) { .actions-row { flex-direction: row; } }
@@ -195,7 +195,7 @@ unset($_SESSION['workout_msg'], $_SESSION['neural_strike']);
         .chart-card { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 20px; margin-bottom: 35px; }
         .chart-header { display: flex; flex-direction: column; gap: 15px; margin-bottom: 20px; }
         @media (min-width: 500px) { .chart-header { flex-direction: row; justify-content: space-between; align-items: center; } }
-        #exerciseSelect { width: auto; min-width: 150px; background: #0f172a; color: var(--brand); border-color: var(--brand); padding: 8px 12px; font-size: 0.8rem; }
+        #exerciseSelect { width: auto; min-width: 150px; background: #151815; color: var(--brand); border-color: var(--brand); padding: 8px 12px; font-size: 0.8rem; }
 
         /* HISTORY FEED */
         .section-title { font-size: 1rem; font-weight: 900; margin-bottom: 20px; color: white; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
@@ -205,7 +205,7 @@ unset($_SESSION['workout_msg'], $_SESSION['neural_strike']);
         @media (min-width: 500px) { .session-head { flex-direction: row; justify-content: space-between; align-items: center; } }
         .vol-badge { background: var(--brand); color: #000; padding: 4px 10px; border-radius: 8px; font-weight: 900; font-size: 0.75rem; }
         .sets-matrix { width: 100%; border-collapse: collapse; }
-        .sets-matrix th { text-align: left; padding: 10px 15px; font-size: 0.6rem; color: #4b5563; text-transform: uppercase; font-weight: 900; border-bottom: 1px solid var(--border); }
+        .sets-matrix th { text-align: left; padding: 10px 15px; font-size: 0.6rem; color: #929e91; text-transform: uppercase; font-weight: 900; border-bottom: 1px solid var(--border); }
         .sets-matrix td { padding: 12px 15px; border-bottom: 1px solid rgba(255,255,255,0.02); font-size: 0.85rem; }
         .rpe-tag { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 0.65rem; font-weight: 900; color: white; }
         .rpe-high { background: #ef4444; }
@@ -215,10 +215,10 @@ unset($_SESSION['workout_msg'], $_SESSION['neural_strike']);
         /* --- REST TIMER DOCK --- */
         .timer-dock {
             position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-            background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(20px);
+            background: rgba(21,24,21, 0.95); backdrop-filter: blur(20px);
             border: 1px solid var(--brand); border-radius: 20px; padding: 15px 20px;
             display: flex; align-items: center; gap: 15px; z-index: 1000;
-            box-shadow: 0 0 30px rgba(243, 156, 18, 0.2);
+            box-shadow: 0 0 30px rgba(243,156,18, 0.2);
             transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
         .timer-val { font-family: 'JetBrains Mono', monospace; font-size: 1.6rem; font-weight: 800; color: var(--brand); min-width: 70px; text-align: center; }
@@ -229,18 +229,21 @@ unset($_SESSION['workout_msg'], $_SESSION['neural_strike']);
         /* --- NEW PERSONAL RECORD (PR BANNER) --- */
         #pr-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(243, 156, 18, 0.1); z-index: 9999;
+            background: rgba(243,156,18, 0.1); z-index: 9999;
             display: none; justify-content: center; align-items: center;
             backdrop-filter: blur(10px); animation: flash 0.5s infinite alternate;
         }
         .strike-card { background: #000; padding: 40px; border-radius: 30px; border: 4px solid var(--brand); text-align: center; box-shadow: 0 0 100px var(--brand); }
         .strike-card h2 { font-size: 2.5rem; font-weight: 900; margin-bottom: 10px; color: var(--brand); }
-        @keyframes flash { from { background: rgba(243, 156, 18, 0); } to { background: rgba(243, 156, 18, 0.2); } }
+        @keyframes flash { from { background: rgba(243,156,18, 0); } to { background: rgba(243,156,18, 0.2); } }
 
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     </style>
+<link rel="stylesheet" href="premium-athletic.css">
+
+<link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body>
+<body class="fp-cinema fp-workspace fp-workout_journal"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="dashboard.php">Home</a><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <!-- NEW PERSONAL RECORD CELEBRATION Overlay -->
     <div id="pr-overlay" onclick="this.style.display='none'">

@@ -78,32 +78,35 @@ if (!file_exists($pic_path)) { $pic_path = "https://via.placeholder.com/150"; } 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-        body { margin: 0; min-height: 100vh; background: linear-gradient(135deg, #0f172a, #1e293b); color: white; display: flex; justify-content: center; padding: 40px 20px; }
+        body { margin: 0; min-height: 100vh; background: linear-gradient(135deg, #151815, #202520); color: white; display: flex; justify-content: center; padding: 40px 20px; }
         
-        .container { width: 100%; max-width: 500px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 40px; box-shadow: 0 15px 35px rgba(0,0,0,0.3); }
+        .container { width: 100%; max-width: 500px; background: rgba(255,255,255, 0.05); border: 1px solid rgba(255,255,255, 0.1); border-radius: 20px; padding: 40px; box-shadow: 0 15px 35px rgba(0,0,0,0.3); }
         
         .header { text-align: center; margin-bottom: 20px; }
         
         /* Avatar Upload Styling */
         .avatar-wrapper { position: relative; width: 100px; height: 100px; margin: 0 auto 15px; }
-        .current-avatar { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid #00d2ff; }
-        .upload-icon { position: absolute; bottom: 0; right: 0; background: #00d2ff; color: #0f172a; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 2px solid #1e293b; }
+        .current-avatar { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid #b9f34b; }
+        .upload-icon { position: absolute; bottom: 0; right: 0; background: #b9f34b; color: #151815; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 2px solid #202520; }
         #file-input { display: none; }
 
-        input, select { width: 100%; padding: 12px; background: rgba(0,0,0,0.3); border: 1px solid #334155; border-radius: 10px; color: white; margin-bottom: 15px; }
+        input, select { width: 100%; padding: 12px; background: rgba(0,0,0,0.3); border: 1px solid #394239; border-radius: 10px; color: white; margin-bottom: 15px; }
         label { display: block; margin-bottom: 5px; color: #aaa; font-size: 0.9em; }
-        option { background: #1e293b; }
+        option { background: #202520; }
 
-        .btn { width: 100%; padding: 12px; background: #00d2ff; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; color: #0f172a; margin-top: 10px; }
+        .btn { width: 100%; padding: 12px; background: #b9f34b; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; color: #151815; margin-top: 10px; }
         .btn:hover { background: white; }
         
-        .message { background: rgba(46, 204, 113, 0.2); color: #2ecc71; padding: 10px; border-radius: 8px; text-align: center; margin-bottom: 15px; display: <?php echo $message ? 'block' : 'none'; ?>; }
+        .message { background: rgba(46,204,113, 0.2); color: #2ecc71; padding: 10px; border-radius: 8px; text-align: center; margin-bottom: 15px; display: <?php echo $message ? 'block' : 'none'; ?>; }
         
         .back { display: block; text-align: center; margin-top: 20px; color: #aaa; text-decoration: none; }
         .back:hover { color: white; }
     </style>
+<link rel="stylesheet" href="premium-athletic.css">
+
+<link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body>
+<body class="fp-cinema fp-workspace fp-profile"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="dashboard.php">Home</a><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
     <div class="container">
         <div class="header">
             <h2>Edit Profile</h2>

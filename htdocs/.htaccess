@@ -2,3 +2,7 @@ Options -Indexes
 <FilesMatch "(?i)\.(sql|ini|log|bak|zip)$">
 Require all denied
 </FilesMatch>
+
+<Files "fitnesspro-secrets.php">
+Require all denied
+</Files>

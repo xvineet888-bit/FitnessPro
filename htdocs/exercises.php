@@ -38,13 +38,13 @@ sort($muscle_groups);
     <style>
         :root {
             --brand: #f1c40f;
-            --brand-glow: rgba(241, 196, 15, 0.3);
-            --bg: #030712;
-            --card: rgba(17, 24, 39, 0.85);
-            --border: rgba(255, 255, 255, 0.08);
+            --brand-glow: rgba(241,196,15, 0.3);
+            --bg: #101210;
+            --card: rgba(27,32,27, 0.85);
+            --border: rgba(255,255,255, 0.08);
             --text-main: #f8fafc;
-            --text-dim: #64748b;
-            --accent: #00f0ff;
+            --text-dim: #9ca89b;
+            --accent: #b9f34b;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
@@ -54,8 +54,8 @@ sort($muscle_groups);
             color: var(--text-main); 
             min-height: 100vh;
             background-image: 
-                radial-gradient(circle at 50% 0%, rgba(241, 196, 15, 0.05) 0%, transparent 50%),
-                radial-gradient(circle at 100% 100%, rgba(0, 240, 255, 0.05) 0%, transparent 50%);
+                radial-gradient(circle at 50% 0%, rgba(241,196,15, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(185,243,75, 0.05) 0%, transparent 50%);
             padding: 20px 15px 40px 15px;
             overflow-x: hidden;
         }
@@ -155,10 +155,10 @@ sort($muscle_groups);
         .badges { display: flex; gap: 8px; margin-bottom: 25px; flex-wrap: wrap; }
         .badge { padding: 5px 12px; border-radius: 8px; font-size: 0.6rem; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; }
         
-        .b-muscle { background: rgba(0, 240, 255, 0.1); color: var(--accent); border: 1px solid rgba(0, 240, 255, 0.2); }
-        .b-diff { background: rgba(255, 255, 255, 0.05); color: #fff; border: 1px solid rgba(255, 255, 255, 0.1); }
-        .b-diff.Beginner { color: #2ecc71; border-color: #2ecc71; background: rgba(46, 204, 113, 0.05); }
-        .b-diff.Advanced { color: var(--danger); border-color: var(--danger); background: rgba(255, 71, 87, 0.05); }
+        .b-muscle { background: rgba(185,243,75, 0.1); color: var(--accent); border: 1px solid rgba(185,243,75, 0.2); }
+        .b-diff { background: rgba(255,255,255, 0.05); color: #fff; border: 1px solid rgba(255,255,255, 0.1); }
+        .b-diff.Beginner { color: #2ecc71; border-color: #2ecc71; background: rgba(46,204,113, 0.05); }
+        .b-diff.Advanced { color: var(--danger); border-color: var(--danger); background: rgba(255,71,87, 0.05); }
 
         .btn-watch {
             display: flex;
@@ -182,7 +182,7 @@ sort($muscle_groups);
             background: #e74c3c; 
             border-color: #e74c3c; 
             color: white; 
-            box-shadow: 0 10px 25px rgba(231, 76, 60, 0.3);
+            box-shadow: 0 10px 25px rgba(231,76,60, 0.3);
             transform: scale(1.02);
         }
         .btn-watch i { font-size: 1.2rem; }
@@ -202,8 +202,11 @@ sort($muscle_groups);
             .controls { padding: 20px; }
         }
     </style>
+<link rel="stylesheet" href="premium-athletic.css">
+
+<link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body>
+<body class="fp-cinema fp-workspace fp-exercises"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="dashboard.php">Home</a><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="container">
         <div class="header">

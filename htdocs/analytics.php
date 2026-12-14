@@ -47,14 +47,14 @@ $total_sets = array_sum($data);
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         :root { 
-            --brand: #00f0ff; 
-            --brand-glow: rgba(0, 240, 255, 0.4);
+            --brand: #b9f34b; 
+            --brand-glow: rgba(185,243,75, 0.4);
             --success: #2ecc71;
-            --bg: #030712; 
-            --card: rgba(17, 24, 39, 0.85); 
-            --border: rgba(255, 255, 255, 0.08); 
+            --bg: #101210; 
+            --card: rgba(27,32,27, 0.85); 
+            --border: rgba(255,255,255, 0.08); 
             --text-main: #f8fafc;
-            --text-dim: #64748b;
+            --text-dim: #9ca89b;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
@@ -64,8 +64,8 @@ $total_sets = array_sum($data);
             color: var(--text-main); 
             min-height: 100vh;
             background-image: 
-                radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.04) 0%, transparent 50%),
-                radial-gradient(circle at 100% 100%, rgba(112, 0, 255, 0.04) 0%, transparent 50%);
+                radial-gradient(circle at 50% 0%, rgba(185,243,75, 0.04) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(121,169,45, 0.04) 0%, transparent 50%);
             padding: 20px;
         }
 
@@ -128,7 +128,7 @@ $total_sets = array_sum($data);
             display: flex;
             align-items: center;
             gap: 10px;
-            background: rgba(255, 255, 255, 0.02);
+            background: rgba(255,255,255, 0.02);
             padding: 8px 12px;
             border-radius: 12px;
             border: 1px solid transparent;
@@ -162,8 +162,11 @@ $total_sets = array_sum($data);
 
         .empty-msg { text-align: center; color: var(--text-dim); padding: 40px 0; }
     </style>
+<link rel="stylesheet" href="premium-athletic.css">
+
+<link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body>
+<body class="fp-cinema fp-workspace fp-analytics"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="dashboard.php">Home</a><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="container">
         <header class="header">

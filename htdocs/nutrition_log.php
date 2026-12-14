@@ -112,12 +112,12 @@ while($h_row = mysqli_fetch_assoc($res_history)) {
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         :root { 
-            --brand: #00f0ff; 
-            --brand-glow: rgba(0, 240, 255, 0.3);
-            --bg: #030712; 
-            --card: rgba(17, 24, 39, 0.85); 
-            --border: rgba(255, 255, 255, 0.08); 
-            --text-dim: #64748b;
+            --brand: #b9f34b; 
+            --brand-glow: rgba(185,243,75, 0.3);
+            --bg: #101210; 
+            --card: rgba(27,32,27, 0.85); 
+            --border: rgba(255,255,255, 0.08); 
+            --text-dim: #9ca89b;
             --prot: #ff4757; 
             --carb: #3498db; 
             --fat: #f1c40f; 
@@ -131,8 +131,8 @@ while($h_row = mysqli_fetch_assoc($res_history)) {
             background: var(--bg); 
             color: white; 
             min-height: 100vh;
-            background-image: radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.05) 0%, transparent 50%),
-                              radial-gradient(circle at 100% 100%, rgba(112, 0, 255, 0.05) 0%, transparent 50%);
+            background-image: radial-gradient(circle at 50% 0%, rgba(185,243,75, 0.05) 0%, transparent 50%),
+                              radial-gradient(circle at 100% 100%, rgba(121,169,45, 0.05) 0%, transparent 50%);
             padding: 40px 20px;
         }
 
@@ -151,7 +151,7 @@ while($h_row = mysqli_fetch_assoc($res_history)) {
         .nav-label { font-weight: 900; font-size: 0.7rem; color: var(--brand); text-transform: uppercase; letter-spacing: 2px; }
 
         /* SUCCESS MESSAGE */
-        .toast { background: rgba(46, 204, 113, 0.1); border: 1px solid #2ecc71; color: #2ecc71; padding: 15px; border-radius: 12px; text-align: center; margin-bottom: 30px; font-weight: bold; animation: slideDown 0.5s ease-out; }
+        .toast { background: rgba(46,204,113, 0.1); border: 1px solid #2ecc71; color: #2ecc71; padding: 15px; border-radius: 12px; text-align: center; margin-bottom: 30px; font-weight: bold; animation: slideDown 0.5s ease-out; }
         @keyframes slideDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
 
         /* --- NEURAL FUEL BUFFER (SMART FEATURE) --- */
@@ -176,7 +176,7 @@ while($h_row = mysqli_fetch_assoc($res_history)) {
         .b-val { font-size: 1.2rem; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
         .b-lbl { font-size: 0.6rem; color: var(--text-dim); text-transform: uppercase; font-weight: 700; }
 
-        .status-overload { color: var(--danger) !important; text-shadow: 0 0 20px rgba(255, 71, 87, 0.4); }
+        .status-overload { color: var(--danger) !important; text-shadow: 0 0 20px rgba(255,71,87, 0.4); }
         .status-sync { color: var(--brand); text-shadow: 0 0 20px var(--brand-glow); }
 
         /* ANALYTICS ROW */
@@ -198,43 +198,46 @@ while($h_row = mysqli_fetch_assoc($res_history)) {
         
         .mt-val { font-size: 1.5rem; font-weight: 900; display: block; margin: 8px 0; color: white; }
         .mt-label { font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; font-weight: 800; display: flex; justify-content: space-between; letter-spacing: 1px; }
-        .mt-goal { color: #4b5563; font-size: 0.75rem; font-weight: 600; }
+        .mt-goal { color: #929e91; font-size: 0.75rem; font-weight: 600; }
 
         /* MICRO GRID */
         .micro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
         .micro-box { background: rgba(255,255,255,0.03); padding: 12px; border-radius: 14px; text-align: center; border: 1px solid var(--border); }
         .micro-val { display: block; font-size: 1.1rem; font-weight: 800; color: var(--brand); }
-        .micro-lbl { font-size: 0.6rem; color: #4b5563; text-transform: uppercase; font-weight: 900; }
+        .micro-lbl { font-size: 0.6rem; color: #929e91; text-transform: uppercase; font-weight: 900; }
 
         /* AI BOX */
-        .ai-box { background: rgba(0, 240, 255, 0.02); padding: 30px; border-radius: 28px; border: 1px solid rgba(0, 240, 255, 0.1); margin: 40px 0; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+        .ai-box { background: rgba(185,243,75, 0.02); padding: 30px; border-radius: 28px; border: 1px solid rgba(185,243,75, 0.1); margin: 40px 0; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
         textarea { width: 100%; background: rgba(0,0,0,0.4); border: 1px solid var(--border); border-radius: 16px; color: white; padding: 18px; font-size: 16px; resize: none; margin-bottom: 20px; outline: none; transition: 0.3s; }
         textarea:focus { border-color: var(--brand); }
         
         .ai-controls { display: flex; gap: 12px; }
-        select { background: #0f172a; color: white; border: 1px solid var(--border); padding: 14px; border-radius: 14px; outline: none; font-weight: 600; cursor: pointer; }
+        select { background: #151815; color: white; border: 1px solid var(--border); padding: 14px; border-radius: 14px; outline: none; font-weight: 600; cursor: pointer; }
 
         .btn-ai { flex: 2; padding: 16px; background: var(--brand); color: #000; border: none; border-radius: 14px; font-weight: 900; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         .btn-ai:hover { background: white; transform: translateY(-3px); box-shadow: 0 10px 20px var(--brand-glow); }
         .btn-ai:disabled { opacity: 0.6; cursor: wait; transform: none; }
 
         #ai-preview { display: none; margin-top: 25px; padding: 25px; background: rgba(0,0,0,0.4); border-radius: 20px; border: 1px dashed var(--brand); animation: fadeIn 0.5s ease-out; }
-        .error-toast { background: rgba(255, 51, 68, 0.1); color: var(--danger); padding: 15px; border-radius: 12px; margin-bottom: 15px; border: 1px solid rgba(255,51,68,0.2); font-size: 0.85rem; display: none; text-align: center; font-weight: bold; }
+        .error-toast { background: rgba(255,51,68, 0.1); color: var(--danger); padding: 15px; border-radius: 12px; margin-bottom: 15px; border: 1px solid rgba(255,51,68,0.2); font-size: 0.85rem; display: none; text-align: center; font-weight: bold; }
         
         /* FOOD LOG TABLE */
         .food-table { width: 100%; border-collapse: collapse; margin-top: 30px; }
         .food-table tr { transition: 0.3s; }
         .food-table tr:hover { background: rgba(255,255,255,0.01); }
         .food-table td { padding: 18px 15px; border-bottom: 1px solid rgba(255,255,255,0.02); }
-        .meal-tag { font-size: 0.6rem; font-weight: 900; color: var(--brand); background: rgba(0, 240, 255, 0.05); padding: 4px 8px; border-radius: 6px; text-transform: uppercase; }
+        .meal-tag { font-size: 0.6rem; font-weight: 900; color: var(--brand); background: rgba(185,243,75, 0.05); padding: 4px 8px; border-radius: 6px; text-transform: uppercase; }
         .qty-tag { font-size: 0.7rem; color: var(--text-dim); font-weight: 700; background: rgba(255,255,255,0.03); padding: 2px 8px; border-radius: 4px; margin-top: 4px; display: inline-block; }
         
         .loading { display: none; text-align: center; color: var(--brand); margin: 20px 0; font-weight: 900; letter-spacing: 2px; font-size: 0.75rem; }
         
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     </style>
+<link rel="stylesheet" href="premium-athletic.css">
+
+<link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body>
+<body class="fp-cinema fp-workspace fp-nutrition_log"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="dashboard.php">Home</a><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="container">
         <!-- Top Navigation -->

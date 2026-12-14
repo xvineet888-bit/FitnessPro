@@ -13,7 +13,7 @@
         
         body {
             margin: 0;
-            background: #0f172a; /* Dark Slate */
+            background: #151815; /* Dark Slate */
             color: white;
         }
 
@@ -35,19 +35,19 @@
         .tab-container {
             display: flex;
             justify-content: center;
-            background: #1e293b;
+            background: #202520;
             position: sticky;
             top: 0;
             z-index: 100;
             box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-            border-bottom: 1px solid #334155;
+            border-bottom: 1px solid #394239;
         }
 
         .tab-btn {
             padding: 20px 40px;
             background: transparent;
             border: none;
-            color: #94a3b8;
+            color: #a9b3a8;
             font-size: 1.1rem;
             font-weight: bold;
             cursor: pointer;
@@ -57,7 +57,7 @@
         }
 
         .tab-btn:hover { color: white; background: rgba(255,255,255,0.05); }
-        .tab-btn.active { color: #9b59b6; border-bottom: 3px solid #9b59b6; background: rgba(155, 89, 182, 0.05); }
+        .tab-btn.active { color: #9b59b6; border-bottom: 3px solid #9b59b6; background: rgba(155,89,182, 0.05); }
 
         /* --- SPLIT SELECTOR --- */
         .split-selector {
@@ -70,8 +70,8 @@
 
         .split-btn {
             padding: 12px 25px;
-            background: #1e293b;
-            border: 1px solid #475569;
+            background: #202520;
+            border: 1px solid #879486;
             color: #cbd5e1;
             border-radius: 30px;
             cursor: pointer;
@@ -81,7 +81,7 @@
         }
 
         .split-btn:hover { border-color: #9b59b6; color: white; }
-        .split-btn.active-split { background: #9b59b6; color: white; border-color: #9b59b6; box-shadow: 0 0 15px rgba(155, 89, 182, 0.4); }
+        .split-btn.active-split { background: #9b59b6; color: white; border-color: #9b59b6; box-shadow: 0 0 15px rgba(155,89,182, 0.4); }
 
         /* --- CONTENT WRAPPER --- */
         .content-area {
@@ -117,17 +117,17 @@
 
         /* --- ACCORDION & CARDS --- */
         .day-card {
-            background: #1e293b;
+            background: #202520;
             margin-bottom: 20px;
             border-radius: 12px;
             overflow: hidden;
-            border: 1px solid #334155;
+            border: 1px solid #394239;
             box-shadow: 0 4px 6px rgba(0,0,0,0.2);
         }
 
         .day-header {
             padding: 25px;
-            background: linear-gradient(to right, #334155, #1e293b);
+            background: linear-gradient(to right, #394239, #202520);
             cursor: pointer;
             display: flex;
             justify-content: space-between;
@@ -136,7 +136,7 @@
             font-size: 1.3rem;
             transition: 0.3s;
         }
-        .day-header:hover { background: #475569; padding-left: 30px; }
+        .day-header:hover { background: #879486; padding-left: 30px; }
         .day-header span { color: #9b59b6; font-size: 0.8em; }
 
         .day-content { padding: 0; display: none; }
@@ -147,16 +147,16 @@
             display: grid;
             grid-template-columns: 120px 1fr auto;
             gap: 25px;
-            background: #0f172a;
+            background: #151815;
             padding: 20px;
-            border-bottom: 1px solid #334155;
+            border-bottom: 1px solid #394239;
             align-items: center;
         }
         
         @media (max-width: 600px) { .exercise-item { grid-template-columns: 80px 1fr; } .video-btn-container { grid-column: 1 / -1; width: 100%; } }
 
         .exercise-item:last-child { border-bottom: none; }
-        .exercise-item:hover { background: #152036; }
+        .exercise-item:hover { background: #202520; }
 
         .ex-img {
             width: 100%;
@@ -164,22 +164,22 @@
             background: #000;
             border-radius: 8px;
             object-fit: cover;
-            border: 1px solid #334155;
+            border: 1px solid #394239;
         }
 
         .ex-details h3 { margin: 0 0 8px 0; font-size: 1.2rem; color: white; display: flex; align-items: center; gap: 10px; }
-        .ex-details p { margin: 0; color: #94a3b8; font-size: 0.95rem; line-height: 1.4; }
+        .ex-details p { margin: 0; color: #a9b3a8; font-size: 0.95rem; line-height: 1.4; }
         
         .sets-badge {
             display: inline-block;
-            background: rgba(155, 89, 182, 0.1);
+            background: rgba(155,89,182, 0.1);
             color: #9b59b6;
             padding: 4px 10px;
             border-radius: 4px;
             font-weight: bold;
             font-size: 0.9rem;
             margin-top: 10px;
-            border: 1px solid rgba(155, 89, 182, 0.3);
+            border: 1px solid rgba(155,89,182, 0.3);
         }
 
         .tag { font-size: 0.7em; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; font-weight: bold; }
@@ -192,7 +192,7 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: #334155;
+            background: #394239;
             color: white;
             padding: 10px 15px;
             text-decoration: none;
@@ -200,13 +200,13 @@
             font-weight: bold;
             font-size: 0.9rem;
             transition: 0.3s;
-            border: 1px solid #475569;
+            border: 1px solid #879486;
         }
         .video-btn:hover { background: #9b59b6; border-color: #9b59b6; transform: translateY(-2px); }
 
         /* --- NUTRITION --- */
         .meal-card {
-            background: #1e293b;
+            background: #202520;
             border-radius: 15px;
             padding: 30px;
             margin-bottom: 30px;
@@ -215,18 +215,21 @@
         }
 
         .meal-title { font-size: 1.6rem; color: #2ecc71; margin-bottom: 20px; font-weight: bold; }
-        .food-option { background: rgba(0,0,0,0.2); padding: 15px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #334155; }
+        .food-option { background: rgba(0,0,0,0.2); padding: 15px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #394239; }
         .food-option strong { display: block; margin-bottom: 5px; color: white; font-size: 1.1rem; }
-        .food-option span { color: #94a3b8; font-size: 0.95rem; }
+        .food-option span { color: #a9b3a8; font-size: 0.95rem; }
 
-        .back-btn { display: inline-block; margin-top: 40px; padding: 15px 30px; background: #334155; color: white; text-decoration: none; border-radius: 30px; font-weight: bold; margin-bottom: 40px; transition: 0.3s; }
+        .back-btn { display: inline-block; margin-top: 40px; padding: 15px 30px; background: #394239; color: white; text-decoration: none; border-radius: 30px; font-weight: bold; margin-bottom: 40px; transition: 0.3s; }
         .back-btn:hover { background: #9b59b6; color: white; }
         
         .center-btn-container { text-align: center; }
 
     </style>
+<link rel="stylesheet" href="premium-athletic.css">
+
+<link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body>
+<body class="fp-cinema fp-workspace fp-weight_gain"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="dashboard.php">Home</a><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="hero">
         <h1>Healthy <span>Weight Gain</span></h1>

@@ -75,11 +75,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
         :root { 
-            --brand: #00f0ff; 
+            --brand: #b9f34b; 
             --danger: #ff4757; 
-            --bg: #0f172a; 
-            --card: #1e293b; 
-            --border: rgba(255, 255, 255, 0.1); 
+            --bg: #151815; 
+            --card: #202520; 
+            --border: rgba(255,255,255, 0.1); 
             --text: #f8fafc;
         }
 
@@ -108,7 +108,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         .logo { font-size: 2rem; font-weight: 800; margin-bottom: 5px; text-transform: uppercase; }
         .logo span { color: var(--brand); }
-        .subtitle { color: #94a3b8; font-size: 0.9rem; margin-bottom: 30px; }
+        .subtitle { color: #a9b3a8; font-size: 0.9rem; margin-bottom: 30px; }
 
         /* Maintenance & Error Boxes */
         .alert {
@@ -121,21 +121,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             gap: 10px;
             text-align: left;
         }
-        .alert-error { background: rgba(255, 71, 87, 0.1); color: var(--danger); border: 1px solid rgba(255, 71, 87, 0.2); }
-        .alert-maint { background: rgba(241, 196, 15, 0.1); color: #f1c40f; border: 1px solid rgba(241, 196, 15, 0.2); justify-content: center; font-weight: bold; }
+        .alert-error { background: rgba(255,71,87, 0.1); color: var(--danger); border: 1px solid rgba(255,71,87, 0.2); }
+        .alert-maint { background: rgba(241,196,15, 0.1); color: #f1c40f; border: 1px solid rgba(241,196,15, 0.2); justify-content: center; font-weight: bold; }
 
         /* Form Styling */
         .form-group { text-align: left; margin-bottom: 20px; }
-        label { display: block; font-size: 0.75rem; font-weight: 600; color: #94a3b8; margin-bottom: 8px; text-transform: uppercase; }
+        label { display: block; font-size: 0.75rem; font-weight: 600; color: #a9b3a8; margin-bottom: 8px; text-transform: uppercase; }
         
         .input-box { position: relative; }
-        .input-box i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #64748b; }
+        .input-box i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #9ca89b; }
         
         input {
             width: 100%;
             padding: 14px 15px 14px 45px;
-            background: #0f172a;
-            border: 1px solid #334155;
+            background: #151815;
+            border: 1px solid #394239;
             border-radius: 12px;
             color: white;
             font-size: 1rem;
@@ -148,7 +148,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             width: 100%;
             padding: 16px;
             background: var(--brand);
-            color: #0f172a;
+            color: #151815;
             border: none;
             border-radius: 12px;
             font-weight: 700;
@@ -159,11 +159,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
         .btn-login:hover { background: white; transform: translateY(-2px); }
 
-        .footer { margin-top: 25px; font-size: 0.9rem; color: #94a3b8; }
+        .footer { margin-top: 25px; font-size: 0.9rem; color: #a9b3a8; }
         .footer a { color: var(--brand); text-decoration: none; font-weight: 600; }
     </style>
+<link rel="stylesheet" href="premium-athletic.css">
+
+<link rel="stylesheet" href="cinematic-ui.css?v=3">
 </head>
-<body>
+<body class="fp-cinema fp-login"><aside class="fp-auth-art"><a href="index.php" class="fp-brand">FITNESS<span>PRO</span></a><div><small>YOUR FITNESS JOURNEY</small><h1>Build a stronger you.</h1><p>Train. Recover. Repeat.</p></div></aside>
 
     <div class="login-card">
         <div class="logo">Fitness<span>Pro</span></div>

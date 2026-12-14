@@ -69,13 +69,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
     <style>
         :root {
-            --brand: #00f0ff;
-            --brand-gradient: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
-            --bg: #0f172a;
-            --card: #1e293b;
+            --brand: #b9f34b;
+            --brand-gradient: linear-gradient(135deg, #b9f34b 0%, #76a923 100%);
+            --bg: #151815;
+            --card: #202520;
             --text: #f8fafc;
             --error: #f87171;
-            --border: rgba(255, 255, 255, 0.05);
+            --border: rgba(255,255,255, 0.05);
         }
 
         * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
@@ -83,7 +83,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         body {
             margin: 0;
             background-color: var(--bg);
-            background-image: radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.03) 0%, transparent 100%);
+            background-image: radial-gradient(circle at 50% 50%, rgba(185,243,75, 0.03) 0%, transparent 100%);
             color: var(--text);
             display: flex;
             justify-content: center;
@@ -99,7 +99,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             padding: 45px;
             border-radius: 30px;
             border: 1px solid var(--border);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 25px 50px -12px rgba(0,0,0, 0.5);
             text-align: center;
             animation: slideUp 0.6s ease-out;
         }
@@ -112,16 +112,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         .logo { font-size: 2rem; font-weight: 900; text-transform: uppercase; letter-spacing: -1.5px; margin-bottom: 8px; }
         .logo span { color: var(--brand); }
 
-        .subtitle { color: #94a3b8; font-size: 0.95rem; margin-bottom: 35px; }
+        .subtitle { color: #a9b3a8; font-size: 0.95rem; margin-bottom: 35px; }
 
         .error-alert {
-            background: rgba(248, 113, 113, 0.1);
+            background: rgba(248,113,113, 0.1);
             color: var(--error);
             padding: 14px;
             border-radius: 12px;
             font-size: 0.85rem;
             margin-bottom: 25px;
-            border: 1px solid rgba(248, 113, 113, 0.2);
+            border: 1px solid rgba(248,113,113, 0.2);
             display: flex;
             align-items: center;
             gap: 10px;
@@ -134,7 +134,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             display: block;
             font-size: 0.8rem;
             font-weight: 600;
-            color: #94a3b8;
+            color: #a9b3a8;
             margin-bottom: 8px;
             margin-left: 5px;
             text-transform: uppercase;
@@ -147,14 +147,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             left: 15px;
             top: 50%;
             transform: translateY(-50%);
-            color: #64748b;
+            color: #9ca89b;
         }
 
         input {
             width: 100%;
             padding: 14px 15px 14px 45px;
-            background: #0f172a;
-            border: 1px solid #334155;
+            background: #151815;
+            border: 1px solid #394239;
             border-radius: 12px;
             color: white;
             font-size: 1rem;
@@ -162,7 +162,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             transition: 0.3s;
         }
 
-        input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.1); }
+        input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(185,243,75, 0.1); }
 
         .btn-register {
             width: 100%;
@@ -177,18 +177,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             transition: 0.3s;
             margin-top: 15px;
             text-transform: uppercase;
-            box-shadow: 0 10px 20px rgba(0, 210, 255, 0.2);
+            box-shadow: 0 10px 20px rgba(185,243,75, 0.2);
         }
 
-        .btn-register:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(0, 210, 255, 0.3); }
+        .btn-register:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(185,243,75, 0.3); }
 
-        .footer-links { margin-top: 30px; font-size: 0.95rem; color: #64748b; }
+        .footer-links { margin-top: 30px; font-size: 0.95rem; color: #9ca89b; }
         .footer-links a { color: var(--brand); text-decoration: none; font-weight: 600; }
 
-        .back-home { display: inline-block; margin-top: 25px; font-size: 0.85rem; color: #475569; text-decoration: none; }
+        .back-home { display: inline-block; margin-top: 25px; font-size: 0.85rem; color: #879486; text-decoration: none; }
     </style>
+<link rel="stylesheet" href="premium-athletic.css">
+
+<link rel="stylesheet" href="cinematic-ui.css?v=3">
 </head>
-<body>
+<body class="fp-cinema fp-register"><aside class="fp-auth-art"><a href="index.php" class="fp-brand">FITNESS<span>PRO</span></a><div><small>YOUR FITNESS JOURNEY</small><h1>Build a stronger you.</h1><p>Train. Recover. Repeat.</p></div></aside>
 
     <div class="register-card">
         <div class="logo">Fitness<span>Pro</span></div>

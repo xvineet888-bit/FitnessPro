@@ -73,13 +73,13 @@ if ($total_score >= 50) { $rank = "ABSOLUTE BEAST"; $rank_color = "#ff4757"; }
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800;900&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
     <style>
         :root { 
-            --brand: #00f0ff; 
-            --brand-glow: rgba(0, 240, 255, 0.4);
-            --bg: #030712; 
-            --card: rgba(17, 24, 39, 0.9); 
-            --border: rgba(255, 255, 255, 0.1); 
-            --locked: #1e293b;
-            --text-dim: #64748b;
+            --brand: #b9f34b; 
+            --brand-glow: rgba(185,243,75, 0.4);
+            --bg: #101210; 
+            --card: rgba(27,32,27, 0.9); 
+            --border: rgba(255,255,255, 0.1); 
+            --locked: #202520;
+            --text-dim: #9ca89b;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
@@ -89,8 +89,8 @@ if ($total_score >= 50) { $rank = "ABSOLUTE BEAST"; $rank_color = "#ff4757"; }
             color: white; 
             min-height: 100vh;
             background-image: 
-                radial-gradient(circle at 20% 20%, rgba(0, 240, 255, 0.05) 0%, transparent 40%),
-                radial-gradient(circle at 80% 80%, rgba(155, 89, 182, 0.05) 0%, transparent 40%);
+                radial-gradient(circle at 20% 20%, rgba(185,243,75, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(155,89,182, 0.05) 0%, transparent 40%);
             padding-bottom: 50px;
             overflow-x: hidden;
         }
@@ -194,14 +194,14 @@ if ($total_score >= 50) { $rank = "ABSOLUTE BEAST"; $rank_color = "#ff4757"; }
             transition: 0.4s;
         }
 
-        .node-info h3 { font-size: 0.9rem; font-weight: 800; color: #94a3b8; text-transform: uppercase; margin-bottom: 2px; }
-        .node-info p { font-size: 0.65rem; color: #475569; font-weight: 600; }
+        .node-info h3 { font-size: 0.9rem; font-weight: 800; color: #a9b3a8; text-transform: uppercase; margin-bottom: 2px; }
+        .node-info p { font-size: 0.65rem; color: #879486; font-weight: 600; }
 
         .lvl-badge {
             position: absolute;
             top: -10px; right: -10px;
             background: var(--locked);
-            color: #64748b;
+            color: #9ca89b;
             font-family: 'JetBrains Mono';
             padding: 4px 10px;
             border-radius: 10px;
@@ -211,10 +211,10 @@ if ($total_score >= 50) { $rank = "ABSOLUTE BEAST"; $rank_color = "#ff4757"; }
         }
 
         /* Active Unlocked States */
-        .node.active { border-color: var(--brand); background: rgba(0, 240, 255, 0.03); }
+        .node.active { border-color: var(--brand); background: rgba(185,243,75, 0.03); }
         .node.active .node-icon { background: var(--brand); color: #000; box-shadow: 0 0 15px var(--brand-glow); }
         .node.active .node-info h3 { color: white; }
-        .node.active .node-info p { color: #94a3b8; }
+        .node.active .node-info p { color: #a9b3a8; }
         .node.active .lvl-badge { background: var(--brand); color: #000; border-color: var(--brand); }
 
         .node:hover { transform: translateY(-5px) scale(1.02); border-color: var(--brand); }
@@ -225,7 +225,7 @@ if ($total_score >= 50) { $rank = "ABSOLUTE BEAST"; $rank_color = "#ff4757"; }
             width: fit-content; margin: 40px auto;
             background: rgba(255,255,255,0.03);
             border: 1px solid var(--border);
-            color: #64748b;
+            color: #9ca89b;
             padding: 15px 35px;
             border-radius: 50px;
             text-decoration: none;
@@ -242,8 +242,11 @@ if ($total_score >= 50) { $rank = "ABSOLUTE BEAST"; $rank_color = "#ff4757"; }
             .header h1 { font-size: 1.8rem; }
         }
     </style>
+<link rel="stylesheet" href="premium-athletic.css">
+
+<link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body>
+<body class="fp-cinema fp-workspace fp-skill_tree"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="dashboard.php">Home</a><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="container">
         

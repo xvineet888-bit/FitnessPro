@@ -136,7 +136,7 @@ if ($start_w > 0 && $latest_w > 0 && $start_date != $latest_date) {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
-        :root { --brand: #9b59b6; --brand-glow: rgba(155, 89, 182, 0.3); --bg: #030712; --card: rgba(17, 24, 39, 0.8); --border: rgba(255, 255, 255, 0.08); }
+        :root { --brand: #9b59b6; --brand-glow: rgba(155,89,182, 0.3); --bg: #101210; --card: rgba(27,32,27, 0.8); --border: rgba(255,255,255, 0.08); }
         * { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
         
         body { 
@@ -166,13 +166,13 @@ if ($start_w > 0 && $latest_w > 0 && $start_date != $latest_date) {
         h1 { font-size: 1.6rem; font-weight: 800; margin: 0 0 20px 0; display: flex; align-items: center; gap: 12px; }
         
         .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 25px; }
-        .stat-item { background: rgba(255, 255, 255, 0.03); padding: 15px; border-radius: 18px; border: 1px solid var(--border); text-align: center; }
+        .stat-item { background: rgba(255,255,255, 0.03); padding: 15px; border-radius: 18px; border: 1px solid var(--border); text-align: center; }
         .stat-val { font-size: 1.4rem; font-weight: 800; display: block; color: white; margin-bottom: 2px; }
-        .stat-lbl { font-size: 0.65rem; color: #64748b; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; }
+        .stat-lbl { font-size: 0.65rem; color: #9ca89b; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; }
 
         /* FORECAST BOX */
         .forecast-box { 
-            background: linear-gradient(90deg, rgba(155, 89, 182, 0.1), transparent); 
+            background: linear-gradient(90deg, rgba(155,89,182, 0.1), transparent); 
             border-radius: 18px; 
             padding: 15px; 
             border-left: 4px solid var(--brand); 
@@ -182,7 +182,7 @@ if ($start_w > 0 && $latest_w > 0 && $start_date != $latest_date) {
             gap: 15px; 
         }
         .forecast-icon { color: var(--brand); font-size: 1.2rem; }
-        .forecast-info h3 { margin: 0; font-size: 0.7rem; text-transform: uppercase; color: #94a3b8; }
+        .forecast-info h3 { margin: 0; font-size: 0.7rem; text-transform: uppercase; color: #a9b3a8; }
         .forecast-info p { margin: 2px 0 0 0; font-weight: 600; font-size: 0.95rem; color: #f8fafc; }
 
         form { display: flex; flex-direction: column; gap: 12px; }
@@ -219,7 +219,7 @@ if ($start_w > 0 && $latest_w > 0 && $start_date != $latest_date) {
             display: block; 
             text-align: center; 
             margin: 20px 0 40px; 
-            color: #64748b; 
+            color: #9ca89b; 
             text-decoration: none; 
             font-weight: 700; 
             font-size: 0.8rem; 
@@ -233,8 +233,11 @@ if ($start_w > 0 && $latest_w > 0 && $start_date != $latest_date) {
             .stat-val { font-size: 1.8rem; }
         }
     </style>
+<link rel="stylesheet" href="premium-athletic.css">
+
+<link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body>
+<body class="fp-cinema fp-workspace fp-weight_log"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="dashboard.php">Home</a><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
     <div class="container">
         
         <div class="glass-card">

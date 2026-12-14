@@ -80,12 +80,12 @@ $recovery_score = ($current_hours > 0) ? min(100, round(($current_hours / 8) * 1
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-        body { margin: 0; background: #0f172a; color: white; display: flex; justify-content: center; padding: 40px 20px; min-height: 100vh; }
+        body { margin: 0; background: #151815; color: white; display: flex; justify-content: center; padding: 40px 20px; min-height: 100vh; }
         .container { width: 100%; max-width: 800px; }
 
         .glass-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255,255,255, 0.03);
+            border: 1px solid rgba(255,255,255, 0.1);
             border-radius: 30px;
             padding: 30px;
             backdrop-filter: blur(15px);
@@ -94,20 +94,20 @@ $recovery_score = ($current_hours > 0) ? min(100, round(($current_hours / 8) * 1
         }
 
         h1 { font-size: 2rem; margin: 0 0 5px 0; color: #9b59b6; text-transform: uppercase; letter-spacing: 1px; }
-        .subtitle { color: #94a3b8; font-size: 0.9rem; margin-bottom: 30px; }
+        .subtitle { color: #a9b3a8; font-size: 0.9rem; margin-bottom: 30px; }
 
         /* --- STATS GRID --- */
         .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px; }
-        .stat-item { background: rgba(155, 89, 182, 0.1); padding: 20px; border-radius: 20px; border-left: 4px solid #9b59b6; text-align: center; }
+        .stat-item { background: rgba(155,89,182, 0.1); padding: 20px; border-radius: 20px; border-left: 4px solid #9b59b6; text-align: center; }
         .stat-val { font-size: 2rem; font-weight: 800; display: block; }
-        .stat-lbl { font-size: 0.7rem; color: #94a3b8; text-transform: uppercase; font-weight: bold; }
+        .stat-lbl { font-size: 0.7rem; color: #a9b3a8; text-transform: uppercase; font-weight: bold; }
 
         /* --- LOG FORM --- */
         .log-form { display: grid; grid-template-columns: 1.5fr 1.5fr 1fr auto; gap: 15px; align-items: end; background: rgba(0,0,0,0.2); padding: 20px; border-radius: 20px; }
         @media (max-width: 700px) { .log-form { grid-template-columns: 1fr; } }
 
         label { display: block; font-size: 0.75rem; color: #bdc3c7; margin-bottom: 6px; font-weight: 600; }
-        input, select { width: 100%; padding: 12px; background: #1e293b; border: 1px solid #334155; border-radius: 12px; color: white; outline: none; }
+        input, select { width: 100%; padding: 12px; background: #202520; border: 1px solid #394239; border-radius: 12px; color: white; outline: none; }
         input:focus { border-color: #9b59b6; }
 
         .btn-save { padding: 12px 25px; background: #9b59b6; color: white; border: none; border-radius: 12px; font-weight: bold; cursor: pointer; transition: 0.3s; }
@@ -115,26 +115,29 @@ $recovery_score = ($current_hours > 0) ? min(100, round(($current_hours / 8) * 1
 
         /* --- HISTORY TABLE --- */
         .history-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        .history-table th { text-align: left; font-size: 0.75rem; color: #64748b; text-transform: uppercase; padding: 12px; border-bottom: 1px solid #334155; }
+        .history-table th { text-align: left; font-size: 0.75rem; color: #9ca89b; text-transform: uppercase; padding: 12px; border-bottom: 1px solid #394239; }
         .history-table td { padding: 15px 12px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.95rem; }
         .quality-badge { padding: 3px 10px; border-radius: 10px; font-size: 0.75rem; font-weight: bold; }
-        .Excellent { background: rgba(46, 204, 113, 0.2); color: #2ecc71; }
-        .Good { background: rgba(52, 152, 219, 0.2); color: #3498db; }
-        .Fair { background: rgba(241, 196, 15, 0.2); color: #f1c40f; }
-        .Poor { background: rgba(231, 76, 60, 0.2); color: #e74c3c; }
+        .Excellent { background: rgba(46,204,113, 0.2); color: #2ecc71; }
+        .Good { background: rgba(52,152,219, 0.2); color: #3498db; }
+        .Fair { background: rgba(241,196,15, 0.2); color: #f1c40f; }
+        .Poor { background: rgba(231,76,60, 0.2); color: #e74c3c; }
 
         .btn-del { color: #e74c3c; cursor: pointer; transition: 0.2s; opacity: 0.6; }
         .btn-del:hover { opacity: 1; transform: scale(1.2); }
 
         .chart-container { height: 220px; }
-        .back-link { display: block; text-align: center; margin-top: 30px; color: #64748b; text-decoration: none; }
+        .back-link { display: block; text-align: center; margin-top: 30px; color: #9ca89b; text-decoration: none; }
         .back-link:hover { color: white; }
 
         .msg-toast { position: fixed; top: 20px; background: #2ecc71; color: white; padding: 12px 25px; border-radius: 30px; font-weight: bold; z-index: 1000; display: <?php echo $message ? 'block' : 'none'; ?>; animation: slideDown 3s forwards; }
         @keyframes slideDown { 0%, 100% { transform: translateY(-100px); opacity: 0; } 10%, 90% { transform: translateY(0); opacity: 1; } }
     </style>
+<link rel="stylesheet" href="premium-athletic.css">
+
+<link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body>
+<body class="fp-cinema fp-workspace fp-sleep_log"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="dashboard.php">Home</a><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <?php if($message): ?><div class="msg-toast"><?php echo $message; ?></div><?php endif; ?>
 

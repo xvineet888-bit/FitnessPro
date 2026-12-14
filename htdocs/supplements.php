@@ -84,11 +84,11 @@ if ($db_ready) {
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
         :root { 
-            --brand: #00f0ff; 
-            --brand-glow: rgba(0, 240, 255, 0.4);
-            --bg: #030712; 
-            --card: rgba(17, 24, 39, 0.8); 
-            --border: rgba(255, 255, 255, 0.08); 
+            --brand: #b9f34b; 
+            --brand-glow: rgba(185,243,75, 0.4);
+            --bg: #101210; 
+            --card: rgba(27,32,27, 0.8); 
+            --border: rgba(255,255,255, 0.08); 
             --danger: #ff4757;
             --success: #2ecc71;
             --warning: #f1c40f;
@@ -100,7 +100,7 @@ if ($db_ready) {
             background: var(--bg); 
             color: white; 
             min-height: 100vh;
-            background-image: radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.05) 0%, transparent 70%);
+            background-image: radial-gradient(circle at 50% 0%, rgba(185,243,75, 0.05) 0%, transparent 70%);
             padding: 20px;
         }
 
@@ -124,7 +124,7 @@ if ($db_ready) {
         form { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
         .full { grid-column: 1 / -1; }
 
-        label { display: block; font-size: 0.7rem; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 5px; margin-left: 5px; }
+        label { display: block; font-size: 0.7rem; font-weight: 700; color: #9ca89b; text-transform: uppercase; margin-bottom: 5px; margin-left: 5px; }
         input { 
             width: 100%; padding: 14px; background: rgba(0,0,0,0.3); 
             border: 1px solid var(--border); border-radius: 12px; 
@@ -157,7 +157,7 @@ if ($db_ready) {
         
         .supp-info { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; }
         .supp-name { font-size: 1.1rem; font-weight: 800; color: white; }
-        .supp-days { font-size: 0.7rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+        .supp-days { font-size: 0.7rem; font-weight: 700; color: #9ca89b; text-transform: uppercase; }
 
         /* Progress Bar */
         .bar-bg { width: 100%; height: 10px; background: rgba(255,255,255,0.05); border-radius: 10px; overflow: hidden; margin: 10px 0; }
@@ -179,21 +179,21 @@ if ($db_ready) {
             box-shadow: 0 5px 15px var(--brand-glow);
         }
         
-        .btn-del { color: #4b5563; padding: 10px; text-decoration: none; font-size: 1rem; transition: 0.3s; }
+        .btn-del { color: #929e91; padding: 10px; text-decoration: none; font-size: 1rem; transition: 0.3s; }
         .btn-del:hover { color: var(--danger); transform: scale(1.2); }
 
         .low-stock { color: var(--danger); font-weight: 800; font-size: 0.7rem; margin-top: 5px; display: block; }
 
         .alert { text-align: center; padding: 15px; border-radius: 12px; margin-bottom: 25px; font-weight: bold; }
-        .alert-success { background: rgba(46, 204, 113, 0.1); border: 1px solid #2ecc71; color: #2ecc71; }
-        .alert-error { background: rgba(231, 76, 60, 0.1); border: 1px solid #e74c3c; color: #e74c3c; }
+        .alert-success { background: rgba(46,204,113, 0.1); border: 1px solid #2ecc71; color: #2ecc71; }
+        .alert-error { background: rgba(231,76,60, 0.1); border: 1px solid #e74c3c; color: #e74c3c; }
 
         /* EXIT BUTTON HOVER */
         .back-link { 
             display: block; 
             text-align: center; 
             margin: 30px auto 40px; 
-            color: #64748b; 
+            color: #9ca89b; 
             text-decoration: none; 
             font-weight: 700; 
             font-size: 0.8rem; 
@@ -216,8 +216,11 @@ if ($db_ready) {
             form { grid-template-columns: 1fr; }
         }
     </style>
+<link rel="stylesheet" href="premium-athletic.css">
+
+<link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body>
+<body class="fp-cinema fp-workspace fp-supplements"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="dashboard.php">Home</a><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="container">
         <div class="header">

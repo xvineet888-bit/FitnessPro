@@ -78,11 +78,11 @@ function isLive($ts) { return (strtotime($ts) > strtotime("-3 minutes")); }
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root { 
-            --brand: #00f0ff; 
-            --bg: #030712; 
-            --card: rgba(17, 24, 39, 0.98); 
-            --border: rgba(255, 255, 255, 0.08); 
-            --text-dim: #64748b;
+            --brand: #b9f34b; 
+            --bg: #101210; 
+            --card: rgba(27,32,27, 0.98); 
+            --border: rgba(255,255,255, 0.08); 
+            --text-dim: #9ca89b;
         }
         
         * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
@@ -128,7 +128,7 @@ function isLive($ts) { return (strtotime($ts) > strtotime("-3 minutes")); }
             display: flex; 
             flex-direction: column; 
             gap: 12px; 
-            background: radial-gradient(circle at center, #0a1122 0%, #030712 100%);
+            background: radial-gradient(circle at center, #151815 0%, #101210 100%);
             -webkit-overflow-scrolling: touch; /* Smooth scroll on iOS */
         }
         
@@ -143,7 +143,7 @@ function isLive($ts) { return (strtotime($ts) > strtotime("-3 minutes")); }
         }
 
         .out { align-self: flex-end; background: var(--brand); color: #000; font-weight: 600; border-bottom-right-radius: 2px; }
-        .in { align-self: flex-start; background: #1f2937; border-bottom-left-radius: 2px; border: 1px solid var(--border); }
+        .in { align-self: flex-start; background: #202520; border-bottom-left-radius: 2px; border: 1px solid var(--border); }
         
         .time { font-size: 0.65rem; opacity: 0.5; display: block; margin-top: 4px; }
         .out .time { text-align: right; color: rgba(0,0,0,0.5); }
@@ -198,8 +198,11 @@ function isLive($ts) { return (strtotime($ts) > strtotime("-3 minutes")); }
         ::-webkit-scrollbar { width: 4px; }
         ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
     </style>
+<link rel="stylesheet" href="premium-athletic.css">
+
+<link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body>
+<body class="fp-cinema fp-nexus_sync">
     <div class="header">
         <a href="inbox.php" style="color:white; text-decoration:none; padding: 5px;"><i class="fa-solid fa-chevron-left"></i></a>
         <img src="uploads/<?php echo ($target['profile_pic'] ? $target['profile_pic'] : 'default.png'); ?>" class="t-pic" onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'">
