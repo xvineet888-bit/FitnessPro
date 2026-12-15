@@ -137,7 +137,7 @@ $recovery_score = ($current_hours > 0) ? min(100, round(($current_hours / 8) * 1
 
 <link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body class="fp-cinema fp-workspace fp-sleep_log"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="dashboard.php">Home</a><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
+<body class="fp-cinema fp-workspace fp-sleep_log"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-dashboard-return" href="dashboard.php"><span aria-hidden="true">&#8592;</span> Dashboard</a><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <?php if($message): ?><div class="msg-toast"><?php echo $message; ?></div><?php endif; ?>
 
@@ -217,7 +217,7 @@ $recovery_score = ($current_hours > 0) ? min(100, round(($current_hours / 8) * 1
             </div>
         </div>
 
-        <a href="dashboard.php" class="back-link">&larr; Back to Dashboard</a>
+        
     </div>
 
     <script>

@@ -237,12 +237,12 @@ while($h_row = mysqli_fetch_assoc($res_history)) {
 
 <link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body class="fp-cinema fp-workspace fp-nutrition_log"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="dashboard.php">Home</a><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
+<body class="fp-cinema fp-workspace fp-nutrition_log"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-dashboard-return" href="dashboard.php"><span aria-hidden="true">&#8592;</span> Dashboard</a><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="container">
         <!-- Top Navigation -->
         <div class="nav-bar">
-            <a href="dashboard.php" class="exit-btn"><i class="fa-solid fa-arrow-left"></i> Dashboard </a>
+            
             <div class="nav-label">AI Nutrition Assistant</div>
         </div>
 

@@ -1,0 +1,25 @@
+/* Dashboard-only cinematic artwork; existing layout remains unchanged. */
+.guide-card:nth-child(4){--guide:url('images/cinematic/maintenance.webp')}
+.stats .stat{background:linear-gradient(90deg,#191919 12%,#191919e8 42%,#19191955 100%),var(--stat-art) center right/cover no-repeat;background-color:#191919}
+.stats .stat span{color:#ddd}
+.stats .stat strong,.stats .stat span{text-shadow:0 1px 4px #000}
+.stats .stat:nth-child(1){--stat-art:url('images/cinematic/workout.webp')}
+.stats .stat:nth-child(2){--stat-art:url('images/cinematic/mealprep.webp')}
+.stats .stat:nth-child(3){--stat-art:url('images/cinematic/hydration.webp')}
+.stats .stat:nth-child(4){--stat-art:url('images/cinematic/streak.webp')}
+
+/* Highlight the existing admin broadcast, without affecting other panels. */
+.workspace main > p.panel:first-child {
+  display:flex; align-items:center; gap:14px;
+  margin:0 0 20px; padding:18px 22px;
+  border:1px solid #b9f34b80; border-left:4px solid #b9f34b;
+  background:linear-gradient(100deg,#29351c,#171c13 75%,#191919);
+  color:#f2f8e9; font-size:clamp(15px,1.2vw,19px); font-weight:700;
+  line-height:1.5; overflow-wrap:anywhere;
+  box-shadow:0 4px 24px #b9f34b12;
+}
+.workspace main > p.panel:first-child::before {
+  content:"\26A1"; flex:0 0 auto; color:#b9f34b;
+  font-size:24px; line-height:1;
+}
+@media(max-width:600px){.workspace main > p.panel:first-child{padding:14px 16px;gap:10px}}

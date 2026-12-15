@@ -273,7 +273,7 @@
 
 <link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body class="fp-cinema fp-workspace fp-weight_loss"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="dashboard.php">Home</a><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
+<body class="fp-cinema fp-workspace fp-weight_loss"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-dashboard-return" href="dashboard.php"><span aria-hidden="true">&#8592;</span> Dashboard</a><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="hero">
         <h1>Healthy <span>Fat Loss</span></h1>
@@ -457,15 +457,15 @@
                     <p style="color:#e74c3c; margin-bottom:10px; padding:0 20px;">Perform exercises back-to-back with minimal rest.</p>
                     <div class="exercise-item"><img src="images/DB Bench Press.jpeg" class="ex-img"><div class="ex-details"><h3>DB Press</h3><span class="sets-badge">4 Sets x 12 Reps</span></div><div class="video-btn-container"><a href="https://www.youtube.com/results?search_query=dumbbell+bench+press+form" target="_blank" class="video-btn">Watch Demo</a></div></div>
                     <div class="exercise-item"><img src="images/Seated Cable Row.jpeg" class="ex-img"><div class="ex-details"><h3>Seated Row</h3><span class="sets-badge">4 Sets x 12 Reps</span></div><div class="video-btn-container"><a href="https://www.youtube.com/results?search_query=seated+cable+row+form" target="_blank" class="video-btn">Watch Demo</a></div></div>
-                    <div class="exercise-item"><img src="images/DB Shoulder Press.jpeg" class="ex-img" onerror="this.src='https://placehold.co/120x90/222/e74c3c?text=Shoulder'"><div class="ex-details"><h3>DB Shoulder Press</h3><span class="sets-badge">4 Sets x 12 Reps</span></div><div class="video-btn-container"><a href="https://www.youtube.com/results?search_query=dumbbell+shoulder+press+form" target="_blank" class="video-btn">Watch Demo</a></div></div>
-                    <div class="exercise-item"><img src="images/Plank.jpeg" class="ex-img" onerror="this.src='https://placehold.co/120x90/222/e74c3c?text=Plank'"><div class="ex-details"><h3>Plank</h3><span class="sets-badge">4 Sets x 60 Seconds</span></div><div class="video-btn-container"><a href="https://www.youtube.com/results?search_query=proper+plank+form" target="_blank" class="video-btn">Watch Demo</a></div></div>
+                    <div class="exercise-item"><img src="images/DB Shoulder Press.jpeg" class="ex-img" onerror="this.onerror=null;this.src='images/cinematic/exercise-fallback.svg'"><div class="ex-details"><h3>DB Shoulder Press</h3><span class="sets-badge">4 Sets x 12 Reps</span></div><div class="video-btn-container"><a href="https://www.youtube.com/results?search_query=dumbbell+shoulder+press+form" target="_blank" class="video-btn">Watch Demo</a></div></div>
+                    <div class="exercise-item"><img src="images/Plank.jpeg" class="ex-img" onerror="this.onerror=null;this.src='images/cinematic/exercise-fallback.svg'"><div class="ex-details"><h3>Plank</h3><span class="sets-badge">4 Sets x 60 Seconds</span></div><div class="video-btn-container"><a href="https://www.youtube.com/results?search_query=proper+plank+form" target="_blank" class="video-btn">Watch Demo</a></div></div>
                 </div>
             </div>
 
             <div class="day-card">
                 <div class="day-header" onclick="toggleDay(this)">DAY 2: LOWER BODY (Circuit) <span>&#9660;</span></div>
                 <div class="day-content">
-                    <div class="exercise-item"><img src="images/Goblet Squats.jpeg" class="ex-img" onerror="this.src='https://placehold.co/120x90/222/e74c3c?text=Squat'"><div class="ex-details"><h3>Goblet Squat</h3><span class="sets-badge">4 Sets x 15 Reps</span></div><div class="video-btn-container"><a href="https://www.youtube.com/results?search_query=goblet+squat" target="_blank" class="video-btn">Watch Demo</a></div></div>
+                    <div class="exercise-item"><img src="images/Goblet Squats.jpeg" class="ex-img" onerror="this.onerror=null;this.src='images/cinematic/exercise-fallback.svg'"><div class="ex-details"><h3>Goblet Squat</h3><span class="sets-badge">4 Sets x 15 Reps</span></div><div class="video-btn-container"><a href="https://www.youtube.com/results?search_query=goblet+squat" target="_blank" class="video-btn">Watch Demo</a></div></div>
                     <div class="exercise-item"><img src="images/Reverse Lunges.jpeg" class="ex-img"><div class="ex-details"><h3>Reverse Lunges</h3><span class="sets-badge">4 Sets x 12 Reps</span></div><div class="video-btn-container"><a href="https://www.youtube.com/results?search_query=reverse+lunge+form" target="_blank" class="video-btn">Watch Demo</a></div></div>
                     <div class="exercise-item"><img src="images/Box Step Ups.jpeg" class="ex-img"><div class="ex-details"><h3>Box Step Ups</h3><span class="sets-badge">4 Sets x 12 Reps</span></div><div class="video-btn-container"><a href="https://www.youtube.com/results?search_query=box+step+up+form" target="_blank" class="video-btn">Watch Demo</a></div></div>
                     <div class="exercise-item"><img src="images/Box Jumps.jpeg" class="ex-img"><div class="ex-details"><h3>Box Jumps</h3><span class="sets-badge">4 Sets x 10 Reps</span></div><div class="video-btn-container"><a href="https://www.youtube.com/results?search_query=box+jump+form" target="_blank" class="video-btn">Watch Demo</a></div></div>
@@ -555,7 +555,7 @@
     </div>
 
     <div class="center-btn-container">
-        <a href="dashboard.php" class="back-btn">&larr; Back to Dashboard</a>
+        
     </div>
 
     <script>

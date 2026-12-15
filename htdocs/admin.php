@@ -573,12 +573,13 @@ if ($stmt_all) {
 
     <div class="layout-wrapper">
         <header class="top-bar">
+            <a class="fp-dashboard-return" href="dashboard.php"><span aria-hidden="true">&#8592;</span> Dashboard</a>
             <div class="logo-area">
                 <h1>Fitness<span>Pro</span> Admin</h1>
             </div>
             <div class="time-area" style="display:flex; align-items:center; gap:20px;">
                 <div id="clock"></div>
-                <a href="dashboard.php" class="exit-btn">Return Home</a>
+                
             </div>
         </header>
 

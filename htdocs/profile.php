@@ -105,7 +105,7 @@ $pic_path = 'avatar.php?file=' . rawurlencode($filename);
 
 <link rel="stylesheet" href="cinematic-ui.css">
 </head>
-<body class="fp-cinema fp-workspace fp-profile"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="dashboard.php">Home</a><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
+<body class="fp-cinema fp-workspace fp-profile"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-dashboard-return" href="dashboard.php"><span aria-hidden="true">&#8592;</span> Dashboard</a><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
     <div class="container">
         <div class="header">
             <h2>Edit Profile</h2>
@@ -152,7 +152,7 @@ $pic_path = 'avatar.php?file=' . rawurlencode($filename);
 
             <button type="submit" class="btn">Save Changes</button>
         </form>
-        <a href="dashboard.php" class="back">Back to Dashboard</a>
+        
     </div>
 </body>
 </html>
