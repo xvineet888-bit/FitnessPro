@@ -13,7 +13,7 @@ date_default_timezone_set('Asia/Kolkata');
 // 1. Fetch Top Streaks
 $sql_streaks = "SELECT username, profile_pic, current_streak 
                 FROM users 
-                WHERE current_streak > 0 
+                WHERE current_streak > 0 AND is_banned=0 AND ".fpVisible('users.id')."  
                 ORDER BY current_streak DESC 
                 LIMIT 5";
 $res_streaks = mysqli_query($conn, $sql_streaks);
@@ -22,7 +22,7 @@ $res_streaks = mysqli_query($conn, $sql_streaks);
 $sql_active = "SELECT u.username, u.profile_pic, COUNT(w.id) as total_workouts 
                FROM users u 
                JOIN workouts w ON u.id = w.user_id 
-               GROUP BY u.id 
+               WHERE u.is_banned=0 AND ".fpVisible('u.id')." GROUP BY u.id 
                ORDER BY total_workouts DESC 
                LIMIT 5";
 $res_active = mysqli_query($conn, $sql_active);
@@ -207,7 +207,7 @@ $res_active = mysqli_query($conn, $sql_active);
 <link rel="stylesheet" href="premium-athletic.css">
 
 <link rel="stylesheet" href="cinematic-ui.css">
-</head>
+<link rel="stylesheet" href="fp-ui.css?v=1"><script defer src="fp-ui.js?v=1"></script></head>
 <body class="fp-cinema fp-workspace fp-leaderboard"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-dashboard-return" href="dashboard.php"><span aria-hidden="true">&#8592;</span> Dashboard</a><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="container">

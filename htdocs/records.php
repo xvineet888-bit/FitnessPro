@@ -10,16 +10,19 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
-$user_id = $_SESSION['user_id'];
+$user_id = (int)$_SESSION['user_id'];
 date_default_timezone_set('Asia/Kolkata');
 
 // --- 2. FETCH PRs ---
 // Finds the MAX weight for each exercise and captures the date it occurred.
-$sql = "SELECT exercise_name, MAX(weight) as max_weight, date_logged 
-        FROM workouts 
-        WHERE user_id = '$user_id' 
-        GROUP BY exercise_name 
-        ORDER BY max_weight DESC";
+$sql = "SELECT w.exercise_name, w.weight AS max_weight, MIN(w.date_logged) AS date_logged
+        FROM workouts w
+        JOIN (SELECT exercise_name, MAX(weight) AS best FROM workouts
+              WHERE user_id='$user_id' GROUP BY exercise_name) peaks
+          ON peaks.exercise_name=w.exercise_name AND peaks.best=w.weight
+        WHERE w.user_id='$user_id'
+        GROUP BY w.exercise_name, w.weight
+        ORDER BY max_weight DESC, w.exercise_name ASC";
 
 $result = mysqli_query($conn, $sql);
 ?>
@@ -193,7 +196,7 @@ $result = mysqli_query($conn, $sql);
 <link rel="stylesheet" href="premium-athletic.css">
 
 <link rel="stylesheet" href="cinematic-ui.css">
-</head>
+<link rel="stylesheet" href="fp-ui.css?v=1"><script defer src="fp-ui.js?v=1"></script></head>
 <body class="fp-cinema fp-workspace fp-records"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-dashboard-return" href="dashboard.php"><span aria-hidden="true">&#8592;</span> Dashboard</a><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="container">
@@ -212,7 +215,7 @@ $result = mysqli_query($conn, $sql);
                     <div class="trophy-icon"><i class="fa-solid fa-trophy"></i></div>
                     <div class="ex-name"><?php echo htmlspecialchars($row['exercise_name']); ?></div>
                     <div class="pr-weight"><?php echo number_format($row['max_weight'], 1); ?> <span>KG</span></div>
-                    <div class="pr-date">Captured on <?php echo date('M d, Y', strtotime($row['date_logged'])); ?></div>
+                    <div class="pr-date">First achieved on <?php echo date('M d, Y', strtotime($row['date_logged'])); ?></div>
                 </div>
             <?php 
                 endwhile;

@@ -62,3 +62,56 @@ body.fp-login,body.fp-register {height:auto!important;margin:0!important;}
 .fp-admin .top-bar .logo-area {margin-right:auto;}
 @media(max-width:760px){.fp-cinema .fp-dashboard-return,.fp-cinema .fp-nav a.fp-dashboard-return{padding:9px 12px!important;min-height:42px;} .fp-workspace .fp-nav .fp-brand{font-size:19px;} .fp-workspace .fp-nav .fp-account{padding:8px 10px;} }
 @media(max-width:380px){.fp-workspace .fp-nav{gap:8px;} .fp-workspace .fp-nav .fp-account{margin-left:0;} }
+
+
+/* Shared icon alignment. Keep large illustrations, spin animations and
+   brand fonts at their original size. */
+.fp-cinema :is(i.fa-solid,i.fa-brands,i.fa-regular){
+  flex-shrink:0;line-height:1;letter-spacing:normal;text-indent:0;text-align:center;
+}
+.fp-cinema :is(.input-box,.input-wrapper,.search-wrap,.admin-search-box)>i.fa-solid{
+  left:14px;top:50%;transform:translateY(-50%);width:20px;display:grid;
+  place-items:center;pointer-events:none;z-index:1;margin:0;
+}
+.fp-cinema :is(.input-box,.input-wrapper,.search-wrap,.admin-search-box)>input:not([type=hidden]){
+  padding-inline-start:46px;box-sizing:border-box;margin-block:0;
+}
+.fp-cinema :is(.icon-box,.node-icon,.upload-icon,.btn-nav,.btn-send,.nav-arrow,.act-btn,.btn-purge,.admin-remove-btn){
+  display:inline-flex;align-items:center;justify-content:center;
+  flex-shrink:0;box-sizing:border-box;line-height:1;padding:0;
+}
+.fp-cinema :is(.icon-box,.node-icon,.upload-icon,.btn-nav,.btn-send,.nav-arrow,.act-btn,.btn-purge,.admin-remove-btn)>i{
+  margin:0;pointer-events:none;
+}
+.fp-cinema .avatar-wrapper .upload-icon{width:36px;height:36px;margin:0;bottom:0;right:0;z-index:2}
+.fp-cinema :is(.section-label,.section-header,.nav-item,.btn-watch,.btn-take,.back-nav,.back-btn)>i:first-child{
+  min-width:1.25em;text-align:center;
+}
+.fp-cinema .node-info{min-width:0;overflow-wrap:anywhere}
+.fp-cinema .node .lvl-pill{flex-shrink:0}
+.fp-cinema .action-tray{align-items:center}
+.fp-cinema .action-tray .act-form{display:flex;align-items:center;padding:0;margin:0}
+.fp-cinema .action-tray .act-btn{width:38px;height:38px;margin:0}
+.fp-cinema .vault-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.fp-cinema .media-card .delete-form{top:20px;right:20px;width:auto;margin:0;padding:0;line-height:0}
+.fp-cinema .media-card .status-chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;max-width:calc(100% - 88px);box-sizing:border-box}
+.fp-cinema .media-card .media-caption{color:#f5f5f5}
+.fp-cinema .media-card .btn-purge{width:36px;height:36px;background:#201819ed;border:1px solid #fa858580;color:#ff9898}
+.fp-cinema .media-card .btn-purge:is(:hover,:focus-visible){transform:none;background:#9a2532;color:white}
+.fp-cinema .post-card .author-details{min-width:0;overflow-wrap:anywhere}
+.fp-cinema .post-card .author-avatar{flex:none}
+.fp-cinema .post-card .post-author:has(+form){padding-right:68px}
+.fp-cinema .post-card .admin-remove-btn{top:22px;right:16px;opacity:1;cursor:pointer;background:#432327;color:#ffb2b2}
+.fp-cinema .post-card .admin-remove-btn:is(:hover,:focus-visible){background:#a32732;color:white;transform:none}
+@media(max-width:540px){
+  .fp-cinema .nav-tabs .nav-item{min-width:0;flex:1;justify-content:center;padding:9px 6px;font-size:12px;line-height:1.25}
+  .fp-cinema .node{gap:10px;padding-inline:12px}
+  .fp-cinema .node-icon{width:40px;height:40px}
+}
+
+.fp-cinema .post-author>form{margin:0 0 0 auto;flex:none;line-height:0}
+.fp-cinema .post-author>form .admin-remove-btn{position:static;align-self:center}
+@media(max-width:440px){
+ .fp-cinema .post-author{padding:14px;gap:10px}
+ .fp-cinema .post-author .author-streak{letter-spacing:0}
+}

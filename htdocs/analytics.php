@@ -12,10 +12,13 @@ date_default_timezone_set('Asia/Kolkata');
 
 // --- 1. MUSCLE DISTRIBUTION LOGIC ---
 // Calculates sets per muscle group by joining workouts with the exercise library
-$sql_muscle = "SELECT el.muscle, COUNT(w.id) as set_count 
+$range=(int)($_GET['days']??0);
+if(!in_array($range,[7,30,90],true))$range=0;
+$period=$range?' AND w.date_logged >= DATE_SUB(CURDATE(), INTERVAL '.($range-1).' DAY) AND w.date_logged < DATE_ADD(CURDATE(), INTERVAL 1 DAY)':'';
+$sql_muscle = "SELECT COALESCE(el.muscle,'Other') muscle, COUNT(w.id) as set_count 
         FROM workouts w
-        JOIN exercise_library el ON w.exercise_name = el.name
-        WHERE w.user_id = '$user_id'
+        LEFT JOIN (SELECT name,MIN(muscle) muscle FROM exercise_library GROUP BY name) el ON w.exercise_name = el.name
+        WHERE w.user_id = '$user_id' $period
         GROUP BY el.muscle";
 
 $res_muscle = mysqli_query($conn, $sql_muscle);
@@ -165,7 +168,7 @@ $total_sets = array_sum($data);
 <link rel="stylesheet" href="premium-athletic.css">
 
 <link rel="stylesheet" href="cinematic-ui.css">
-</head>
+<link rel="stylesheet" href="fp-ui.css?v=2"><script defer src="fp-ui.js?v=2"></script></head>
 <body class="fp-cinema fp-workspace fp-analytics"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-dashboard-return" href="dashboard.php"><span aria-hidden="true">&#8592;</span> Dashboard</a><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="container">
@@ -173,6 +176,7 @@ $total_sets = array_sum($data);
             <h1>Workout <span>Analytics</span></h1>
             <p>Track training volume and muscle group distribution</p>
         </header>
+<div class="fp-chart-tools"><form class="fp-actions" method="get"><label>Muscle chart <select class="fp-chip" name="days" onchange="this.form.submit()"><?php foreach([0=>'All time',7=>'Last 7 days',30=>'Last 30 days',90=>'Last 90 days'] as $k=>$label):?><option value="<?=$k?>" <?=$range===$k?'selected':''?>><?=$label?></option><?php endforeach;?></select></label></form><a href="calendar.php" class="fp-chip">Activity calendar</a></div>
 
         <div class="analytics-grid">
             
@@ -202,8 +206,8 @@ $total_sets = array_sum($data);
                     <div class="legend-item">
                         <div class="dot" style="background:<?php echo $c; ?>; box-shadow: 0 0 8px <?php echo $c; ?>;"></div>
                         <div style="flex:1;">
-                            <span style="display:block; font-weight:700; color:white;"><?php echo $label; ?></span>
-                            <span style="font-family:'JetBrains Mono'; font-size:0.65rem; color:var(--text-dim);"><?php echo $data[$index]; ?> Units</span>
+                            <span style="display:block; font-weight:700; color:white;"><?php echo fpH($label); ?></span>
+                            <span style="font-family:'JetBrains Mono'; font-size:0.65rem; color:var(--text-dim);"><?php echo $data[$index]; ?> sets</span>
                         </div>
                     </div>
                     <?php endforeach; ?>

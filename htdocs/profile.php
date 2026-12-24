@@ -24,8 +24,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $gender = (string)($_POST['gender'] ?? '');
             $height = (float)($_POST['height'] ?? 0);
             $goal = (string)($_POST['goal'] ?? '');
-            $stmt = $conn->prepare('UPDATE users SET age=?, gender=?, height=?, goal=? WHERE id=?');
-            $stmt->bind_param('isdsi', $age, $gender, $height, $goal, $user_id);
+            if (isset($_POST['goal_weight'])) {
+                $raw = trim((string)$_POST['goal_weight']);
+                $target = $raw === '' ? 0.0 : filter_var($raw, FILTER_VALIDATE_FLOAT);
+                if ($raw !== '' && ($target === false || $target <= 0 || !is_finite($target))) {
+                    throw new RuntimeException('Enter a positive goal weight or leave it blank.');
+                }
+                $stmt = $conn->prepare('UPDATE users SET age=?, gender=?, height=?, goal=?, goal_weight=? WHERE id=?');
+                $stmt->bind_param('isdsdi', $age, $gender, $height, $goal, $target, $user_id);
+            } else {
+                $stmt = $conn->prepare('UPDATE users SET age=?, gender=?, height=?, goal=? WHERE id=?');
+                $stmt->bind_param('isdsi', $age, $gender, $height, $goal, $user_id);
+            }
             if (!$stmt->execute()) throw new RuntimeException('Profile update failed.');
             $stmt->close();
             $message = 'Profile updated!';
@@ -104,7 +114,7 @@ $pic_path = 'avatar.php?file=' . rawurlencode($filename);
 <link rel="stylesheet" href="premium-athletic.css">
 
 <link rel="stylesheet" href="cinematic-ui.css">
-</head>
+<link rel="stylesheet" href="fp-ui.css?v=1"><script defer src="fp-ui.js?v=1"></script></head>
 <body class="fp-cinema fp-workspace fp-profile"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-dashboard-return" href="dashboard.php"><span aria-hidden="true">&#8592;</span> Dashboard</a><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
     <div class="container">
         <div class="header">
@@ -143,6 +153,10 @@ $pic_path = 'avatar.php?file=' . rawurlencode($filename);
             <label>Height (cm)</label>
             <input type="number" name="height" step="0.1" value="<?php echo $user['height']; ?>">
 
+            <?php if (array_key_exists('goal_weight', $user)): ?>
+            <label for="goal-weight">Goal weight (kg, optional)</label>
+            <input id="goal-weight" name="goal_weight" type="number" step="any" min="0.01" value="<?= (float)$user['goal_weight'] > 0 ? (float)$user['goal_weight'] : '' ?>">
+            <?php endif; ?>
             <label>Main Goal</label>
             <select name="goal">
                 <option value="Muscle Gain" <?php if($user['goal'] == 'Muscle Gain') echo 'selected'; ?>>Muscle Gain</option>

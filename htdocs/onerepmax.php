@@ -15,7 +15,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $reps = (int)$_POST['reps'];
     $exercise_name = htmlspecialchars($_POST['exercise']);
 
-    if ($weight > 0 && $reps > 0) {
+    if ($weight > 0 && $reps > 0 && $reps < 37) {
         if ($reps == 1) {
             $one_rm = $weight;
         } else {
@@ -151,7 +151,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <link rel="stylesheet" href="premium-athletic.css">
 
 <link rel="stylesheet" href="cinematic-ui.css">
-</head>
+<link rel="stylesheet" href="fp-ui.css?v=1"><script defer src="fp-ui.js?v=1"></script></head>
 <body class="fp-cinema fp-workspace fp-onerepmax"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-dashboard-return" href="dashboard.php"><span aria-hidden="true">&#8592;</span> Dashboard</a><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="container">
@@ -167,6 +167,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         <div class="panel">
             <form method="post" class="form-grid">
+                <?php if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$one_rm): ?>
+                <p role="alert">Use a positive weight and 1 to 36 repetitions.</p>
+                <?php endif; ?>
                 <div class="field-group">
                     <label>Exercise</label>
                     <select name="exercise">
@@ -181,11 +184,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <div class="row">
                     <div class="field-group">
                         <label>Weight (kg)</label>
-                        <input type="number" name="weight" step="0.5" placeholder="80.0" required value="<?php echo $weight; ?>">
+                        <input type="number" name="weight" min="0.5" step="0.5" placeholder="80.0" required value="<?php echo $weight; ?>">
                     </div>
                     <div class="field-group">
                         <label>Repetitions</label>
-                        <input type="number" name="reps" placeholder="5" required value="<?php echo $reps; ?>">
+                        <input type="number" name="reps" min="1" max="36" placeholder="5" required value="<?php echo $reps; ?>">
                     </div>
                 </div>
                 

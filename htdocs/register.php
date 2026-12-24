@@ -14,7 +14,11 @@ if (isset($_SESSION['user_id'])) {
 $message = "";
 $msg_type = "";
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+$lockRow = mysqli_query($conn, "SELECT setting_value FROM system_settings WHERE setting_name='reg_locked' LIMIT 1");
+$closed = !$lockRow || (int)(mysqli_fetch_assoc($lockRow)['setting_value'] ?? 0) === 1;
+if ($closed) {
+    $message = 'Registration is currently unavailable. Please try again later.';
+} elseif ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Unique field names to bypass automated phishing scanners
     $username = isset($_POST['reg_user']) ? mysqli_real_escape_string($conn, $_POST['reg_user']) : '';
     $email = isset($_POST['reg_mail']) ? mysqli_real_escape_string($conn, $_POST['reg_mail']) : '';
@@ -204,6 +208,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             </div>
         <?php endif; ?>
 
+        <?php if (!$closed): ?>
         <form method="POST" action="register.php" autocomplete="off">
 <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8'); ?>">
             <div class="form-group">
@@ -240,6 +245,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             <button type="submit" class="btn-register">Create Account</button>
         </form>
+        <?php endif; ?>
 
         <div class="footer-links">
             Already registered? <a href="login.php">Log In here</a>

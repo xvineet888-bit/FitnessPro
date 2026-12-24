@@ -9,7 +9,7 @@ if (!isset($_SESSION['user_id'])) {
 
 $user_id = (int) $_SESSION['user_id'];
 $msg = "";
-$height_cm = 170;
+$height_cm = 0;
 $target_w = 0;
 $operational_goal = "Maintain";
 
@@ -23,7 +23,7 @@ if (!$stmt) {
     if (mysqli_stmt_execute($stmt)) {
         mysqli_stmt_bind_result($stmt, $height, $goal_weight, $goal);
         if (mysqli_stmt_fetch($stmt)) {
-            $height_cm = (float) ($height ?? 170);
+            $height_cm = (float) ($height ?? 0);
             $target_w = (float) ($goal_weight ?? 0);
             $operational_goal = $goal ?? 'Maintain';
         } else {
@@ -62,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $msg === '') {
 if (isset($_GET['success']) && $msg === '') $msg = 'Weight Logged!';
 
 // 3. FETCH HISTORY FOR ANALYTICS
-$history = mysqli_query($conn, "SELECT * FROM weight_log WHERE user_id='$user_id' ORDER BY date_logged ASC");
+$history = mysqli_query($conn, "SELECT * FROM weight_log WHERE user_id='$user_id' ORDER BY date_logged ASC, id ASC");
 $chart_dates = []; 
 $chart_weights = []; 
 $latest_w = 0;
@@ -103,7 +103,9 @@ if ($start_w > 0 && $latest_w > 0 && $start_date != $latest_date) {
         if ($target_w > 0) {
             $weight_to_go = $target_w - $latest_w;
             // Case: Losing weight
-            if ($daily_rate < 0 && $weight_to_go < 0) {
+            if (abs($weight_to_go) < 0.5) {
+                $forecast_msg = 'Goal reached! Amazing work!';
+            } elseif ($daily_rate < 0 && $weight_to_go < 0) {
                 $days_remaining = ceil($weight_to_go / $daily_rate);
                 $forecast_msg = "You should reach your goal in about $days_remaining days.";
             } 
@@ -116,9 +118,8 @@ if ($start_w > 0 && $latest_w > 0 && $start_date != $latest_date) {
             elseif (($daily_rate > 0 && $target_w < $latest_w) || ($daily_rate < 0 && $target_w > $latest_w)) {
                 $forecast_msg = "Weight is moving away from your goal. Check your diet!";
             }
-            // Case: Goal reached
-            elseif (abs($weight_to_go) < 0.5) {
-                $forecast_msg = "Goal reached! Amazing work!";
+            else {
+                $forecast_msg = "Weight is stable. More data is needed for an estimate.";
             }
         } else {
             $forecast_msg = "Set a goal weight in your profile to see your ETA.";
@@ -236,7 +237,7 @@ if ($start_w > 0 && $latest_w > 0 && $start_date != $latest_date) {
 <link rel="stylesheet" href="premium-athletic.css">
 
 <link rel="stylesheet" href="cinematic-ui.css">
-</head>
+<link rel="stylesheet" href="fp-ui.css?v=1"><script defer src="fp-ui.js?v=1"></script></head>
 <body class="fp-cinema fp-workspace fp-weight_log"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-dashboard-return" href="dashboard.php"><span aria-hidden="true">&#8592;</span> Dashboard</a><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
     <div class="container">
         
@@ -264,10 +265,10 @@ if ($start_w > 0 && $latest_w > 0 && $start_date != $latest_date) {
                 </div>
                 <div class="stat-item">
                     <span class="stat-lbl">BMI</span>
-                    <span class="stat-val"><?php echo $bmi; ?></span>
+                    <span class="stat-val"><?php echo $bmi ?: '—'; ?></span>
                 </div>
                 <div class="stat-item">
-                    <span class="stat-lbl">Weekly Change</span>
+                    <span class="stat-lbl">Avg. change / week</span>
                     <span class="stat-val" style="color:<?php echo $weekly_change <= 0 ? '#2ecc71':'#ff4757'; ?>">
                         <?php echo ($weekly_change > 0 ? '+' : '') . $weekly_change; ?> <small style="font-size:0.6rem">kg</small>
                     </span>

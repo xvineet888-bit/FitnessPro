@@ -43,6 +43,8 @@ while($row = mysqli_fetch_assoc($result)) {
     $active_days[] = $day_num;
 }
 
+$days=fpRows('SELECT DATE(date_logged) d,COUNT(*) n FROM workouts WHERE user_id=? AND date_logged>=DATE_SUB(CURDATE(),INTERVAL 90 DAY) GROUP BY DATE(date_logged)',fpMe());
+$counts=array_column($days,'n','d');
 $consistency = round((count($active_days) / $days_in_month) * 100);
 ?>
 
@@ -216,7 +218,7 @@ $consistency = round((count($active_days) / $days_in_month) * 100);
 <link rel="stylesheet" href="premium-athletic.css">
 
 <link rel="stylesheet" href="cinematic-ui.css">
-</head>
+<link rel="stylesheet" href="fp-ui.css?v=2"><script defer src="fp-ui.js?v=2"></script></head>
 <body class="fp-cinema fp-workspace fp-calendar"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-dashboard-return" href="dashboard.php"><span aria-hidden="true">&#8592;</span> Dashboard</a><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="container">
@@ -253,7 +255,7 @@ $consistency = round((count($active_days) / $days_in_month) * 100);
                     $class = $is_active ? 'active-day' : '';
                     if ($is_today) $class .= ' day-today';
                     
-                    $content = $is_active ? '<i class="fa-solid fa-bolt"></i>' : $day;
+                    $content = $day;
                 ?>
                     <div class="day-cell <?php echo $class; ?>">
                         <?php echo $content; ?>
@@ -275,7 +277,10 @@ $consistency = round((count($active_days) / $days_in_month) * 100);
         </div>
 
         
-    </div>
+    <details class="fp-heat"><summary>Training intensity · last 13 weeks</summary><p>Brighter squares mean more sets. The last square is today.</p><div><?php for($i=90;$i>=0;$i--):
+$d=date('Y-m-d',strtotime("-$i days"));$n=(int)($counts[$d]??0);?>
+<button type="button" title="<?=$d?> · <?=$n?> sets" aria-label="<?=$d?> · <?=$n?> sets" style="background:<?=$n?($n>=12?'#c5f467':($n>=6?'#8eae4e':'#536836')):'#343434'?>"></button><?php endfor;?></div><output aria-live="polite">Select a square to see the date and sets</output></details>
+</div>
 
 </body>
 </html>

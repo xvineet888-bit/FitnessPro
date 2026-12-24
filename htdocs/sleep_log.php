@@ -12,7 +12,7 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 $user_id = $_SESSION['user_id'];
-$message = "";
+$message = ($_GET['msg'] ?? '') === 'saved' ? 'Sleep log saved!' : '';
 
 // --- 1. HANDLE DELETE ACTION ---
 if (isset($_POST['delete'])) {
@@ -34,28 +34,38 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['hours'])) {
     $quality = mysqli_real_escape_string($conn, $_POST['quality']);
     $date = mysqli_real_escape_string($conn, $_POST['date']);
 
-    if ($hours > 0) {
+    $parsed = DateTimeImmutable::createFromFormat('!Y-m-d', $date);
+    if (!$parsed || $parsed->format('Y-m-d') !== $date || $date > date('Y-m-d') || $hours <= 0 || $hours > 24) {
+        $message = 'Check the date and enter up to 24 hours.';
+    } else {
         $sql = "INSERT INTO sleep_log (user_id, hours, quality, date_logged) VALUES ('$user_id', '$hours', '$quality', '$date')";
         if (mysqli_query($conn, $sql)) {
-            $message = "Sleep log saved! 🌙";
+            header('Location: sleep_log.php?msg=saved', true, 303);
+            exit;
+        } else {
+            $message = 'Could not save your sleep log.';
         }
     }
 }
 
 // --- 3. FETCH 7-DAY HISTORY FOR CHART (Aggregated by Date) ---
 // We use SUM(hours) in case the user logs multiple naps/sleeps in one calendar day
-$sql_chart = "SELECT date_logged, SUM(hours) as daily_total 
-              FROM sleep_log 
-              WHERE user_id='$user_id' 
-              GROUP BY date_logged 
-              ORDER BY date_logged ASC LIMIT 7";
+$sql_chart = "SELECT DATE(date_logged) AS day_key, SUM(hours) AS daily_total
+              FROM sleep_log WHERE user_id='$user_id'
+              AND date_logged >= CURDATE() - INTERVAL 6 DAY
+              AND date_logged < CURDATE() + INTERVAL 1 DAY
+              GROUP BY DATE(date_logged)";
 $res_chart = mysqli_query($conn, $sql_chart);
-
+$totals = [];
+while ($res_chart && ($row = mysqli_fetch_assoc($res_chart))) {
+    $totals[$row['day_key']] = (float)$row['daily_total'];
+}
 $chart_dates = [];
 $chart_hours = [];
-while($row = mysqli_fetch_assoc($res_chart)) {
-    $chart_dates[] = date('D', strtotime($row['date_logged']));
-    $chart_hours[] = (float)$row['daily_total'];
+for ($offset = 6; $offset >= 0; --$offset) {
+    $day = strtotime("-$offset days", strtotime('today'));
+    $chart_dates[] = date('D', $day);
+    $chart_hours[] = $totals[date('Y-m-d', $day)] ?? null;
 }
 
 // --- 4. FETCH RECENT ENTRIES FOR MANAGEMENT TABLE ---
@@ -63,7 +73,7 @@ $sql_history = "SELECT * FROM sleep_log WHERE user_id='$user_id' ORDER BY date_l
 $res_history = mysqli_query($conn, $sql_history);
 
 // Latest Stats
-$latest_sql = "SELECT quality, hours FROM sleep_log WHERE user_id='$user_id' ORDER BY date_logged DESC LIMIT 1";
+$latest_sql = "SELECT quality, hours FROM sleep_log WHERE user_id='$user_id' ORDER BY date_logged DESC, id DESC LIMIT 1";
 $latest_res = mysqli_query($conn, $latest_sql);
 $latest_data = mysqli_fetch_assoc($latest_res);
 $current_hours = $latest_data['hours'] ?? 0;
@@ -136,7 +146,7 @@ $recovery_score = ($current_hours > 0) ? min(100, round(($current_hours / 8) * 1
 <link rel="stylesheet" href="premium-athletic.css">
 
 <link rel="stylesheet" href="cinematic-ui.css">
-</head>
+<link rel="stylesheet" href="fp-ui.css?v=1"><script defer src="fp-ui.js?v=1"></script></head>
 <body class="fp-cinema fp-workspace fp-sleep_log"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-dashboard-return" href="dashboard.php"><span aria-hidden="true">&#8592;</span> Dashboard</a><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <?php if($message): ?><div class="msg-toast"><?php echo $message; ?></div><?php endif; ?>
@@ -161,11 +171,11 @@ $recovery_score = ($current_hours > 0) ? min(100, round(($current_hours / 8) * 1
 <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8'); ?>">
                 <div>
                     <label>Hours</label>
-                    <input type="number" name="hours" step="0.5" placeholder="7.5" required>
+                    <input type="number" name="hours" min="0.5" max="24" step="0.5" placeholder="7.5" required>
                 </div>
                 <div>
                     <label>Date</label>
-                    <input type="date" name="date" value="<?php echo date('Y-m-d'); ?>" required>
+                    <input type="date" name="date" max="<?=date('Y-m-d')?>" value="<?php echo date('Y-m-d'); ?>" required>
                 </div>
                 <div>
                     <label>Quality</label>
@@ -206,7 +216,7 @@ $recovery_score = ($current_hours > 0) ? min(100, round(($current_hours / 8) * 1
                             <td style="font-weight:bold;"><?php echo $row['hours']; ?>h</td>
                             <td><span class="quality-badge <?php echo $row['quality']; ?>"><?php echo $row['quality']; ?></span></td>
                             <td style="text-align:right;">
-                                <form method="post" action="sleep_log.php" style="display:inline"><input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>"><button type="submit" name="delete" value="<?php echo (int)$row['id']; ?>" class="btn-del" onclick="return confirm('Delete this record?');">
+                                <form method="post" action="sleep_log.php" style="display:inline"><input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>"><button type="submit" name="delete" value="<?php echo (int)$row['id']; ?>" class="btn-del" data-ask="Delete this record?">
                                     <i class="fa-solid fa-trash-can"></i>
                                 </button></form>
                             </td>

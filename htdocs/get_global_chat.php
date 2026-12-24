@@ -18,7 +18,7 @@ if (!$conn) {
 // 2. Tactical Query: Fetch LATEST 50 signals (ordered by ID descending to get newest)
 $sql = "SELECT gc.*, u.username FROM global_chat gc 
         JOIN users u ON gc.user_id = u.id 
-        ORDER BY gc.id DESC LIMIT 50";
+        WHERE u.is_banned=0 AND ".fpVisible('u.id')." ORDER BY gc.id DESC LIMIT 50";
 
 $res = mysqli_query($conn, $sql);
 $messages = [];

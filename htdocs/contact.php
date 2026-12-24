@@ -1,5 +1,17 @@
 <?php
 require_once __DIR__ . "/security_session.php";
+require_once __DIR__.'/config.php';
+$status='';
+if($mutation){
+    $email=fpPost('email');$body=fpPost('body');$category=fpPost('category');
+    if(($_SESSION['ticket_next']??0)>time())$status='Please wait one minute between submissions.';
+    elseif(!filter_var($email,FILTER_VALIDATE_EMAIL)||strlen($email)>254||!in_array($category,['Support','Feedback','Bug'],true)||!$body||strlen($body)>4000)$status='Check your email and message.';
+    else{
+        fpQ('INSERT INTO fp_tickets(uid,email,category,body) VALUES(?,?,?,?)',fpMe(),$email,$category,$body);
+        $_SESSION['ticket_next']=time()+60;$_SESSION['ticket_ok']=true;header('Location: contact.php',true,303);exit;
+    }
+}
+if(!empty($_SESSION['ticket_ok'])){$status='Your message was saved for the admin team.';unset($_SESSION['ticket_ok']);}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -24,15 +36,14 @@ require_once __DIR__ . "/security_session.php";
 <link rel="stylesheet" href="premium-athletic.css">
 
 <link rel="stylesheet" href="cinematic-ui.css">
-</head>
+<link rel="stylesheet" href="fp-ui.css?v=1"><script defer src="fp-ui.js?v=1"></script></head>
 <body class="fp-cinema fp-contact">
     <nav class="fp-public-nav" aria-label="Public navigation"><a class="fp-brand" href="index.php">FITNESS<span>PRO</span></a><a href="index.php">Back to home</a></nav>
     <div class="card">
         <h1>Contact Us</h1>
         <p>Need help with your account? Send us a message.</p>
-        <form onsubmit="alert('Message Sent! We will get back to you soon.'); return false;">
-            <div class="input-group"><label>Email</label><input type="email" required></div>
-            <div class="input-group"><label>Message</label><textarea rows="4" required></textarea></div>
+        <p role="status"><?=fpH($status)?></p><form method="post"><?=fpToken()?><label>Topic<select name="category" class="fp-chip"><option>Support</option><option>Feedback</option><option>Bug</option></select></label><div class="input-group"><label>Email</label><input type="email" name="email" maxlength="254" required></div>
+            <div class="input-group"><label>Message</label><textarea name="body" maxlength="1000" rows="4" required></textarea></div>
             <button type="submit">Send Message</button>
         </form>
         <a href="index.php" class="back">&larr; Back to Home</a>

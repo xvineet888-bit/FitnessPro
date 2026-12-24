@@ -72,7 +72,7 @@ $meal_count = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total F
             position: relative; border-radius: 15px; overflow: hidden; border: 1px solid var(--border); 
             height: 220px; background: #000; cursor: pointer; transition: 0.3s;
         }
-        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .gallery-item video, .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
         .gallery-item:hover img { transform: scale(1.1); filter: brightness(1.2); }
         
         .img-overlay { 
@@ -119,11 +119,18 @@ $meal_count = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total F
             .arrow-left { left: 10px; }
             .arrow-right { right: 10px; }
         }
+        #modalCaption{overflow-wrap:anywhere;max-height:12vh;overflow:auto}
+        @media(max-width:600px){
+          .profile-header{flex-direction:column;align-items:flex-start;overflow-wrap:anywhere;padding:16px}
+          #imgModal .modal-content{max-height:60dvh}
+          #imgModal .nav-arrow{top:12%;width:40px;height:40px}
+          #imgModal .close-modal{top:0;right:10px}
+        }
     </style>
 <link rel="stylesheet" href="premium-athletic.css">
 
 <link rel="stylesheet" href="cinematic-ui.css">
-</head>
+<link rel="stylesheet" href="fp-ui.css?v=1"><script defer src="fp-ui.js?v=1"></script></head>
 <body class="fp-cinema fp-workspace fp-view_user"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-dashboard-return" href="dashboard.php"><span aria-hidden="true">&#8592;</span> Dashboard</a><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="container">
@@ -170,10 +177,16 @@ $meal_count = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total F
                     $date = date('M d, Y', strtotime($img['date_uploaded'] ?? $img['date_logged']));
                     
                     // Add to JS array for navigation
-                    $media_items[] = ['src' => $full_path, 'caption' => $caption . " - " . $date];
+                    $video = in_array(strtolower(pathinfo($img['image_path'], PATHINFO_EXTENSION)), ['webm','mov','mp4'], true);
+                    $media_items[] = ['src' => $full_path, 'video' => $video, 'caption' => html_entity_decode($caption, ENT_QUOTES, 'UTF-8') . " - " . $date];
                 ?>
-                    <div class="gallery-item" onclick="openImage(<?php echo $idx++; ?>)">
-                        <img src="<?php echo $full_path; ?>" onerror="this.src='https://via.placeholder.com/200x220?text=Corrupt+File'">
+                    <div class="gallery-item" role="button" tabindex="0" aria-label="Open <?= $video ? 'video' : 'photo' ?>" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="openImage(<?php echo $idx++; ?>)">
+                        <?php if ($video): ?>
+                        <video muted playsinline preload="metadata" src="<?= $full_path ?>"></video>
+                        <span style="position:absolute;top:10px;left:10px;background:#111e;color:#c5f467;padding:6px;border-radius:6px;pointer-events:none">▶ Video</span>
+                        <?php else: ?>
+                        <img loading="lazy" alt="Progress photo" src="<?php echo $full_path; ?>" onerror="this.onerror=null;this.replaceWith(document.createTextNode('Photo unavailable'))">
+                        <?php endif; ?>
                         <div class="img-overlay">
                             <span class="img-date"><?php echo $date; ?></span>
                             <span style="font-weight:bold; font-size:0.8rem;"><?php echo $caption; ?></span>
@@ -182,7 +195,7 @@ $meal_count = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total F
                 <?php endwhile; ?>
             <?php else: ?>
                 <div style="grid-column: 1/-1; text-align: center; padding: 60px; color: #222; border: 2px dashed #222; border-radius: 20px;">
-                    <i class="fa-solid fa-image-slash fa-3x" style="margin-bottom:15px;"></i>
+                    <i class="fa-solid fa-images fa-3x" style="margin-bottom:15px;"></i>
                     <p style="font-weight:bold; color:#444;">No progress media found for this user.</p>
                 </div>
             <?php endif; ?>
@@ -213,7 +226,8 @@ $meal_count = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total F
         <div class="nav-arrow arrow-left" onclick="changeImage(-1)"><i class="fa-solid fa-chevron-left"></i></div>
         <div class="nav-arrow arrow-right" onclick="changeImage(1)"><i class="fa-solid fa-chevron-right"></i></div>
 
-        <img class="modal-content" id="expandedImg">
+        <img class="modal-content" id="expandedImg" alt="Progress photo">
+        <video class="modal-content" id="expandedVideo" controls playsinline hidden></video>
         <div id="modalCaption"></div>
     </div>
 
@@ -244,11 +258,17 @@ $meal_count = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total F
             const modalImg = document.getElementById("expandedImg");
             const captionText = document.getElementById("modalCaption");
             
-            modalImg.src = item.src;
+            const video = document.getElementById('expandedVideo');
+            video.pause();
+            modalImg.hidden = item.video;
+            video.hidden = !item.video;
+            if (item.video) video.src = item.src;
+            else modalImg.src = item.src;
             captionText.innerText = item.caption;
         }
 
         function closeImage() {
+            document.getElementById('expandedVideo').pause();
             document.getElementById("imgModal").style.display = "none";
             document.body.style.overflow = "auto";
         }

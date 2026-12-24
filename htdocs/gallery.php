@@ -349,7 +349,7 @@ if ($fetch_stmt) {
 <link rel="stylesheet" href="premium-athletic.css">
 
 <link rel="stylesheet" href="cinematic-ui.css">
-</head>
+<link rel="stylesheet" href="fp-ui.css?v=1"><script defer src="fp-ui.js?v=1"></script></head>
 <body class="fp-cinema fp-workspace fp-gallery"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-dashboard-return" href="dashboard.php"><span aria-hidden="true">&#8592;</span> Dashboard</a><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="container">
@@ -401,7 +401,7 @@ if ($fetch_stmt) {
                     </label>
                 </div>
 
-                <button type="submit" class="btn-upload">Progress History</button>
+                <button type="submit" class="btn-upload">Upload to Gallery</button>
             </form>
         </div>
 
@@ -427,17 +427,17 @@ if ($fetch_stmt) {
                                        loop 
                                        playsinline 
                                        webkit-playsinline 
-                                       preload="metadata"
+                                       preload="none"
                                        onmouseover="this.play()" 
                                        onmouseout="this.pause()"
                                        onclick="this.paused ? this.play() : this.pause()">
-                                    <source src="<?php echo htmlspecialchars($media_url); ?>" type="video/<?php echo ($file_ext === 'mov' ? 'mp4' : htmlspecialchars($file_ext)); ?>">
+                                    <source src="<?php echo htmlspecialchars($media_url); ?>" type="video/<?= $file_ext === 'mov' ? 'quicktime' : $file_ext ?>">
                                     Unsupported media format.
                                 </video>
                                 <div class="video-overlay"><i class="fa-solid fa-play"></i></div>
                             </div>
                         <?php else: ?>
-                            <img src="<?php echo htmlspecialchars($media_url); ?>" class="media-content" onerror="this.src='https://via.placeholder.com/400x500?text=Data+Corrupted'" alt="Progress Photo">
+                            <img loading="lazy" decoding="async" src="<?php echo htmlspecialchars($media_url); ?>&amp;preview=1" class="media-content" onerror="this.onerror=null;this.replaceWith(document.createTextNode('Photo unavailable'))" alt="Progress Photo">
                         <?php endif; ?>
                         
                         <div class="media-info">
@@ -450,7 +450,7 @@ if ($fetch_stmt) {
                         </div>
                         
                         <!-- REQUIREMENT 6 & 7: Form-based POST deletion with CSRF -->
-                        <form method="post" action="gallery.php" class="delete-form" onsubmit="return confirm('Erase this record permanently?');">
+                        <form method="post" action="gallery.php" class="delete-form" data-ask="Erase this record permanently?">
                             <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>">
                             <input type="hidden" name="delete_id" value="<?php echo (int)$row['id']; ?>">
                             <button type="submit" class="btn-purge" title="Delete Record">
@@ -466,9 +466,16 @@ if ($fetch_stmt) {
     </div>
 
     <script>
+        function syncUploadLabel() {
+            document.querySelector('.btn-upload').textContent =
+                document.getElementById('is_public_check').checked ? 'Upload & Share with Community' : 'Upload to Gallery';
+        }
+        window.addEventListener('pageshow', syncUploadLabel);
+        document.getElementById('is_public_check').addEventListener('change', syncUploadLabel);
         function toggleCommunity() {
             const checkbox = document.getElementById('is_public_check');
             checkbox.checked = !checkbox.checked;
+            syncUploadLabel();
         }
 
         // Standardizing video behavior on mobile

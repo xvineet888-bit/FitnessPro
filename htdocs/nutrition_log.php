@@ -24,41 +24,59 @@ $goal_protein = $user_goals['target_protein'] ?: 150;
 $goal_carbs = $user_goals['target_carbs'] ?: 250;
 $goal_fats = $user_goals['target_fats'] ?: 70;
 
-// --- 3. HANDLE SAVING FOOD (Post-Redirect-Get) ---
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_food'])) {
-    $food = mysqli_real_escape_string($conn, $_POST['food']);
-    $qty = (float)($_POST['quantity'] ?? 1);
-    $unit = mysqli_real_escape_string($conn, $_POST['unit'] ?? 'unit');
-    $cals = (float)($_POST['calories'] ?? 0);
-    $prot = (float)($_POST['protein'] ?? 0);
-    $carbs = (float)($_POST['carbs'] ?? 0);
-    $fats = (float)($_POST['fats'] ?? 0);
-    $fiber = (float)($_POST['fiber'] ?? 0);
-    $sugar = (float)($_POST['sugar'] ?? 0);
-    $sodium = (float)($_POST['sodium'] ?? 0);
-    $potassium = (float)($_POST['potassium'] ?? 0);
-    $type = mysqli_real_escape_string($conn, $_POST['type']);
-
-    if ($food && $cals >= 0) {
-        $sql = "INSERT INTO nutrition_log (user_id, food_name, quantity, unit, calories, protein, carbs, fats, fiber, sugar, sodium, potassium, meal_type, date_logged) 
-                VALUES ('$user_id', '$food', '$qty', '$unit', '$cals', '$prot', '$carbs', '$fats', '$fiber', '$sugar', '$sodium', '$potassium', '$type', '$today')";
-        
-        if (mysqli_query($conn, $sql)) {
-            $_SESSION['nutri_msg'] = "Macro data committed! 🔥";
-            header("Location: nutrition_log.php");
-            exit();
+$user_id = (int)$user_id;
+$yesterday = date('Y-m-d', strtotime('yesterday'));
+function fpDone($msg) {
+    $_SESSION['nutri_msg'] = $msg;
+    header('Location: nutrition_log.php', true, 303);
+    exit;
+}
+function fpJson($value) {
+    return json_encode($value, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE);
+}
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // config.php verifies the session CSRF token before any action.
+    if (isset($_POST['copy_day'])) {
+        if (($_POST['copy_day'] ?? '') !== $today || ($_SESSION['fp_copied'] ?? '') === $today) fpDone('Already copied or date changed. Refresh your log.');
+        $cols = 'user_id,food_name,quantity,unit,calories,protein,carbs,fats,fiber,sugar,sodium,potassium,meal_type';
+        $st = mysqli_prepare($conn,"INSERT INTO nutrition_log ($cols,date_logged) SELECT $cols,? FROM nutrition_log WHERE user_id=? AND date_logged=?");
+        if (!$st || !mysqli_stmt_bind_param($st,'sis',$today,$user_id,$yesterday) || !mysqli_stmt_execute($st)) fpDone('Could not copy meals.');
+        $count = mysqli_stmt_affected_rows($st);
+        if ($count > 0) $_SESSION['fp_copied']=$today;
+        fpDone($count ? "Copied $count meals into today." : 'No meals logged yesterday.');
+    }
+    if (isset($_POST['delete'])) {
+        $id = (int)$_POST['delete'];
+        $st = mysqli_prepare($conn,'DELETE FROM nutrition_log WHERE id=? AND user_id=? AND date_logged=?');
+        $ok = $st && mysqli_stmt_bind_param($st,'iis',$id,$user_id,$today) && mysqli_stmt_execute($st);
+        fpDone($ok && mysqli_stmt_affected_rows($st) === 1 ? 'Meal deleted.' : 'Meal could not be deleted.');
+    }
+    if (isset($_POST['save_food'])) {
+        $food = is_string($_POST['food'] ?? null) ? trim($_POST['food']) : '';
+        $type = $_POST['type'] ?? '';
+        $unit = $_POST['unit'] ?? '';
+        $id = filter_var($_POST['edit_id'] ?? '0', FILTER_VALIDATE_INT);
+        if ($id === false || $id < 0 || !$food || strlen($food)>240 || !in_array($type,['Breakfast','Lunch','Dinner','Snack'],true)
+            || !in_array($unit,['g','ml','unit'],true)) fpDone('Check the food name, meal and unit.');
+        $numbers = [];
+        foreach (['quantity','calories','protein','carbs','fats','fiber','sugar','sodium','potassium'] as $field) {
+            $v = $_POST[$field] ?? '';
+            if (!is_numeric($v) || !is_finite((float)$v) || $v < 0 || $v > 10000000) fpDone('Check the nutrient values.');
+            $numbers[] = (float)$v;
         }
+        [$qty,$cal,$p,$c,$f,$fib,$sug,$sod,$pot] = $numbers;
+        if ($qty < 0.01 || $qty > 100000) fpDone('Check the portion size.');
+        $set = 'food_name=?,quantity=?,unit=?,calories=?,protein=?,carbs=?,fats=?,fiber=?,sugar=?,sodium=?,potassium=?,meal_type=?';
+        $sql = $id ? "UPDATE nutrition_log SET $set WHERE user_id=? AND date_logged=? AND id=?" :
+            "INSERT INTO nutrition_log SET $set,user_id=?,date_logged=?";
+        $st = mysqli_prepare($conn,$sql);
+        $args = [$food,$qty,$unit,$cal,$p,$c,$f,$fib,$sug,$sod,$pot,$type,$user_id,$today];
+        if ($id) $args[]=$id;
+        if (!$st || !mysqli_stmt_bind_param($st,'sds'.str_repeat('d',8).'sis'.($id?'i':''),...$args) || !mysqli_stmt_execute($st)) fpDone('Could not save the meal. Check the values and try again.');
+        if ($id && !mysqli_stmt_affected_rows($st)) fpDone('No changes saved. The entry was unchanged or unavailable.');
+        fpDone($id ? 'Meal updated.' : 'Meal saved.');
     }
 }
-
-// --- 4. DELETE ENTRY ---
-if (isset($_POST['delete'])) {
-    $id = (int)$_POST['delete'];
-    mysqli_query($conn, "DELETE FROM nutrition_log WHERE id='$id' AND user_id='$user_id'");
-    header("Location: nutrition_log.php");
-    exit();
-}
-
 // --- 5. FETCH TODAY'S TOTALS ---
 $sql_fetch = "SELECT * FROM nutrition_log WHERE user_id='$user_id' AND date_logged='$today'";
 $result_today = mysqli_query($conn, $sql_fetch);
@@ -89,19 +107,20 @@ $pct_prot = ($goal_protein > 0) ? min(100, ($total_protein / $goal_protein) * 10
 $pct_carb = ($goal_carbs > 0) ? min(100, ($total_carbs / $goal_carbs) * 100) : 0;
 $pct_fats = ($goal_fats > 0) ? min(100, ($total_fats / $goal_fats) * 100) : 0;
 
-// --- 6. FETCH 7-DAY HISTORY FOR TREND ---
-$sql_history = "SELECT date_logged, SUM(calories) as daily_total 
-                FROM nutrition_log WHERE user_id = '$user_id' 
-                AND date_logged > DATE_SUB(NOW(), INTERVAL 7 DAY) 
-                GROUP BY date_logged ORDER BY date_logged ASC";
-$res_history = mysqli_query($conn, $sql_history);
-$history_labels = []; $history_data = [];
-while($h_row = mysqli_fetch_assoc($res_history)) {
-    $history_labels[] = date('M d', strtotime($h_row['date_logged']));
-    $history_data[] = (float)$h_row['daily_total'];
+$week = [];
+for ($i=6; $i>=0; $i--) $week[date('Y-m-d',strtotime("-$i days"))] = null;
+$first = array_key_first($week);
+$history = mysqli_query($conn,"SELECT date_logged,COUNT(*) meals,SUM(calories) kcal,SUM(protein) protein,SUM(carbs) carbs,SUM(fats) fats FROM nutrition_log WHERE user_id=$user_id AND date_logged BETWEEN '$first' AND '$today' GROUP BY date_logged");
+if ($history) while ($day = mysqli_fetch_assoc($history)) $week[$day['date_logged']] = $day;
+$recent = [];
+$rows = mysqli_query($conn,"SELECT id,food_name,quantity,unit,calories,protein,carbs,fats,fiber,sugar,sodium,potassium,meal_type FROM nutrition_log WHERE user_id=$user_id ORDER BY date_logged DESC,id DESC LIMIT 80");
+if ($rows) while ($item=mysqli_fetch_assoc($rows)) {
+    $key = strtolower(trim($item['food_name']));
+    if (!isset($recent[$key])) $recent[$key]=$item;
+    if (count($recent)>=12) break;
 }
+$nonce = htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES,'UTF-8');
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -236,7 +255,39 @@ while($h_row = mysqli_fetch_assoc($res_history)) {
 <link rel="stylesheet" href="premium-athletic.css">
 
 <link rel="stylesheet" href="cinematic-ui.css">
-</head>
+<style>
+#meal-options {margin:-12px 0 18px; border:1px solid #41483a; border-radius:12px; background:#181b16; overflow:hidden}
+#meal-options [role=option] {display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 15px; min-height:46px; cursor:pointer; font-size:15px; font-weight:600; color:#f5f5f5}
+#meal-options [role=option]+[role=option] {border-top:1px solid #30352b}
+#meal-options small {font-size:12px; font-weight:400; color:#b1baa8; text-align:right}
+#meal-options [role=option]:hover,#meal-options [aria-selected=true] {background:#29351c; color:#c5f467}
+#meal-hint {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+@media(max-width:520px){#meal-options small{display:none}}
+</style>
+<style>
+.fp-tools{margin:0 0 20px; color:#eee}
+.fp-tools [hidden]{display:none!important}
+.fp-tools .fp-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.fp-tools button:not(.btn-ai),.fp-edit{background:#222720;color:#eee;border:1px solid #42493b;border-radius:9px;padding:10px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.fp-tools button:hover,.fp-tools button[aria-expanded=true],.fp-edit:hover{color:#c5f467;border-color:#c5f467}
+.fp-tools label,.fp-tools small{display:block;color:#c3cabe;font-size:13px;margin:10px 0;line-height:1.5}
+.fp-tools input:not([type=hidden]),.fp-tools select{width:100%;min-width:0;background:#121411;color:white;border:1px solid #42493b;border-radius:8px;padding:11px;font-size:16px;margin:4px 0}
+.fp-tools .fp-line input,.fp-tools .fp-line select{flex:1 1 85px;width:0}
+.fp-tools strong,.fp-tools h2{margin-right:auto}
+.fp-tools a,.fp-report summary{color:#c5f467}
+.fp-report{padding:16px;border:1px solid #353b32;border-radius:12px;background:#191b18}
+.fp-report summary{cursor:pointer;font-weight:600}
+.fp-report table{width:100%;white-space:nowrap;text-align:right}
+.fp-report td,.fp-report th{padding:10px;font-size:14px}
+.fp-report p{margin:14px 0}
+.fp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 12px}
+#recent button,#stars button{margin:3px;overflow-wrap:anywhere;text-align:left}
+#save-meal{width:100%;margin-top:10px}
+#ai-preview{margin-bottom:0}
+#source{overflow-wrap:anywhere}
+@media(max-width:650px){.fp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ai-box,#ai-preview{padding:14px}.ai-controls{flex-wrap:wrap}.fp-tools .fp-line #measure{flex-basis:100%}.fp-tools button:not(.btn-ai){padding:10px}}
+</style>
+<link rel="stylesheet" href="fp-ui.css?v=1"><script defer src="fp-ui.js?v=1"></script></head>
 <body class="fp-cinema fp-workspace fp-nutrition_log"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-dashboard-return" href="dashboard.php"><span aria-hidden="true">&#8592;</span> Dashboard</a><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="container">
@@ -251,7 +302,7 @@ while($h_row = mysqli_fetch_assoc($res_history)) {
             <p>Track meals, calories and nutrients.</p>
         </div>
 
-        <?php if($message): ?><div class="toast"><i class="fa-solid fa-circle-check"></i> <?php echo $message; ?></div><?php endif; ?>
+        <?php if($message): ?><div class="toast"><i class="fa-solid fa-circle-check"></i> <?php echo htmlspecialchars($message); ?></div><?php endif; ?>
 
         <!-- SMART NEURAL BUFFER -->
         <div class="buffer-card">
@@ -260,7 +311,7 @@ while($h_row = mysqli_fetch_assoc($res_history)) {
                 <span class="buffer-val <?php echo ($rem_cals < 0) ? 'status-overload' : 'status-sync'; ?>">
                     <?php echo number_format(abs($rem_cals)); ?>
                 </span>
-                <span class="buffer-label"><?php echo ($rem_cals < 0) ? 'System Overload (KCAL)' : 'Available KCAL'; ?></span>
+                <span class="buffer-label"><?php echo ($rem_cals < 0) ? 'Above target (kcal)' : 'Available KCAL'; ?></span>
             </div>
             
             <div class="buffer-grid">
@@ -286,7 +337,7 @@ while($h_row = mysqli_fetch_assoc($res_history)) {
                 <div style="height: 180px;"><canvas id="macroChart"></canvas></div>
             </div>
             <div class="glass-card">
-                <span class="chart-label">Calorie Burn Progress</span>
+                <span class="chart-label">Calories logged</span>
                 <div style="height: 180px;"><canvas id="calGauge"></canvas></div>
                 <div style="text-align:center; margin-top:-95px;">
                     <span style="font-size:2.2rem; font-weight:900; color:white;"><?php echo round($total_cals); ?></span>
@@ -323,10 +374,21 @@ while($h_row = mysqli_fetch_assoc($res_history)) {
             </div>
         </div>
 
-        <!-- AI MEAL SCANNER -->
+        <!-- MEAL ENTRY -->
         <div class="ai-box">
             <div class="error-toast" id="error-box"></div>
-            <textarea id="ai-input" rows="2" placeholder="Describe your meal (e.g., 3 scrambled eggs with 100g spinach and a slice of sourdough toast)"></textarea>
+            <div class="fp-tools">
+    <div class="fp-line">
+        <button type="button" data-panel="recent">Recent</button>
+        <button type="button" data-panel="stars">Favourites</button>
+        <button type="button" id="manual">Manual entry</button>
+    </div>
+    <div id="recent" hidden></div>
+    <div id="stars" hidden></div>
+</div>
+<textarea id="ai-input" aria-label="Describe your meal" aria-autocomplete="list" aria-controls="meal-options" autocomplete="off" rows="2" placeholder="Describe your meal (e.g., 3 scrambled eggs with 100g spinach and a slice of sourdough toast)"></textarea>
+            <div id="meal-options" role="listbox" aria-label="Food suggestions" hidden></div>
+            <span id="meal-hint" role="status"></span>
             <div class="ai-controls">
                 <select id="meal-type">
                     <option value="Breakfast">Breakfast</option>
@@ -338,41 +400,52 @@ while($h_row = mysqli_fetch_assoc($res_history)) {
             </div>
             <div class="loading" id="loader"><i class="fa-solid fa-sync fa-spin"></i> <span id="loading-text">ANALYZING MEAL...</span></div>
 
-            <div id="ai-preview">
-                <div style="font-weight:900; color:var(--brand); text-transform:uppercase; margin-bottom:15px; font-size:0.8rem; letter-spacing:1px;" id="food-summary">Detection Complete</div>
-                <div style="display:flex; align-items:center; justify-content:center; gap:25px; background:rgba(255,255,255,0.03); padding:15px; border-radius:18px; margin-bottom:20px; border:1px solid var(--border);">
-                    <button class="btn-ai" style="width:45px; height:45px; padding:0; flex:none; border-radius:12px; background:rgba(255,255,255,0.05); color:white; border:1px solid var(--border);" type="button" onclick="adjustQty(-1)"><i class="fa-solid fa-minus"></i></button>
-                    <div style="text-align:center;">
-                        <span id="p-qty" style="font-size:1.8rem; font-weight:900; display:block; line-height:1;">1</span>
-                        <span id="p-unit" style="font-size:0.7rem; color:var(--text-dim); font-weight:800; text-transform:uppercase; letter-spacing:1px;">unit</span>
-                    </div>
-                    <button class="btn-ai" style="width:45px; height:45px; padding:0; flex:none; border-radius:12px; background:rgba(255,255,255,0.05); color:white; border:1px solid var(--border);" type="button" onclick="adjustQty(1)"><i class="fa-solid fa-plus"></i></button>
-                </div>
-                <div class="micro-grid" style="grid-template-columns: repeat(3, 1fr);">
-                    <div class="micro-box"><span class="micro-val" id="p-cals">0</span><span class="micro-lbl">Calories</span></div>
-                    <div class="micro-box"><span class="micro-val" id="p-prot">0</span><span class="micro-lbl">Protein</span></div>
-                    <div class="micro-box"><span class="micro-val" id="p-carb">0</span><span class="micro-lbl">Carbs</span></div>
-                </div>
-                <form method="POST">
-<input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8'); ?>">
-                    <input type="hidden" name="food" id="h_food">
-                    <input type="hidden" name="quantity" id="h_qty">
-                    <input type="hidden" name="unit" id="h_unit">
-                    <input type="hidden" name="calories" id="h_cals">
-                    <input type="hidden" name="protein" id="h_prot">
-                    <input type="hidden" name="carbs" id="h_carb">
-                    <input type="hidden" name="fats" id="h_fats">
-                    <input type="hidden" name="fiber" id="h_fiber">
-                    <input type="hidden" name="sugar" id="h_sugar">
-                    <input type="hidden" name="sodium" id="h_sodium">
-                    <input type="hidden" name="potassium" id="h_potassium">
-                    <input type="hidden" name="type" id="h_type">
-                    <button type="submit" name="save_food" class="btn-ai" style="background:white; color:#000; margin-top:25px; box-shadow: 0 10px 30px rgba(255,255,255,0.1);">Save Meal</button>
-                </form>
-            </div>
+            <div id="ai-preview" class="fp-tools">
+    <form method="post" id="food-form">
+        <input type="hidden" name="csrf_token" value="<?= $nonce ?>">
+        <input type="hidden" name="edit_id" value="0">
+        <input type="hidden" name="save_food" value="1">
+        <input type="hidden" name="quantity"><input type="hidden" name="unit">
+        <input type="hidden" name="type">
+        <div class="fp-line"><strong id="mode"></strong><button type="button" id="star">☆ Favourite</button><button type="button" id="cancel">Cancel</button></div>
+        <small id="source"></small>
+        <label id="manual-base" hidden>Base unit for these totals<select id="manual-unit"><option value="g">Grams</option><option value="ml">Millilitres</option><option value="unit">Units</option></select></label>
+        <label>Food name<input required name="food" maxlength="120"></label>
+        <div class="fp-line">
+            <button type="button" id="minus" aria-label="Decrease quantity">−</button>
+            <input id="amount" type="number" aria-label="Quantity" min="0.01" max="100000" step="any" required inputmode="decimal">
+            <button type="button" id="plus" aria-label="Increase quantity">+</button>
+            <select id="measure" aria-label="Measurement"></select>
         </div>
-
-        <!-- RECENT ENTRIES TABLE -->
+        <label id="factor-wrap" hidden><span id="factor-label"></span><input id="factor" type="number" step="any" min="0.01" max="100000" inputmode="decimal"></label>
+        <small id="equiv" aria-live="polite"></small>
+        <div class="fp-grid">
+        <?php foreach (['calories'=>'Calories (kcal)','protein'=>'Protein (g)','carbs'=>'Carbs (g)','fats'=>'Fat (g)','fiber'=>'Fibre (g)','sugar'=>'Sugar (g)','sodium'=>'Sodium (mg)','potassium'=>'Potassium (mg)'] as $field=>$label): ?>
+            <label><?= $label ?><input type="number" name="<?= $field ?>" step="any" required min="0" max="10000000" inputmode="decimal"></label>
+        <?php endforeach; ?>
+        </div>
+        <button class="btn-ai" type="submit" id="save-meal">Save meal</button>
+    </form>
+</div>
+</div>
+<section class="fp-tools">
+<div class="fp-line"><h2>Today’s meals</h2>
+<?php if (!empty($week[$yesterday]) && ($_SESSION['fp_copied'] ?? '') !== $today): ?>
+<form method="post" data-ask="Add all <?= (int)$week[$yesterday]['meals'] ?> meals from yesterday? Existing meals will stay, including any duplicates.">
+<input type="hidden" name="csrf_token" value="<?= $nonce ?>"><button name="copy_day" value="<?= $today ?>">Copy yesterday’s meals</button>
+</form>
+<?php endif; ?></div>
+<details class="fp-report"><summary>Last 7 days</summary>
+<?php $days = array_filter($week); if ($days): ?>
+<p><?= count($days) ?> days logged · <?= round(array_sum(array_column($days,'kcal'))/count($days)) ?> kcal per logged day</p>
+<div style="overflow:auto"><table><thead><tr><th>Date</th><th>kcal</th><th>Protein (g)</th><th>Carbs (g)</th><th>Fat (g)</th></tr></thead><tbody>
+<?php foreach ($week as $date=>$day): ?><tr><td><?= date('D j M',strtotime($date)) ?></td>
+<?php foreach (['kcal','protein','carbs','fats'] as $col): ?><td><?= $day ? round($day[$col],1) : '—' ?></td><?php endforeach; ?></tr><?php endforeach; ?>
+</tbody></table></div>
+<?php else: ?>No meals logged in the last seven days.<?php endif; ?>
+</details>
+</section>
+<!-- RECENT ENTRIES TABLE -->
         <div style="overflow-x:auto;">
             <table class="food-table">
                 <tbody>
@@ -381,16 +454,17 @@ while($h_row = mysqli_fetch_assoc($res_history)) {
                     <?php endif; ?>
                     <?php foreach($logs as $log): ?>
                     <tr>
-                        <td style="width:80px;"><span class="meal-tag"><?php echo $log['meal_type']; ?></span></td>
+                        <td style="width:80px;"><span class="meal-tag"><?php echo htmlspecialchars($log['meal_type']); ?></span></td>
                         <td>
                             <div style="font-weight:700; font-size:1.05rem;"><?php echo htmlspecialchars($log['food_name']); ?></div>
-                            <span class="qty-tag"><?php echo round($log['quantity'],1) . " " . $log['unit']; ?></span>
+                            <span class="qty-tag"><?php echo round($log['quantity'],3) . " " . htmlspecialchars($log['unit']); ?></span>
                         </td>
                         <td style="text-align:right;">
                             <div style="font-weight:900; color:white; font-size:1.1rem;"><?php echo round($log['calories']); ?> <span style="font-size:0.6rem; color:#4b5563;">KCAL</span></div>
                         </td>
-                        <td style="width:50px; text-align:right;">
-                            <form method="post" action="nutrition_log.php" style="display:inline"><input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>"><button type="submit" name="delete" value="<?php echo (int)$log['id']; ?>" style="color:#374151; transition:0.3s;" class="delete-icon"><i class="fa-solid fa-trash-can"></i></button></form>
+                        <td style="width:115px; text-align:right;">
+                            <button type="button" class="fp-edit" data-edit="<?= (int)$log['id'] ?>">Edit</button>
+                            <form method="post" data-ask="Delete this meal?" action="nutrition_log.php" style="display:inline"><input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>"><button type="submit" name="delete" value="<?php echo (int)$log['id']; ?>" style="color:#374151; transition:0.3s;" aria-label="Delete meal" class="delete-icon"><i class="fa-solid fa-trash-can"></i></button></form>
                         </td>
                     </tr>
                     <?php endforeach; ?>
@@ -402,7 +476,7 @@ while($h_row = mysqli_fetch_assoc($res_history)) {
 
     <script>
      
-        let currentMacros = {}; 
+        if (typeof Chart === "function") { 
 
         // Initial Charts
         new Chart(document.getElementById('macroChart'), { 
@@ -434,6 +508,24 @@ while($h_row = mysqli_fetch_assoc($res_history)) {
             } 
         });
 
+        }
+        // Request totals for a known portion before analysis. Never relabel a serving as grams.
+        function mealPortion(input) {
+            const name = input.trim().toLowerCase().replace(/\s+/g, ' ').replace(/\bdaal\b/g, 'dal');
+            const drinks = /^(?:(?:whole|skimmed|toned|soy|almond) milk|milk|buttermilk|chaas|lassi|tea|chai|masala chai|milk tea|green tea|black coffee|coffee|cold coffee|banana shake|banana smoothie|protein shake|coconut water|orange juice|lemon water|water)$/;
+            const dal = /^(?:(?:chana|moong|masoor|toor|urad|arhar|yellow|green|black|mixed) )?dal(?: tadka| makhani)?$/;
+            const grains = /^(?:(?:white|brown|basmati) rice|rice|chawal|rajma|chickpeas|kabuli chana|lentils|quinoa|pasta|noodles)$/;
+            const weighed = /^(?:dal chawal|rajma chawal|chole|chana masala|khichdi|khichri|kadhi chawal|paneer|cottage cheese|paneer tikka|paneer bhurji|paneer butter masala|palak paneer|shahi paneer|matar paneer|aloo gobi|bhindi masala|mixed vegetables|sabzi|vegetable pulao|vegetable biryani|chicken biryani|chicken curry|butter chicken|chicken tikka|grilled chicken|chicken breast|mutton curry|fish curry|egg curry|sambar|upma|poha|dalia|daliya|jeera rice|fried rice|oats|oatmeal|overnight oats|muesli|cornflakes|tofu|soya chunks|soy chunks|roasted chana|bhuna chana|sprouts|curd|dahi|greek yogurt|greek yoghurt|yogurt|yoghurt|raita|cheese|spinach|palak|broccoli|green peas|sweet corn|fruit salad|vegetable salad)$/;
+            if (drinks.test(name)) return {text:'100 ml ' + name, unit:'ml'};
+            const food = name.replace(/^(cooked|dry|raw|uncooked) /, '');
+            if (dal.test(food) || grains.test(food) || weighed.test(food)) {
+                const cooked = name === food && (dal.test(food) || grains.test(food));
+                return {text:'100 g ' + (cooked ? 'cooked ' : '') + name, unit:'g'};
+            }
+            // Preserve explicit amounts, countable foods and free-form multi-food descriptions.
+            return {text:input, unit:null};
+        }
+
   async function fetchAI(text) {
     const response = await fetch('gemini_proxy.php', {
         method: 'POST',
@@ -452,67 +544,293 @@ while($h_row = mysqli_fetch_assoc($res_history)) {
     return data;
 }
 
-        document.getElementById('analyze-btn').addEventListener('click', async () => {
-            const input = document.getElementById('ai-input').value;
-            const errorBox = document.getElementById('error-box');
-            const analyzeBtn = document.getElementById('analyze-btn');
-            if(!input) return;
+        (() => {
+const $ = id => document.getElementById(id);
+const form = $('food-form'), field = key => form.elements.namedItem(key);
+const keys = ['calories','protein','carbs','fats','fiber','sugar','sodium','potassium'];
+const today = <?= fpJson($logs) ?>, recent = <?= fpJson(array_values($recent)) ?>;
+const prefix = 'fitnesspro:' + location.pathname + ':<?= (int)$user_id ?>:';
+const amount = $('amount'), measure = $('measure'), factor = $('factor'), desc = $('ai-input');
+let base, basis, previous, request = 0;
+function error(msg='') {
+    $('error-box').textContent=msg;
+    $('error-box').style.display=msg?'block':'none';
+}
+function read(area,key) {
+    try { const v=JSON.parse(window[area].getItem(prefix+key)); return Array.isArray(v)?v:[]; }
+    catch { return []; }
+}
+function write(area,key,value) {
+    try {window[area].setItem(prefix+key,JSON.stringify(value));return true;} catch {return false;}
+}
+const favs=()=>read('localStorage','favourites').filter(x=>x && typeof x.food_name==='string');
+const identity = item => item.food_name.trim().toLowerCase()+'|'+item.unit;
+function refreshStar() {
+    const saved=favs().some(item=>identity(item)===identity({food_name:field('food').value,unit:base}));
+    $('star').textContent=saved?'★ Remove favourite':'☆ Favourite';
+}
+function renderList(id,rows) {
+    const panel=$(id);
+    panel.replaceChildren();
+    if(!rows.length) panel.textContent=id==='stars'?'Select ☆ Favourite in a meal preview to save it here.':'Your saved meals will appear here.';
+    rows.forEach(item=>{
+        const b=document.createElement('button');
+        b.type='button';
+        b.textContent=item.food_name+' · '+Number(item.quantity)+' '+item.unit;
+        b.onclick=()=>openMeal(item,id==='stars'?'Favourite':'Recent meal');
+        panel.append(b);
+    });
+}
+function closePanels() {
+    document.querySelectorAll('[data-panel]').forEach(b=>{
+        $(b.dataset.panel).hidden=true;
+        b.setAttribute('aria-expanded','false');
+    });
+}
+document.querySelectorAll('[data-panel]').forEach(b=>{
+    const id=b.dataset.panel;
+    b.setAttribute('aria-controls',id);
+    b.setAttribute('aria-expanded','false');
+    b.onclick=()=>{
+        const show=$(id).hidden;
+        closePanels();
+        if(!show)return;
+        if(id==='recent') renderList(id,recent);
+        if(id==='stars') renderList(id,favs());
+        $(id).hidden=false;
+        b.setAttribute('aria-expanded','true');
+    };
+});
+function reset() {
+    request++;
+    $('ai-preview').style.display='none';
+    $('analyze-btn').disabled=false;
+    $('loader').style.display='none';
+    error();
+}
+desc.addEventListener('input',reset);
+$('cancel').onclick=reset;
+const round = n=>Math.round(n*1000)/1000;
+function recalc() {
+    const household = !['unit','g','ml'].includes(measure.value);
+    const qty=round(Number(amount.value)*(household?Number(factor.value):1));
+    const valid=qty>=0.01 && qty<=100000 && Number.isFinite(qty);
+    field('quantity').value=valid?qty:'';
+    field('unit').value=base;
+    $('equiv').textContent=valid?'Total for '+qty+' '+base:'Enter a valid quantity and serving size.';
+    $('save-meal').disabled=!valid;
+    $('star').disabled=!valid;
+    if(!valid)return;
+    previous=qty;
+    for(const k of keys)field(k).value=basis[k]===null?'':round(basis[k]*qty);
+}
+function unitsChanged() {
+    const household=!['unit','g','ml'].includes(measure.value);
+    $('factor-wrap').hidden=!household;
+    factor.required=household;
+    factor.disabled=!household;
+    $('factor-label').textContent=(base==='g'?'Grams':'Millilitres')+' per '+measure.value;
+    factor.value=household && base==='ml'?({cup:240,tablespoon:15}[measure.value]||''):'';
+    amount.value=household?1:previous;
+    recalc();
+}
+measure.onchange=unitsChanged;
+factor.oninput=amount.oninput=recalc;
+for(const k of keys)field(k).oninput=()=>{
+    basis[k]=field(k).value===''?null:Number(field(k).value)/previous;
+};
+function step(dir) {
+    const delta=['g','ml'].includes(measure.value)?10:1;
+    const next=round(Number(amount.value)+dir*delta);
+    if(next>0){amount.value=next;recalc();}
+}
+$('plus').onclick=()=>step(1);
+$('minus').onclick=()=>step(-1);
+function openMeal(item,source,editing=false,manual=false) {
+    reset();closePanels();
+    form.reset();
+    base=['unit','g','ml'].includes(item.unit)?item.unit:'unit';
+    previous=Number(item.quantity)||1;
+    basis=Object.fromEntries(keys.map(k=>[k,item[k]==null?null:Number(item[k])/previous]));
+    field('food').value=item.food_name;
+    field('edit_id').value=editing?item.id:0;
+    $('mode').textContent=editing?'Edit meal':'Add meal';
+    $('save-meal').textContent=editing?'Save changes':'Save meal';
+    $('source').textContent=source;
+    if(editing)$('meal-type').value=item.meal_type;
+    measure.replaceChildren();
+    function addUnit(unit){measure.add(new Option(({g:'Grams',ml:'Millilitres',unit:'Units'})[unit]||unit,unit));}
+    function populate(){
+        measure.replaceChildren();
+        addUnit(base);
+        if(base!=='unit') ['bowl','cup','tablespoon'].forEach(addUnit);
+    }
+    populate();
+    $('manual-base').hidden=!manual;
+    $('manual-unit').value=base;
+    $('manual-unit').onchange=()=>{const oldBase=base;
+        base=$('manual-unit').value;
+        if(base==='unit' && oldBase!=='unit' && previous===100 && item.food_name===desc.value.trim() && item.calories===undefined){
+            previous=1;
+            for(const k of keys)if(basis[k]!==null)basis[k]*=100;
+        }
+        populate();unitsChanged();refreshStar();};
+    unitsChanged();
+    refreshStar();
+    $('ai-preview').style.display='block';
+    $('meal-type').scrollIntoView({block:'start'});
+}
+field('food').oninput=refreshStar;
+$('manual').onclick=()=>openMeal({food_name:desc.value.trim(),quantity:100,unit:'g',fiber:0,sugar:0,sodium:0,potassium:0},'Enter totals for the displayed quantity. Optional nutrients start at zero.',false,true);
+document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{
+    const row=today.find(item=>String(item.id)===b.dataset.edit);
+    if(row)openMeal(row,'Change the meal type above, portion or nutrition totals.',true);
+});
+form.onsubmit=()=>{
+    if(!field('food').value.trim() || !field('quantity').value){error('Check the food name and quantity.');return false;}
+    field('type').value=$('meal-type').value;
+    $('save-meal').disabled=true;
+};
+$('star').onclick=()=>{
+    if(!form.reportValidity() || !field('food').value.trim())return;
+    const item={food_name:field('food').value.trim(),quantity:previous,unit:base};
+    keys.forEach(k=>item[k]=Number(field(k).value));
+    const all=favs(), keep=all.filter(x=>identity(x)!==identity(item));
+    if(keep.length===all.length)keep.unshift(item);
+    if(!write('localStorage','favourites',keep))error('Browser storage is unavailable.');
+    refreshStar();renderList('stars',favs());
+};
+$('analyze-btn').onclick=async()=>{
+    if(!desc.value.trim()){error('Enter a meal first.');return;}
+    reset();closePanels();
+    const serial=request;
+    $('analyze-btn').disabled=true;
+    $('loader').style.display='block';
+    try {
+        const portion=mealPortion(desc.value);
+        const key=portion.text.trim().toLowerCase().replace(/\s+/g,' ');
+        const cache=read('sessionStorage','estimates').filter(e=>e && Date.now()-e.at<86400000);
+        const hit=cache.find(e=>e.key===key);
+        const res=hit?hit.value:await fetchAI(portion.text);
+        if(serial!==request)return;
+        if(!res || !res.food_name || !(res.quantity>0) || !['g','ml','unit'].includes(res.unit) ||
+            (portion.unit && (res.unit!==portion.unit || Number(res.quantity)!==100))) throw new Error('Enter the exact weight or volume and try again.');
+        const item={food_name:res.food_name,quantity:res.quantity,unit:res.unit,calories:res.calories};
+        for(const k of keys.slice(1))item[k]=res[k+(['sodium','potassium'].includes(k)?'_mg':'_g')];
+        if(keys.some(k=>!Number.isFinite(item[k])||item[k]<0))throw new Error('Incomplete estimate. Try manual entry.');
+        if(!hit)write('sessionStorage','estimates',[{key,at:Date.now(),value:res},...cache].slice(0,40));
+        openMeal(item,(hit?'Saved estimate':'Gemini estimate')+(portion.unit?' for '+portion.text:'')+'. Review before saving.');
+    } catch(e){if(serial===request)error(e.message);}
+    finally{if(serial===request){$('loader').style.display='none';$('analyze-btn').disabled=false;}}
+};
+})();
+</script>
+<script>
+(() => {
+    const input = document.getElementById('ai-input');
+    const list = document.getElementById('meal-options');
+    const status = document.getElementById('meal-hint');
+    // Local aliases only. Analysis stays behind the existing Analyze Meal button.
+    const foods = [
+        ['Eggs & meat', 'Boiled eggs|hard boiled eggs,Scrambled eggs,Fried eggs,Egg whites,Omelette|omelet,Egg bhurji,Egg curry,Chicken breast,Grilled chicken,Chicken curry,Chicken tikka,Butter chicken,Tandoori chicken,Chicken biryani,Chicken sandwich,Chicken soup,Mutton curry,Fish curry,Grilled fish,Salmon,Tuna,Prawns'],
+        ['Indian meals', 'Roti|chapati|chapatti|phulka,Multigrain roti,Tandoori roti,Butter naan,Naan,Plain paratha,Aloo paratha|aloo parantha,Paneer paratha,Gobi paratha,Puri|poori,Chole bhature,Chole|chana masala,Rajma,Rajma chawal,Dal|daal,Dal tadka|daal tadka,Dal makhani|daal makhani,Moong dal,Masoor dal,Toor dal,Chana dal|chana daal,Dal chawal,Khichdi|khichri,Kadhi chawal,Paneer|cottage cheese,Paneer tikka,Paneer bhurji,Paneer butter masala,Palak paneer,Shahi paneer,Matar paneer,Aloo gobi,Bhindi masala,Mixed vegetables|sabzi,Vegetable pulao,Vegetable biryani,Idli,Dosa,Masala dosa,Sambar,Upma,Poha,Dalia|daliya,Besan chilla|besan cheela,Moong dal chilla,Uttapam,Medu vada,Dhokla,Pav bhaji,Samosa,Pakora,Momos'],
+        ['Grains & protein', 'Rice|chawal,Cooked white rice|white rice,Basmati rice,Brown rice,Jeera rice,Fried rice,Oats,Oatmeal,Overnight oats,Muesli,Cornflakes,Whole wheat bread|brown bread,White bread,Sourdough toast,Bread toast,Quinoa,Pasta,Noodles,Tofu,Soya chunks|soy chunks,Chickpeas|kabuli chana,Roasted chana|bhuna chana,Sprouts,Lentils,Whey protein|protein powder,Protein shake,Protein bar'],
+        ['Dairy & drinks', 'Milk,Whole milk,Skimmed milk,Toned milk,Soy milk,Almond milk,Curd|dahi,Greek yogurt|greek yoghurt,Yogurt|yoghurt,Buttermilk|chaas,Lassi,Raita,Cheese,Butter,Ghee,Tea|chai,Masala chai,Milk tea,Green tea,Black coffee,Coffee,Cold coffee,Banana shake,Banana smoothie,Coconut water,Orange juice,Lemon water,Water'],
+        ['Fruit & vegetables', 'Banana,Apple,Mango,Orange,Grapes,Papaya,Guava,Watermelon,Pineapple,Strawberries,Blueberries,Avocado,Pomegranate,Dates,Cucumber,Carrot,Tomato,Onion,Spinach|palak,Broccoli,Potato|aloo,Sweet potato,Mushrooms,Green peas,Vegetable salad,Fruit salad,Sweet corn'],
+        ['Snacks & extras', 'Almonds|badam,Peanuts,Peanut butter,Cashews|kaju,Walnuts,Chia seeds,Flax seeds,Pumpkin seeds,Mixed nuts,Makhana|fox nuts,Olive oil,Mustard oil,Coconut oil,Honey,Sugar,Jaggery|gur|gud,Dark chocolate,Biscuits,Ice cream,Gulab jamun,Jalebi,Pizza,Burger,French fries,Vegetable sandwich']
+    ].flatMap(([group, entries]) => entries.split(',').map(entry => {
+        const [name, ...aliases] = entry.split('|');
+        return {group, name, keys: [name.toLowerCase(), ...aliases]};
+    }));
 
-            analyzeBtn.disabled = true;
-            document.getElementById('loader').style.display = 'block';
-            document.getElementById('ai-preview').style.display = 'none';
-            errorBox.style.display = 'none';
-
-            try {
-                const res = await fetchAI(input);
-                currentMacros = {
-                    name: res.food_name, qty: parseFloat(res.quantity) || 1.0, unit: res.unit || 'unit', 
-                    cal: res.calories, p: res.protein_g, c: res.carbs_g, f: res.fats_g, 
-                    fib: res.fiber_g, sug: res.sugar_g, sod: res.sodium_mg, pot: res.potassium_mg
-                }; 
-                updateUI();
-                document.getElementById('ai-preview').style.display = 'block';
-            } catch (e) { 
-                errorBox.innerText = "AI nutrition assistant unavailable: " + e.message;
-                errorBox.style.display = 'block';
-            } finally { 
-                document.getElementById('loader').style.display = 'none'; 
-                analyzeBtn.disabled = false;
-            }
+    let choices = [], active = -1, start = 0, end = 0;
+    function close() {
+        choices = [];
+        active = -1;
+        list.hidden = true;
+        list.replaceChildren();
+        input.removeAttribute('aria-activedescendant');
+        status.textContent = '';
+    }
+    function suggest() {
+        close();
+        end = input.selectionStart;
+        if (end !== input.selectionEnd || /[\p{L}\p{N}]/u.test(input.value.charAt(end))) return;
+        const before = input.value.slice(0, end).toLowerCase();
+        // Try the longest matching phrase first, preserving earlier items and quantities.
+        const tail = before.match(/[a-z]+(?:[ \t]+[a-z]+){0,3}$/);
+        if (!tail) return;
+        for (const part of tail[0].matchAll(/[a-z]+/g)) {
+            start = tail.index + part.index;
+            const query = before.slice(start).replace(/[ \t]+/g, ' ');
+            if (query.length < 2 || ['and','with','of','plus','kg','ml','gm','grams','cups'].includes(query)) continue;
+            const rank = key => key === query ? 0 : key.startsWith(query) ? 1 : key.includes(' ' + query) ? 2 : 3;
+            choices = foods.map(food => ({...food, score: Math.min(...food.keys.map(rank))}))
+                .filter(food => food.score < 3)
+                .sort((a,b) => a.score - b.score || a.name.length - b.name.length).slice(0, 5);
+            if (choices.length) break;
+        }
+        if (!choices.length) return;
+        choices.forEach(({name, group}, index) => {
+            const row = document.createElement('div');
+            row.id = 'meal-option-' + index;
+            row.setAttribute('role','option');
+            row.setAttribute('aria-selected','false');
+            row.textContent = name;
+            const label = document.createElement('small');
+            label.textContent = group;
+            row.append(label);
+            row.addEventListener('mousedown', event => event.preventDefault());
+            row.addEventListener('click', () => choose(index));
+            list.append(row);
         });
-
-        function adjustQty(dir) {
-            let step = (currentMacros.unit === 'g' || currentMacros.unit === 'ml') ? 10 : 1;
-            const ratio = (currentMacros.qty + (dir * step)) / currentMacros.qty;
-            if(currentMacros.qty + (dir * step) <= 0) return;
-            currentMacros.qty += (dir * step);
-            currentMacros.cal *= ratio; currentMacros.p *= ratio; currentMacros.c *= ratio;
-            currentMacros.f *= ratio; currentMacros.fib *= ratio; currentMacros.sug *= ratio;
-            currentMacros.sod *= ratio; currentMacros.pot *= ratio;
-            updateUI();
+        list.hidden = false;
+        status.textContent = choices.length + ' suggestions. Use the arrow keys and Enter to select.';
+    }
+    function choose(index) {
+        if (!choices[index]) return;
+        const gap = start && /\d/.test(input.value[start - 1]) ? ' ' : '';
+        input.setRangeText(gap + choices[index].name, start, end, 'end');
+        input.focus();
+        input.dispatchEvent(new Event("input"));
+        close();
+        resetPreview();
+    }
+    function resetPreview() {
+        document.getElementById('ai-preview').style.display = 'none';
+        document.getElementById('error-box').style.display = 'none';
+    }
+    input.addEventListener('input', event => {
+        resetPreview();
+        if (event.isComposing) close(); else suggest();
+    });
+    input.addEventListener('compositionend', suggest);
+    input.addEventListener('click', suggest);
+    input.addEventListener('keydown', event => {
+        if (event.isComposing || !choices.length) return;
+        if (event.key === 'Escape') return close();
+        if (event.key === 'Enter' && active >= 0 && !event.shiftKey) {
+            event.preventDefault();
+            return choose(active);
         }
-
-        function updateUI() {
-            document.getElementById('food-summary').innerText = currentMacros.name;
-            document.getElementById('p-qty').innerText = Math.round(currentMacros.qty * 10) / 10;
-            document.getElementById('p-unit').innerText = currentMacros.unit;
-            document.getElementById('p-cals').innerText = Math.round(currentMacros.cal);
-            document.getElementById('p-prot').innerText = Math.round(currentMacros.p) + "g";
-            document.getElementById('p-carb').innerText = Math.round(currentMacros.c) + "g";
-            
-            document.getElementById('h_food').value = currentMacros.name;
-            document.getElementById('h_qty').value = currentMacros.qty;
-            document.getElementById('h_unit').value = currentMacros.unit;
-            document.getElementById('h_cals').value = currentMacros.cal;
-            document.getElementById('h_prot').value = currentMacros.p;
-            document.getElementById('h_carb').value = currentMacros.c;
-            document.getElementById('h_fats').value = currentMacros.f;
-            document.getElementById('h_fiber').value = currentMacros.fib;
-            document.getElementById('h_sugar').value = currentMacros.sug;
-            document.getElementById('h_sodium').value = currentMacros.sod;
-            document.getElementById('h_potassium').value = currentMacros.pot;
-            document.getElementById('h_type').value = document.getElementById('meal-type').value;
+        if (!['ArrowDown','ArrowUp'].includes(event.key)) {
+            if (['ArrowLeft','ArrowRight','Home','End','Tab'].includes(event.key)) close();
+            return;
         }
-    </script>
+        event.preventDefault();
+        const step = event.key === 'ArrowDown' ? 1 : -1;
+        active = active < 0 ? (step > 0 ? 0 : choices.length - 1) : (active + step + choices.length) % choices.length;
+        Array.from(list.children).forEach((row,i) => row.setAttribute('aria-selected', String(i === active)));
+        input.setAttribute('aria-activedescendant', list.children[active].id);
+        list.children[active].scrollIntoView({block:'nearest'});
+    });
+    input.addEventListener('blur', () => setTimeout(() => {
+        if (document.activeElement !== input) close();
+    }, 180));
+    document.addEventListener('pointerdown', event => {
+        if (event.target !== input && !list.contains(event.target)) close();
+    });
+})();
+</script>
 </body>
 </html>

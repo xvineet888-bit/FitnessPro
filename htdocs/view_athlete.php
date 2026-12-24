@@ -22,6 +22,7 @@ if (!isset($_GET['id'])) {
 }
 
 $target_id = (int)$_GET['id'];
+if(!fpAllowed($target_id)){http_response_code(404);exit('Member unavailable.');}
 
 // Redirect to personal profile if viewing self
 if ($target_id == $user_id) {
@@ -218,11 +219,22 @@ $workout_count = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as tota
             transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
         .btn-sync:hover { transform: translateY(-8px); background: white; box-shadow: 0 25px 50px rgba(255,255,255,0.2); }
+        body.fp-workspace.fp-view_athlete {padding-bottom:135px!important}
+        .gallery-img + .gallery-overlay {overflow-wrap:anywhere;pointer-events:none}
+        video.gallery-img {object-fit:contain;background:#080808}
+        video.gallery-img + .gallery-overlay {position:static;background:#181818;padding:14px}
+        @media(max-width:760px){
+            body.fp-workspace.fp-view_athlete {padding-bottom:calc(165px + env(safe-area-inset-bottom))!important}
+            .action-dock {bottom:calc(72px + env(safe-area-inset-bottom))}
+            .action-dock .btn-sync {padding:14px;box-sizing:border-box;font-size:14px}
+            .gallery-grid {grid-template-columns:minmax(0,1fr)}
+            .stats-grid {grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr));gap:10px}
+        }
     </style>
 <link rel="stylesheet" href="premium-athletic.css">
 
 <link rel="stylesheet" href="cinematic-ui.css">
-</head>
+<link rel="stylesheet" href="fp-ui.css?v=1"><script defer src="fp-ui.js?v=1"></script></head>
 <body class="fp-cinema fp-workspace fp-view_athlete"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-dashboard-return" href="dashboard.php"><span aria-hidden="true">&#8592;</span> Dashboard</a><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
 <div class="container">
@@ -234,7 +246,7 @@ $workout_count = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as tota
              class="avatar-main" onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'">
         <div class="athlete-details">
             <span class="athlete-status"><?php echo htmlspecialchars($athlete['goal'] ?: 'General Fitness'); ?></span>
-            <h1><?php echo htmlspecialchars($athlete['username']); ?></h1>
+            <h1><?php echo htmlspecialchars($athlete['username']); ?></h1><?=fpMember($target_id)?>
             <div class="streak-pill">
                 <i class="fa-solid fa-fire"></i> 
                 <?php echo (int)$athlete['current_streak']; ?> DAY STREAK
@@ -265,7 +277,11 @@ $workout_count = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as tota
         <?php if (mysqli_num_rows($gallery_res) > 0): ?>
             <?php while($photo = mysqli_fetch_assoc($gallery_res)): ?>
                 <div class="gallery-card">
-                    <img src="media.php?id=<?php echo (int)$photo['id']; ?>" class="gallery-img" onerror="this.src='https://via.placeholder.com/400x500?text=Data+Encrypted'">
+                    <?php if (in_array(strtolower(pathinfo($photo['image_path'], PATHINFO_EXTENSION)), ['webm','mov','mp4'], true)): ?>
+                    <video controls playsinline preload="metadata" class="gallery-img" src="media.php?id=<?=(int)$photo['id']?>"></video>
+                    <?php else: ?>
+                    <img alt="Shared progress photo" loading="lazy" src="media.php?id=<?php echo (int)$photo['id']; ?>" class="gallery-img" onerror="this.onerror=null;this.replaceWith(document.createTextNode('Photo unavailable'))">
+                    <?php endif; ?>
                     <div class="gallery-overlay">
                         <span class="gallery-date"><?php echo date('F d, Y', strtotime($photo['date_uploaded'])); ?></span>
                         <span class="gallery-caption"><?php echo htmlspecialchars($photo['caption']); ?></span>
@@ -284,7 +300,7 @@ $workout_count = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as tota
 <!-- COMMUNICATION LINK -->
 <div class="action-dock">
     <a href="nexus_sync.php?id=<?php echo $target_id; ?>" class="btn-sync">
-        <i class="fa-solid fa-bolt"></i> Connect
+        <i class="fa-solid fa-comment"></i> Message
     </a>
 </div>
 

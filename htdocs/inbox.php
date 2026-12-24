@@ -23,7 +23,8 @@ $sql_convs = "SELECT
                 u.username, 
                 u.profile_pic, 
                 u.last_seen,
-                m.message, 
+                m.message,
+                (SELECT COUNT(*) FROM messages ut WHERE ut.sender_id=u.id AND ut.receiver_id='$user_id' AND ut.is_read=0) AS unread_count, 
                 m.created_at, 
                 m.is_read, 
                 m.sender_id
@@ -36,7 +37,7 @@ $sql_convs = "SELECT
                   GROUP BY contact_person
               ) as last_msg ON u.id = last_msg.contact_person
               INNER JOIN messages m ON m.id = last_msg.max_id
-              ORDER BY m.created_at DESC";
+              WHERE NOT EXISTS (SELECT 1 FROM fp_preferences WHERE uid='$user_id' AND hidden=1) AND u.is_banned=0 AND ".fpVisible('u.id')." ORDER BY m.created_at DESC,m.id DESC";
 
 $conversations = mysqli_query($conn, $sql_convs);
 
@@ -182,31 +183,49 @@ function isLive($last_seen) {
 <link rel="stylesheet" href="premium-athletic.css">
 
 <link rel="stylesheet" href="cinematic-ui.css">
+<link rel="stylesheet" href="fp-ui.css?v=1"><script defer src="fp-ui.js?v=1"></script><style>
+body.fp-inbox>.container{max-width:800px!important}
+.fp-inbox .page-header{margin-bottom:18px;padding:0;flex-wrap:wrap;gap:10px}
+.fp-inbox .page-header h1{text-transform:none;font-size:32px}
+.fp-inbox .new-chat,.fp-inbox .count{background:#c5f467;color:#131512;border-radius:20px;padding:10px 15px;text-decoration:none;font-weight:700;font-size:14px}
+.fp-inbox .count{font-size:12px;min-width:25px;padding:4px;text-align:center}
+#filter{width:100%;color:white;background:#191b19;border:1px solid #333632;border-radius:15px;padding:13px 16px;font-size:16px}
+#filters{display:flex;gap:6px;flex-wrap:wrap;padding:14px 0}
+#filters button,.pin{color:#c7cec1;background:#252824;border:none;padding:9px 14px;border-radius:20px;font-size:13px;cursor:pointer}
+#filters button[aria-pressed=true],.pin[aria-pressed=true]{color:#c5f467;background:#324122}
+.fp-inbox .conv-list{gap:8px}.chat-line{display:flex;align-items:center;gap:4px;border:1px solid #30342e;background:#191b19;border-radius:17px;padding-right:10px}
+.chat-line .conv-card{flex:1;min-width:0;border:none;padding:12px 10px 12px 16px;gap:14px;border-radius:16px;background:transparent}
+.chat-line:hover{border-color:#78944c}.chat-line .conv-card:hover{transform:none}
+.chat-line .contact-name{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.chat-line .msg-time{white-space:nowrap}
+.chat-line .conv-top{gap:8px}.chat-line .avatar{display:block;border-radius:50%;height:48px;width:48px}
+.chat-line[hidden],.chat-line .count[hidden]{display:none}.pin{padding:8px;line-height:0}.pin svg{width:18px;height:18px}
+#nothing,#inbox-status{color:#b3bcaf;text-align:center;margin:14px 0;font-size:14px}
+@media(max-width:520px){.chat-line .conv-card{padding:11px 6px;gap:8px}.chat-line .contact-name{font-size:14px}.chat-line .avatar{height:39px;width:39px}.chat-line{padding-right:5px}.chat-line .msg-preview{font-size:12px}}
+</style>
 </head>
 <body class="fp-cinema fp-workspace fp-inbox"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-dashboard-return" href="dashboard.php"><span aria-hidden="true">&#8592;</span> Dashboard</a><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
 <div class="container">
     <header class="page-header">
-        <h1> <span>Inbox</span></h1>
-        
+        <h1>Messages</h1>
+        <a class="new-chat" href="roster.php">＋ New chat</a>
     </header>
-
+    <input type="search" id="filter" aria-label="Search conversations" placeholder="Search names and latest messages">
+    <div id="filters"><button data-mode="all">All</button><button data-mode="unread">Unread</button><button data-mode="pinned">Pinned</button><button data-mode="archive">Archived</button></div>
+    <p id="nothing" hidden>No conversations match this filter.</p>
+    <p id="inbox-status" role="status"></p>
     <div class="conv-list">
         <?php if ($conversations && mysqli_num_rows($conversations) > 0): ?>
             <?php while($row = mysqli_fetch_assoc($conversations)): 
-                $is_unread = ($row['is_read'] == 0 && $row['sender_id'] != $user_id);
+                $is_unread = ((int)$row['unread_count']>0);
                 $is_active = isLive($row['last_seen']);
                 $pic = "avatar.php?file=" . ($row['profile_pic'] && $row['profile_pic'] !== 'default.png' ? $row['profile_pic'] : 'default.png');
                 $is_mine = ($row['sender_id'] == $user_id);
             ?>
-                <!-- LINKED TO NEXUS_SYNC.PHP TO BYPASS 403 FILTERS -->
-                <a href="nexus_sync.php?id=<?php echo $row['contact_id']; ?>" class="conv-card">
-                    <?php if($is_unread): ?>
-                        <div class="unread-indicator"></div>
-                    <?php endif; ?>
-
+                <div class="chat-line" data-id="<?=(int)$row['contact_id']?>" data-count="<?=(int)$row['unread_count']?>">
+                <a href="nexus_sync.php?id=<?=(int)$row['contact_id']?>" class="conv-card">
                     <div class="avatar-wrap">
-                        <img src="<?php echo $pic; ?>" class="avatar" onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'">
+                        <img src="<?=fpH($pic)?>" class="avatar" alt="">
                         <?php if($is_active): ?>
                             <div class="live-dot"></div>
                         <?php endif; ?>
@@ -228,12 +247,16 @@ function isLive($last_seen) {
                         </div>
                         <span class="msg-preview <?php echo $is_unread ? 'unread-text' : ''; ?>">
                             <?php if($is_mine): ?>
-                                <i class="fa-solid fa-share out-signal"></i>
+                                <span class="out-signal"><?=$row['is_read']?'✓✓':'✓'?> You</span> 
                             <?php endif; ?>
                             <?php echo htmlspecialchars($row['message']); ?>
                         </span>
                     </div>
+                    <?php if($is_unread):?><span class="count"><?=(int)$row['unread_count']?></span><?php endif;?>
                 </a>
+                <button class="pin" data-kind="pin" aria-label="Pin"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M6 3h12l-2 3v5l3 4H5l3-4V6zM12 15v7"/></svg></button>
+                <button class="pin" data-kind="archive" aria-label="Archive"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M3 4h18v4H3zM5 8v12h14V8M9 12h6"/></svg></button>
+                </div>
             <?php endwhile; ?>
         <?php else: ?>
             <div class="empty-inbox">
@@ -246,5 +269,52 @@ function isLive($last_seen) {
     </div>
 </div>
 
+<script>
+(()=>{
+ const list=document.querySelector('.conv-list'),q=document.getElementById('filter'),status=document.getElementById('inbox-status');
+ const key='fp-inbox:'+location.pathname+':<?=fpMe()?>';
+ let prefs={pin:[],archive:[]},mode='all',loading=false,last=list.innerHTML;
+ try{const st=JSON.parse(localStorage.getItem(key));if(Array.isArray(st?.pin)&&Array.isArray(st?.archive))prefs=st}catch{}
+ function apply(){
+    let visible=0;
+    document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',String(mode===b.dataset.mode)));
+    for(const line of list.querySelectorAll('.chat-line')){
+        const id=line.dataset.id,pinned=prefs.pin.includes(id),archived=prefs.archive.includes(id);
+        line.style.order=pinned?'-1':'0';
+        line.hidden=archived!==(mode==='archive')||mode==='unread'&&line.dataset.count==='0'||mode==='pinned'&&!pinned||!line.textContent.toLowerCase().includes(q.value.trim().toLowerCase());
+        if(!line.hidden)visible++;
+        for(const b of line.querySelectorAll('button')){
+           const active=b.dataset.kind==='pin'?pinned:archived;
+           b.setAttribute('aria-pressed',String(active));b.title=(active?'Un':'')+b.dataset.kind+' chat on this device';
+           b.setAttribute('aria-label',b.title+' · '+line.querySelector('.contact-name').textContent)
+        }
+    }
+    document.getElementById('nothing').hidden=!!visible||!!list.querySelector('.empty-inbox');
+ }
+ list.onclick=e=>{
+    const b=e.target.closest('button[data-kind]');if(!b)return;
+    const id=b.closest('.chat-line').dataset.id,arr=prefs[b.dataset.kind],index=arr.indexOf(id);
+    if(index<0)arr.push(id);else arr.splice(index,1);
+    try{localStorage.setItem(key,JSON.stringify(prefs))}catch{status.textContent='Changes only apply to this visit.'}
+    apply()
+ };
+ document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;apply()});
+ q.oninput=apply;apply();
+ async function update(){
+    if(document.hidden||loading||list.contains(document.activeElement))return;
+    loading=true;
+    try{
+      const res=await fetch('inbox.php',{cache:'no-store'});
+      if(res.redirected||!res.ok)throw Error();
+      const frag=new DOMParser().parseFromString(await res.text(),'text/html').querySelector('.conv-list');
+      if(!frag)throw Error();
+      if(frag.innerHTML!==last&&!list.contains(document.activeElement)){last=frag.innerHTML;list.replaceChildren(...Array.from(frag.children));apply()}
+      status.textContent=''
+    }catch{status.textContent='Inbox unavailable. Check your sign-in or connection.'}
+    finally{loading=false}
+ }
+ setInterval(update,12000);window.addEventListener('pageshow',e=>{if(e.persisted)update()});
+})();
+</script>
 </body>
 </html>

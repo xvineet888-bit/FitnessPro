@@ -245,13 +245,13 @@ if ($total_score >= 50) { $rank = "ABSOLUTE BEAST"; $rank_color = "#ff4757"; }
 <link rel="stylesheet" href="premium-athletic.css">
 
 <link rel="stylesheet" href="cinematic-ui.css">
-</head>
+<link rel="stylesheet" href="fp-ui.css?v=1"><script defer src="fp-ui.js?v=1"></script></head>
 <body class="fp-cinema fp-workspace fp-skill_tree"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-dashboard-return" href="dashboard.php"><span aria-hidden="true">&#8592;</span> Dashboard</a><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="container">
         
         <div class="header">
-            <h1>Fitness <span>Achievements</span></h1>
+            <h1>Fitness <span>Achievements</span></h1><a class="fp-chip" href="hub.php?tab=mine">My milestones &amp; sharing</a>
             <div class="rank-badge"><?php echo $rank; ?></div>
         </div>
 
@@ -279,7 +279,7 @@ if ($total_score >= 50) { $rank = "ABSOLUTE BEAST"; $rank_color = "#ff4757"; }
 
                     <!-- STAMINA NODE -->
                     <div class="node <?php echo ($stamina_lv >= 1) ? 'active' : ''; ?>">
-                        <div class="node-icon"><i class="fa-solid fa-fire-pulse"></i></div>
+                        <div class="node-icon"><i class="fa-solid fa-heart-pulse"></i></div>
                         <div class="node-info">
                             <h3>Endurance</h3>
                             <p>Level up by logging more total sets.</p>

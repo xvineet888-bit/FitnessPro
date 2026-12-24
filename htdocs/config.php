@@ -37,20 +37,27 @@ if (session_status() === PHP_SESSION_NONE) {
     require_once __DIR__ . "/security_session.php";
 }
 
+if(!defined('FP_CORE'))define('FP_CORE',true);require_once __DIR__.'/fp-core.php';
 if (isset($_GET['delete']) || isset($_GET['consume']) || isset($_GET['remove_post'])) { http_response_code(405); exit('Use POST.'); }
 $mutation = ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST';
 if ($mutation) {
     $token = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? $_POST['csrf_token'] ?? '';
     if (!is_string($token) || !hash_equals($_SESSION['csrf_token'], $token)) { http_response_code(403); exit('Invalid security token. Reload the page.'); }
 }
+if(!$conn->query("SELECT 1 FROM fp_preferences LIMIT 0")){
+    http_response_code(503);exit('FitnessPro upgrade pending. Import install.sql into the selected database.');
+}
 // --- D. REAL-TIME HEARTBEAT ---
 // Updates the database with the exact current time every time a page is loaded.
 if (isset($_SESSION['user_id'])) {
     $uid_heartbeat = (int)$_SESSION['user_id'];
-    $check = mysqli_query($conn, "SELECT role, is_banned FROM users WHERE id=$uid_heartbeat");
+    $check = mysqli_query($conn, "SELECT role, is_banned,password FROM users WHERE id=$uid_heartbeat");
     $account = $check ? mysqli_fetch_assoc($check) : null;
     if (!$account || (int)$account['is_banned'] === 1) {
         $_SESSION = []; session_destroy(); http_response_code(403); exit('Session no longer authorized.');
+    }
+    if(!hash_equals(hash('sha256',$account['password']),$_SESSION['fp_version']??'')){
+        $_SESSION=[];session_destroy();header('Location: login.php',true,303);exit;
     }
     $_SESSION['role'] = $account['role'];
     $exact_now = date('Y-m-d H:i:s'); 

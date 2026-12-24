@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . "/security_session.php";
-include 'config.php';
+require_once __DIR__.'/config.php';
+require_once __DIR__.'/fp-account-checks.php';
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: login.php");
@@ -11,26 +12,21 @@ $user_id = $_SESSION['user_id'];
 $message = "";
 $msg_type = ""; 
 
-// --- 1. HANDLE CSV EXPORT ---
-if (isset($_GET['export_format']) && $_GET['export_format'] == 'csv') {
-    $filename = "fitness_data_" . date('Ymd') . ".csv";
-    
-    header('Content-Type: text/csv');
-    header('Content-Disposition: attachment; filename="' . $filename . '"');
-    
-    $output = fopen('php://output', 'w');
-    fputcsv($output, ['Date', 'Exercise', 'Sets', 'Reps', 'Weight (kg)', 'RPE', 'Notes']);
-    
-    $sql_csv = "SELECT date_logged, exercise_name, sets, reps, weight, rpe, notes FROM workouts WHERE user_id='$user_id' ORDER BY date_logged DESC";
-    $result_csv = mysqli_query($conn, $sql_csv);
-    
-    while ($row = mysqli_fetch_assoc($result_csv)) {
-        fputcsv($output, $row);
+$exports=['workouts'=>'Workouts','nutrition_log'=>'Meals','water_log'=>'Water','sleep_log'=>'Sleep','weight_log'=>'Weight','supplements'=>'Supplements'];
+if(($_GET['export_format']??'')==='csv'){
+    $table=$_GET['dataset']??'workouts';
+    if(!is_string($table)||!isset($exports[$table])){http_response_code(400);exit;}
+    $rows=fpQ("SELECT * FROM $table WHERE user_id=?",fpMe())->get_result();
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename="fitness-'.$table.'-'.date('Ymd').'.csv"');
+    $out=fopen('php://output','w');
+    fputcsv($out,array_column($rows->fetch_fields(),'name'),',','"','');
+    while($r=$rows->fetch_row()){
+        foreach($r as $i=>$value)if(preg_match('/^\s*[=+@-]/',(string)$value)&&!is_numeric($value))$r[$i]="'".$value;
+        fputcsv($out,$r,',','"','');
     }
-    fclose($output);
-    exit();
+    fclose($out);exit;
 }
-
 // --- 2. HANDLE JSON EXPORT (For PDF Generator) ---
 if (isset($_GET['export_format']) && $_GET['export_format'] == 'json') {
     header('Content-Type: application/json');
@@ -54,16 +50,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['update_password'])) {
     $res = mysqli_query($conn, $sql);
     $row = mysqli_fetch_assoc($res);
 
-    if (password_verify($current_pass, $row['password'])) {
+    if (is_string($current_pass) && password_verify($current_pass, $row['password'])) {
         if ($new_pass === $confirm_pass) {
-            if (strlen($new_pass) >= 12) {
+            if (fpPasswordLengthOK($new_pass)) {
                 $hash = password_hash($new_pass, PASSWORD_DEFAULT);
-                $update = "UPDATE users SET password='$hash' WHERE id='$user_id'";
-                mysqli_query($conn, $update);
+
+                fpQ('UPDATE users SET password=? WHERE id=?',$hash,fpMe());
+                session_regenerate_id(true);
+                $_SESSION['fp_version']=hash('sha256',$hash);
                 $message = "Password updated successfully.";
                 $msg_type = "success";
             } else {
-                $message = "New password must be at least 12 characters.";
+                $message = "New password must be 12–72 bytes.";
                 $msg_type = "error";
             }
         } else {
@@ -76,30 +74,38 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['update_password'])) {
     }
 }
 
-// --- 4. HANDLE DELETE ACCOUNT (SECURE) ---
-if (isset($_POST['delete_account'])) {
-    $confirm_password = $_POST['delete_confirm_pass'];
-    
-    // Verify password first for security
-    $sql = "SELECT password FROM users WHERE id='$user_id'";
-    $res = mysqli_query($conn, $sql);
-    $row = mysqli_fetch_assoc($res);
-
-    if (password_verify($confirm_password, $row['password'])) {
-        // Password correct, proceed with deletion
-        mysqli_query($conn, "DELETE FROM workouts WHERE user_id='$user_id'");
-        mysqli_query($conn, "DELETE FROM weight_log WHERE user_id='$user_id'");
-        mysqli_query($conn, "DELETE FROM water_log WHERE user_id='$user_id'");
-        mysqli_query($conn, "DELETE FROM sleep_log WHERE user_id='$user_id'");
-        mysqli_query($conn, "DELETE FROM progress_photos WHERE user_id='$user_id'");
-        mysqli_query($conn, "DELETE FROM users WHERE id='$user_id'");
-        
-        session_destroy();
-        header("Location: index.php");
-        exit();
-    } else {
-        $message = "Incorrect password. Account NOT deleted.";
-        $msg_type = "error";
+if(isset($_POST['delete_account']) && !isset($_POST['update_password'])){
+    $uid=fpMe();$msg_type='error';
+    try{
+        if(!$conn->begin_transaction())throw new RuntimeException();
+        $acct=fpOne('SELECT password,role FROM users WHERE id=? FOR UPDATE',$uid);
+        if(!fpCanRemoveAccount($acct,$_POST['delete_confirm_pass']??''))throw new RuntimeException();
+        $trackers=['workouts','nutrition_log','water_log','weight_log','sleep_log','progress_photos'];
+        // Verify all required tables before any MyISAM cleanup.
+        foreach($trackers as $t)fpQ("SELECT user_id FROM $t LIMIT 0");
+        foreach($trackers as $t)fpQ("DELETE FROM $t WHERE user_id=?",$uid);
+        fpCleanup($uid);
+        if(fpQ('DELETE FROM users WHERE id=?',$uid)->affected_rows!==1 || !$conn->commit())throw new RuntimeException();
+    }catch(Throwable $e){
+        $conn->rollback();$message='Deletion failed. Check your password. Admins must transfer their role first.';
+    }
+    if(!$message){
+        foreach(glob(__DIR__.'/uploads/*')?:[] as $file){
+            if(preg_match('/^(?:vault_'.$uid.'_[a-f0-9]{32}|user_'.$uid.'(?:_[a-f0-9]{16})?)\.(jpg|jpeg|gif|png|webp|mp4|webm|mov)$/i',basename($file))&&!is_link($file)&&is_file($file))@unlink($file);
+        }
+        $_SESSION=[];session_destroy();header('Cache-Control: no-store');
+        ?><!doctype html><html lang="en"><title>Account deleted</title><p>Account deleted. <a href="login.php">Sign in</a></p>
+        <script>
+        const uid=<?= (int)$uid ?>,dir=location.pathname.replace(/[^/]+$/,'');
+        try{
+            for(const store of [localStorage,sessionStorage]){
+                for(const k of Object.keys(store)){
+                    if(k==='fp-inbox:'+dir+'inbox.php:'+uid||k==='fp-layout:'+dir+'dashboard.php:'+uid||k.startsWith('fp-journal:'+dir+'workout_journal.php:'+uid+':')||k.startsWith('fitnesspro:'+dir+'nutrition_log.php:'+uid+':'))store.removeItem(k);
+                }
+            }
+        }catch{}
+        location.replace('login.php');
+        </script></html><?php exit;
     }
 }
 ?>
@@ -224,10 +230,10 @@ if (isset($_POST['delete_account'])) {
 <link rel="stylesheet" href="premium-athletic.css">
 
 <link rel="stylesheet" href="cinematic-ui.css">
-</head>
+<link rel="stylesheet" href="fp-ui.css?v=1"><script defer src="fp-ui.js?v=1"></script></head>
 <body class="fp-cinema fp-workspace fp-settings"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-dashboard-return" href="dashboard.php"><span aria-hidden="true">&#8592;</span> Dashboard</a><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
-    <div class="container">
+    <div class="container"><div class="fp-actions"><a class="fp-chip" href="hub.php?tab=blocked">Blocked members</a><a class="fp-chip" href="forgot.php">Recovery code</a><a class="fp-chip" href="contact.php">Send feedback</a></div>
         <div class="header">
             <h1><i class="fa-solid fa-gear"></i> Settings</h1>
             <p>Manage Your Account and Data</p>
@@ -243,9 +249,9 @@ if (isset($_POST['delete_account'])) {
         <!-- 1. DATA EXPORT -->
         <div class="card">
             <h2><i class="fa-solid fa-download"></i> Export Data</h2>
-            <p style="color:#94a3b8; margin-bottom:20px; font-size:0.85rem;">Download your workout history.</p>
+            <p style="color:#94a3b8; margin-bottom:20px; font-size:0.85rem;">Choose a log for CSV. PDF includes workout history only.</p>
             
-            <form id="exportForm">
+            <form id="exportForm"><label for="dataset">CSV log</label><select id="dataset" class="fp-chip"><?php foreach($exports as $k=>$v):?><option value="<?=$k?>"><?=$v?></option><?php endforeach;?></select>
                 <label>File Format</label>
                 <div class="format-selector">
                     <input type="radio" name="format" id="fmt_csv" value="csv" checked>
@@ -291,7 +297,7 @@ if (isset($_POST['delete_account'])) {
 
             <!-- HIDDEN FORM -->
             <div id="deleteFormContainer" style="display:none; margin-top:20px; border-top:1px solid rgba(231,76,60,0.2); padding-top:20px;">
-                <form method="post" onsubmit="return confirm('Delete your account permanently? This cannot be undone.');">
+                <form method="post" data-ask="Delete your account permanently? This cannot be undone.">
 <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8'); ?>">
                     <label>Reason for leaving (Optional)</label>
                     <input type="text" name="delete_reason" placeholder="Briefly explain your departure...">
@@ -333,7 +339,7 @@ if (isset($_POST['delete_account'])) {
             const btn = document.querySelector('.btn-green');
             
             if (format === 'csv') {
-                window.location.href = 'settings.php?export_format=csv';
+                window.location.href = 'settings.php?export_format=csv&dataset='+document.getElementById('dataset').value;
             } else if (format === 'pdf') {
                 const originalText = btn.innerHTML;
                 btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
@@ -344,7 +350,7 @@ if (isset($_POST['delete_account'])) {
                     const data = await response.json();
 
                     if(data.length === 0) {
-                        alert("No performance logs found to export!");
+                        fpAlert("No performance logs found to export!");
                         return;
                     }
 
@@ -386,7 +392,7 @@ if (isset($_POST['delete_account'])) {
                     
                 } catch (error) {
                     console.error(error);
-                    alert("System Link Failure: Could not generate PDF.");
+                    fpAlert("System Link Failure: Could not generate PDF.");
                 } finally {
                     btn.innerHTML = originalText;
                     btn.disabled = false;

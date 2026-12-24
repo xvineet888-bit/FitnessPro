@@ -26,10 +26,14 @@
         <p>We collect your username, email, and fitness data (weight, workouts, nutrition) to provide analytics and tracking features.</p>
 
         <h2>2. Data Security</h2>
-        <p>Your passwords are encrypted using industry-standard hashing. We do not sell your personal data to third parties.</p>
+        <p>We store password hashes. We do not sell your personal data to third parties.</p>
 
         <h2>3. Third Parties</h2>
-        <p>We use external libraries like Chart.js for visualization and FontAwesome for icons. These do not access your personal fitness data.</p>
+        <p>We use external libraries like Chart.js for visualization and FontAwesome for icons. When you request an AI estimate, your food description is sent to Google Gemini. Manual entries do not need that service.</p>
+        <h2>4. Community and support</h2>
+        <p>Standard profiles are visible to signed-in members. Previously restricted profiles stay hidden. You can block individual members. Sharing progress photos and milestones is optional. Admins can review reports, support messages and member data for moderation. We store your follows, interactions, notifications and submitted tickets.</p>
+        <p><strong>Direct messages.</strong> FitnessPro admins can read any conversation and view attachments, including photos, videos and voice notes, for moderation. The review tool is read-only. We log who opened each conversation, when and why.</p>
+        <h2>5. Device storage</h2><p>Your device can store templates, favourites, recent food estimates and dashboard preferences. Clear site data on shared devices. Backups and moderation records may remain after account deletion.</p>
 
         <br>
         <a href="index.php">&larr; Back to Landing Page</a>

@@ -48,6 +48,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 session_regenerate_id(true);
                 unset($_SESSION['login_attempts']);
                 $_SESSION['user_id'] = (int)$user['id'];
+                $_SESSION['fp_version']=hash('sha256',$user['password']);
                 $_SESSION['username'] = $user['username'];
                 $_SESSION['role'] = $user['role'];
                 header("Location: dashboard.php");
@@ -203,8 +204,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 </div>
             </div>
 
-            <button type="submit" class="btn-login">login</button>
-        </form>
+            <?php if(isset($_GET["reset"]))echo "<p>Password reset. Sign in again.</p>";?><button type="submit" class="btn-login">login</button>
+        </form><p><a style="color:#c5f467" href="forgot.php">Forgot password?</a></p>
 
         <div class="footer">
             Don't have an account? <a href="register.php">Register</a>

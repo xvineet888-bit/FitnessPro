@@ -13,7 +13,10 @@ if (!isset($_SESSION['user_id'])) {
 
 $user_id = $_SESSION['user_id'];
 $today = date('Y-m-d');
-$message = "";
+$message = '';
+if (isset($_GET['added'])) $message = 'Hydrated! +' . (int)$_GET['added'] . ' ml';
+if (($_GET['msg'] ?? '') === 'removed') $message = 'Last entry removed.';
+if (($_GET['msg'] ?? '') === 'empty') $message = 'No entries today.';
 
 // --- 1. HANDLE ACTIONS (ADD / DELETE) ---
 
@@ -23,7 +26,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['amt'])) {
     if ($amt > 0) {
         $sql = "INSERT INTO water_log (user_id, amount_ml, date_logged) VALUES ('$user_id', '$amt', '$today')";
         if (mysqli_query($conn, $sql)) {
-            $message = "Hydrated! +{$amt}ml";
+            header("Location: water_log.php?added=$amt", true, 303);
+            exit;
         }
     }
 }
@@ -42,7 +46,8 @@ if (isset($_POST['delete'])) {
 if (isset($_POST['undo'])) {
     $sql_undo = "DELETE FROM water_log WHERE user_id = '$user_id' AND date_logged = '$today' ORDER BY id DESC LIMIT 1";
     if (mysqli_query($conn, $sql_undo)) {
-        $message = "Last entry removed.";
+        header('Location: water_log.php?msg=' . (mysqli_affected_rows($conn) ? 'removed' : 'empty'), true, 303);
+        exit;
     }
 }
 
@@ -59,7 +64,7 @@ $row_today = mysqli_fetch_assoc($res_today);
 $current_intake = $row_today['total'] ?? 0;
 
 // Dynamic Goal Calculation
-$sql_weight = "SELECT weight FROM weight_log WHERE user_id='$user_id' ORDER BY date_logged DESC LIMIT 1";
+$sql_weight = "SELECT weight FROM weight_log WHERE user_id='$user_id' ORDER BY date_logged DESC, id DESC LIMIT 1";
 $res_weight = mysqli_query($conn, $sql_weight);
 $weight_row = mysqli_fetch_assoc($res_weight);
 $weight = $weight_row ? $weight_row['weight'] : 70; 
@@ -69,17 +74,22 @@ if ($goal < 1500) $goal = 2500;
 $percentage = min(100, ($current_intake / $goal) * 100);
 
 // Weekly Chart Data (Aggregated by Date)
-$sql_chart = "SELECT date_logged, SUM(amount_ml) as daily_total 
-              FROM water_log 
-              WHERE user_id='$user_id' 
-              GROUP BY date_logged 
-              ORDER BY date_logged ASC LIMIT 7";
+$sql_chart = "SELECT DATE(date_logged) AS day_key, SUM(amount_ml) AS daily_total
+              FROM water_log WHERE user_id='$user_id'
+              AND date_logged >= CURDATE() - INTERVAL 6 DAY
+              AND date_logged < CURDATE() + INTERVAL 1 DAY
+              GROUP BY DATE(date_logged)";
 $res_chart = mysqli_query($conn, $sql_chart);
+$totals = [];
+while ($res_chart && ($row = mysqli_fetch_assoc($res_chart))) {
+    $totals[$row['day_key']] = (float)$row['daily_total'];
+}
 $chart_labels = [];
 $chart_data = [];
-while($c_row = mysqli_fetch_assoc($res_chart)) {
-    $chart_labels[] = date('D', strtotime($c_row['date_logged']));
-    $chart_data[] = (int)$c_row['daily_total'];
+for ($offset = 6; $offset >= 0; --$offset) {
+    $day = strtotime("-$offset days", strtotime('today'));
+    $chart_labels[] = date('D', $day);
+    $chart_data[] = $totals[date('Y-m-d', $day)] ?? 0;
 }
 
 // Recent Logs List
@@ -214,7 +224,7 @@ $res_recent = mysqli_query($conn, $sql_recent);
 <link rel="stylesheet" href="premium-athletic.css">
 
 <link rel="stylesheet" href="cinematic-ui.css">
-</head>
+<link rel="stylesheet" href="fp-ui.css?v=1"><script defer src="fp-ui.js?v=1"></script></head>
 <body class="fp-cinema fp-workspace fp-water_log"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-dashboard-return" href="dashboard.php"><span aria-hidden="true">&#8592;</span> Dashboard</a><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="msg-toast"><?php echo $message; ?></div>
@@ -286,7 +296,7 @@ $res_recent = mysqli_query($conn, $sql_recent);
                             </td>
                             <td style="font-weight:bold; color:#3498db;"><?php echo $row['amount_ml']; ?> ml</td>
                             <td style="text-align:right;">
-                                <form method="post" action="water_log.php" style="display:inline"><input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>"><button type="submit" name="delete" value="<?php echo (int)$row['id']; ?>" class="btn-del" onclick="return confirm('Delete this record?');">
+                                <form method="post" action="water_log.php" style="display:inline"><input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>"><button type="submit" name="delete" value="<?php echo (int)$row['id']; ?>" class="btn-del" data-ask="Delete this record?">
                                     <i class="fa-solid fa-trash-can"></i>
                                 </button></form>
                             </td>

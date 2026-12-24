@@ -13,6 +13,7 @@ if (!isset($_SESSION['user_id'])) {
 $user_id = $_SESSION['user_id'];
 $message = "";
 $msg_type = "success";
+if (isset($_GET['added'])) $message = 'Supplement added to inventory.';
 
 // --- DATABASE INTEGRITY CHECK (Prevents 500 Errors) ---
 $table_check = mysqli_query($conn, "SHOW TABLES LIKE 'supplements'");
@@ -30,11 +31,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['add_supp'])) {
         $total = (float)$_POST['total_servings'];
         $dose = (float)$_POST['daily_dosage'];
 
-        if (!empty($name) && $total > 0) {
+        if (trim($name) === '' || $total <= 0 || $dose <= 0 || $dose > $total) {
+            $message = 'Enter a name and a positive dose within your supply.';
+            $msg_type = 'error';
+        } else {
             $sql = "INSERT INTO supplements (user_id, name, total_servings, remaining_servings, daily_dosage) 
                     VALUES ('$user_id', '$name', '$total', '$total', '$dose')";
             if (mysqli_query($conn, $sql)) {
-                $message = "Supplement added to inventory.";
+                header('Location: supplements.php?added=1', true, 303);
+                exit;
             } else {
                 $message = "Unable to save data.";
                 $msg_type = "error";
@@ -51,7 +56,7 @@ if (isset($_POST['consume']) && $db_ready) {
     $res = mysqli_query($conn, "SELECT daily_dosage FROM supplements WHERE id='$supp_id' AND user_id='$user_id'");
     if ($res && $row = mysqli_fetch_assoc($res)) {
         $dose = $row['daily_dosage'];
-        mysqli_query($conn, "UPDATE supplements SET remaining_servings = remaining_servings - $dose WHERE id='$supp_id' AND remaining_servings >= $dose");
+        mysqli_query($conn, "UPDATE supplements SET remaining_servings = remaining_servings - $dose WHERE id='$supp_id' AND user_id='$user_id' AND daily_dosage > 0 AND remaining_servings >= $dose");
         header("Location: supplements.php");
         exit();
     }
@@ -219,7 +224,7 @@ if ($db_ready) {
 <link rel="stylesheet" href="premium-athletic.css">
 
 <link rel="stylesheet" href="cinematic-ui.css">
-</head>
+<link rel="stylesheet" href="fp-ui.css?v=1"><script defer src="fp-ui.js?v=1"></script></head>
 <body class="fp-cinema fp-workspace fp-supplements"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-dashboard-return" href="dashboard.php"><span aria-hidden="true">&#8592;</span> Dashboard</a><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="container">
@@ -292,10 +297,10 @@ if ($db_ready) {
                         <?php endif; ?>
 
                         <div class="controls">
-                            <form method="post" action="supplements.php" style="display:inline"><input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>"><button type="submit" name="consume" value="<?php echo (int)$row['id']; ?>" class="btn-take">
+                            <form method="post" action="supplements.php" style="display:inline"><input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>"><button type="submit" name="consume" value="<?php echo (int)$row['id']; ?>" class="btn-take" <?= $row['daily_dosage'] <= 0 || $row['remaining_servings'] < $row['daily_dosage'] ? 'disabled style="opacity:.45;cursor:not-allowed" title="Insufficient supply"' : '' ?>>
                                 <i class="fa-solid fa-plus"></i> Take Dose
                             </button></form>
-                            <form method="post" action="supplements.php" style="display:inline"><input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>"><button type="submit" name="delete" value="<?php echo (int)$row['id']; ?>" class="btn-del" onclick="return confirm('Remove supplement?');">
+                            <form method="post" action="supplements.php" style="display:inline"><input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>"><button type="submit" name="delete" value="<?php echo (int)$row['id']; ?>" class="btn-del" data-ask="Remove supplement?">
                                 <i class="fa-solid fa-trash-can"></i>
                             </button></form>
                         </div>

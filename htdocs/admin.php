@@ -222,6 +222,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['admin_action'])) {
                 }
                 mysqli_stmt_close($media_stmt);
 
+                fpCleanup($tid);
                 // 3. Database Deletions
                 $d1 = mysqli_prepare($conn, "DELETE FROM progress_photos WHERE user_id = ?");
                 if (!$d1) throw new Exception("Prepare d1 failed");
@@ -318,25 +319,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['admin_action'])) {
                 mysqli_stmt_close($stmt);
             }
         } elseif ($act === 'reset_pass') {
-            // FIX ISSUE 2: Generate temp token & set forced password reset flag
-            $temp_pass = bin2hex(random_bytes(6)); // 12-char secure random token
-            $new_hash = password_hash($temp_pass, PASSWORD_BCRYPT);
-            
-            // Set password and mark must_change_password flag
-            $stmt = mysqli_prepare($conn, "UPDATE users SET password = ?, must_change_password = 1 WHERE id = ?");
-            if ($stmt) {
-                mysqli_stmt_bind_param($stmt, "si", $new_hash, $tid);
-                if (mysqli_stmt_execute($stmt)) {
-                    log_admin_action($conn, $user_id, 'RESET_PASS', $tid, "Generated One-Time Temp Password with Required Change Flag");
-                    $_SESSION['temp_pass_notice'] = [
-                        'user_id' => $tid,
-                        'token' => $temp_pass
-                    ];
-                    header("Location: admin.php?success=pass_reset");
-                    exit();
-                }
-                mysqli_stmt_close($stmt);
-            }
+            $temp_pass=fpIssueCode($tid,1);
+            log_admin_action($conn,$user_id,'RESET_PASS',$tid,'Issued a one-hour recovery code');
+            $_SESSION['temp_pass_notice']=['user_id'=>$tid,'token'=>$temp_pass];
+            header('Location: admin.php?success=pass_reset');exit;
         }
     }
 }
@@ -382,7 +368,7 @@ $logs_res = mysqli_query($conn, "SELECT l.*, u.username as admin_name, t.usernam
                                  FROM admin_activity_logs l 
                                  LEFT JOIN users u ON l.admin_id = u.id 
                                  LEFT JOIN users t ON l.target_user_id = t.id 
-                                 ORDER BY l.created_at DESC LIMIT 20");
+                                 ORDER BY l.created_at DESC LIMIT 100");
 
 // Search & Pagination Setup
 $filter = $_GET['filter'] ?? 'all';
@@ -568,14 +554,14 @@ if ($stmt_all) {
 <link rel="stylesheet" href="premium-athletic.css">
 
 <link rel="stylesheet" href="cinematic-ui.css">
-</head>
+<link rel="stylesheet" href="fp-ui.css?v=1"><script defer src="fp-ui.js?v=1"></script></head>
 <body class="fp-cinema fp-admin">
 
     <div class="layout-wrapper">
         <header class="top-bar">
             <a class="fp-dashboard-return" href="dashboard.php"><span aria-hidden="true">&#8592;</span> Dashboard</a>
             <div class="logo-area">
-                <h1>Fitness<span>Pro</span> Admin</h1>
+                <h1>Fitness<span>Pro</span> Admin</h1><a class="fp-chip" href="chat-review.php">Chat review</a> <a class="fp-chip" href="hub.php?tab=queue">Reports &amp; feedback (<?=fpOne("SELECT COUNT(*) n FROM fp_tickets WHERE closed=0")["n"]?>)</a>
             </div>
             <div class="time-area" style="display:flex; align-items:center; gap:20px;">
                 <div id="clock"></div>
@@ -659,11 +645,11 @@ if ($stmt_all) {
 
             <?php if (isset($_SESSION['temp_pass_notice'])): ?>
                 <div class="banner-alert banner-success" style="flex-direction:column; align-items:flex-start;">
-                    <div><i class="fa-solid fa-key"></i> <strong>One-Time Password Token Generated:</strong></div>
+                    <div><i class="fa-solid fa-key"></i> <strong>One-time recovery code</strong></div>
                     <div style="font-family:'JetBrains Mono'; font-size:1.1rem; background:rgba(0,0,0,0.5); padding:8px 15px; border-radius:8px; margin-top:5px; border:1px solid var(--success);">
-                        User ID <?php echo (int)$_SESSION['temp_pass_notice']['user_id']; ?> Token: <strong><?php echo htmlspecialchars($_SESSION['temp_pass_notice']['token']); ?></strong>
+                        User ID <?php echo (int)$_SESSION['temp_pass_notice']['user_id']; ?> Code: <strong style="overflow-wrap:anywhere"><?php echo htmlspecialchars($_SESSION['temp_pass_notice']['token']); ?></strong>
                     </div>
-                    <small style="margin-top:5px; color:#cbd5e1;">Provide this temporary token to the user. User will be forced to set a new password on their next login.</small>
+                    <small style="margin-top:5px; color:#cbd5e1;">Verify identity first. Send privately for use on Forgot password within one hour.</small>
                 </div>
                 <?php unset($_SESSION['temp_pass_notice']); ?>
             <?php endif; ?>
@@ -753,11 +739,11 @@ if ($stmt_all) {
                                                 <?php if((int)$u['id'] !== $user_id): ?>
                                                     <a href="view_user.php?id=<?php echo (int)$u['id']; ?>" class="act-btn" title="View Profile"><i class="fa-solid fa-eye"></i></a>
                                                     
-                                                    <form method="POST" action="admin.php" class="act-form" onsubmit="return confirm('Generate secure temporary access token for this account?');">
+                                                    <form method="POST" action="admin.php" class="act-form" data-ask="Have you verified this member’s identity? Issue a one-hour password recovery code?">
                                                         <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>">
                                                         <input type="hidden" name="target_id" value="<?php echo (int)$u['id']; ?>">
                                                         <input type="hidden" name="admin_action" value="reset_pass">
-                                                        <button type="submit" class="act-btn" title="Generate Temp Token"><i class="fa-solid fa-key"></i></button>
+                                                        <button type="submit" class="act-btn" title="Issue recovery code"><i class="fa-solid fa-key"></i></button>
                                                     </form>
 
                                                     <form method="POST" action="admin.php" class="act-form">
@@ -774,7 +760,7 @@ if ($stmt_all) {
                                                         <button type="submit" class="act-btn" title="Ban or Unban User"><i class="fa-solid fa-user-<?php echo $u['is_banned'] ? 'check' : 'slash'; ?>"></i></button>
                                                     </form>
 
-                                                    <form method="POST" action="admin.php" class="act-form" onsubmit="return confirm('Permanently delete this user and their files?');">
+                                                    <form method="POST" action="admin.php" class="act-form" data-ask="Permanently delete this user and their files?">
                                                         <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>">
                                                         <input type="hidden" name="target_id" value="<?php echo (int)$u['id']; ?>">
                                                         <input type="hidden" name="admin_action" value="delete">

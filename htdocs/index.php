@@ -334,6 +334,20 @@ body.fp-index{background:#101010;color:#f5f5f5;overflow-x:clip} .fp-index nav{po
 .hero .hero-content {position:relative; z-index:1}
 @media(max-width:600px){.hero .fp-hero-slide{background-position:65% center}}
 </style>
+<link rel="manifest" href="./fitnesspro.json" crossorigin="use-credentials">
+<link rel="apple-touch-icon" href="./fp-180.png">
+<link rel="icon" type="image/png" href="./fp-192.png">
+<meta name="theme-color" content="#101210">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FitnessPro">
+<script defer src="./fp-install.js"></script>
+<style>
+#fp-install[hidden]{display:none!important}
+#fp-install{display:inline-flex;align-items:center;justify-content:center;gap:9px;font:600 14px/1.4 system-ui;color:#c5f467;background:#151914;border:1px solid #52663b;padding:12px 16px;cursor:pointer;border-radius:10px;min-height:44px;margin:10px 4px;vertical-align:middle}
+#navigation #fp-install{display:flex;width:calc(100% - 8px)}
+#fp-install:hover,#fp-install:focus-visible{color:#101210;background:#c5f467}
+@media(display-mode:standalone){#fp-install{display:none!important}}
+</style>
 </head>
 <body class="fp-cinema fp-index">
 
@@ -353,7 +367,7 @@ body.fp-index{background:#101010;color:#f5f5f5;overflow-x:clip} .fp-index nav{po
             <h1>Build Your <br><span class="gradient-text">Fitness Routine</span></h1>
             <p class="subhead">Track workouts, manage nutrition and monitor your fitness progress in one place.</p>
             
-            <a href="register.php" class="btn-primary">Get Started</a>
+            <a href="register.php" class="btn-primary">Get Started</a><button type="button" id="fp-install" hidden><i aria-hidden="true" class="fa-solid fa-download"></i> Install FitnessPro</button>
 
             <div class="stat-pill">
                 <div class="dot"></div>
@@ -399,11 +413,7 @@ body.fp-index{background:#101010;color:#f5f5f5;overflow-x:clip} .fp-index nav{po
             <div class="footer-brand">
                 <h3 class="logo"><i class="fa-solid fa-bolt-lightning"></i> <span class="wordmark">FITNESS<b>PRO</b></span></h3>
                 <p>Leading the digital revolution in athletic tracking. We provide the tools; you provide the discipline. Elevate your performance to the elite level.</p>
-                <div class="social-links">
-                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
-                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
-                </div>
+                
             </div>
             
             <div class="footer-col">
@@ -418,9 +428,9 @@ body.fp-index{background:#101010;color:#f5f5f5;overflow-x:clip} .fp-index nav{po
             <div class="footer-col">
                 <h4>Optimization</h4>
                 <ul>
-                    <li><a href="login.php">Hypertrophy</a></li>
-                    <li><a href="login.php">Fat Loss</a></li>
-                    <li><a href="login.php">Peak Strength</a></li>
+                    <li><a href="muscle_gain.php">Hypertrophy</a></li>
+                    <li><a href="weight_loss.php">Fat Loss</a></li>
+                    <li><a href="onerepmax.php">Peak Strength</a></li>
                 </ul>
             </div>
 
@@ -429,7 +439,7 @@ body.fp-index{background:#101010;color:#f5f5f5;overflow-x:clip} .fp-index nav{po
                 <ul>
                     <li><a href="javascript:void(0)" onclick="toggleFAQ(true)">Fitness FAQ</a></li>
                     <li><a href="leaderboard.php">Global Rankings</a></li>
-                    <li><a href="dashboard.php">Community</a></li>
+                    <li><a href="community.php">Community</a></li>
                 </ul>
             </div>
         </div>

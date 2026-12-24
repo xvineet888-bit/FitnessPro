@@ -20,4 +20,6 @@ htdocs/uploads/*
 *.log
 
 # Editor settings
-.vscode/
+.vscode/htdocs/layout-check.php
+
+htdocs/layout-check.php
