@@ -27,8 +27,8 @@ if($mutation){
     }
 }
 ?>
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Account recovery | FitnessPro</title><link rel="stylesheet" href="fp-ui.css"></head>
-<body style="background:#101010;color:white;font-family:system-ui"><main class="fp-room"><section><h1><?=$me?'Recovery code':'Reset password'?></h1>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Account recovery | FitnessPro</title><link rel="stylesheet" href="fp-ui.css"><link rel="stylesheet" href="fp-finish.css?v=20261225"></head>
+<body class="fp-finish-recovery" style="background:#101010;color:white;font-family:system-ui"><main class="fp-room"><section><h1><?=$me?'Recovery code':'Reset password'?></h1>
 <?php if($code):?><p>Save this single-use code in your password manager now. It expires in 30 days or when your password changes.</p><code style="user-select:all"><?=fpH($code)?></code>
 <?php else:?><p role="status"><?=fpH($error)?></p>
 <form method="post"><?=fpToken()?>

@@ -284,7 +284,7 @@ body.fp-workout_journal{padding-bottom:calc(165px + env(safe-area-inset-bottom))
 #pr-overlay{z-index:2000}
 @media(max-width:520px){#timerDock{flex-direction:column;gap:4px;padding:8px}#timerDock .t-btn{padding:6px 7px}.fp-workout_journal .log-panel{padding:15px}.wj-line>input,.wj-line>select{flex-basis:100%}}
 </style>
-<link rel="stylesheet" href="fp-ui.css?v=1"><script defer src="fp-ui.js?v=1"></script></head>
+<link rel="stylesheet" href="fp-ui.css?v=1"><script defer src="fp-ui.js?v=1"></script><link rel="stylesheet" href="fp-finish.css?v=20261225"></head>
 <body class="fp-cinema fp-workspace fp-workout_journal"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-dashboard-return" href="dashboard.php"><span aria-hidden="true">&#8592;</span> Dashboard</a><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <!-- NEW PERSONAL RECORD CELEBRATION Overlay -->

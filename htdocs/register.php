@@ -194,7 +194,7 @@ if ($closed) {
 <link rel="stylesheet" href="premium-athletic.css">
 
 <link rel="stylesheet" href="cinematic-ui.css?v=3">
-</head>
+<link rel="stylesheet" href="fp-finish.css?v=20261225"></head>
 <body class="fp-cinema fp-register"><aside class="fp-auth-art"><a href="index.php" class="fp-brand">FITNESS<span>PRO</span></a><div><small>YOUR FITNESS JOURNEY</small><h1>Build a stronger you.</h1><p>Train. Recover. Repeat.</p></div></aside>
 
     <div class="register-card">

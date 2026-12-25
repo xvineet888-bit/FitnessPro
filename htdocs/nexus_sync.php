@@ -348,8 +348,8 @@ dialog input,dialog textarea{width:100%;margin:8px 0}.actions{flex-wrap:wrap;mar
 #lightbox{width:min(900px,95vw);padding:10px}#lightbox img{width:100%;max-height:71dvh;object-fit:contain}
 #empty{text-align:center;margin:16vh auto;color:var(--dim)}
 @media(max-width:540px){header{gap:5px;padding:9px 6px}header img{width:38px;height:38px}.ico{width:36px;height:38px}.dock{gap:2px;padding-inline:5px}.dock textarea{padding:8px 10px}.bubble{max-width:84%}.bar{padding:7px;gap:3px}.bar input{padding:8px}}
-</style></head>
-<body><main id="room" data-peer="<?=$peer?>" data-me="<?=$me?>" data-limit="<?=dmLimit()?>" data-token="<?=fpH($_SESSION['csrf_token'])?>">
+</style><link rel="stylesheet" href="fp-finish.css?v=20261225"></head>
+<body class="fp-finish-chat"><main id="room" data-peer="<?=$peer?>" data-me="<?=$me?>" data-limit="<?=dmLimit()?>" data-token="<?=fpH($_SESSION['csrf_token'])?>">
 <header><a class="ico" href="inbox.php" aria-label="Inbox" data-icon="back"></a>
 <img alt="" src="avatar.php?file=<?=rawurlencode($target['profile_pic']?:'default.png')?>">
 <a class="name" href="view_athlete.php?id=<?=$peer?>"><b id="person"><?=fpH($target['username'])?></b><span id="presence">Connecting…</span></a>

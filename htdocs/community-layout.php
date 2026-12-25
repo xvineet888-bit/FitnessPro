@@ -15,7 +15,7 @@ function clubStart($tab){
 ?>
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?=fpH($title[$tab])?> | FitnessPro</title>
-<link rel="stylesheet" href="cinematic-ui.css"><link rel="stylesheet" href="fp-ui.css?v=2"><link rel="stylesheet" href="community-layout.css?v=1"><script defer src="fp-ui.js?v=24"></script></head>
+<link rel="stylesheet" href="cinematic-ui.css"><link rel="stylesheet" href="fp-ui.css?v=2"><link rel="stylesheet" href="community-layout.css?v=1"><script defer src="fp-ui.js?v=24"></script><link rel="stylesheet" href="fp-finish.css?v=20261225"></head>
 <body class="fp-cinema fp-workspace club"><nav class="fp-nav" aria-label="FitnessPro">
 <a href="dashboard.php" class="fp-dashboard-return">← Dashboard</a><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a>
 <div class="fp-links"><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php" aria-current="page">Community</a></div>

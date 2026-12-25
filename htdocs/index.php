@@ -348,7 +348,7 @@ body.fp-index{background:#101010;color:#f5f5f5;overflow-x:clip} .fp-index nav{po
 #fp-install:hover,#fp-install:focus-visible{color:#101210;background:#c5f467}
 @media(display-mode:standalone){#fp-install{display:none!important}}
 </style>
-</head>
+<link rel="stylesheet" href="fp-finish.css?v=20261225"></head>
 <body class="fp-cinema fp-index">
 
     <!-- Nav -->

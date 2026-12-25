@@ -287,7 +287,7 @@ $nonce = htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES,'UTF-8');
 #source{overflow-wrap:anywhere}
 @media(max-width:650px){.fp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ai-box,#ai-preview{padding:14px}.ai-controls{flex-wrap:wrap}.fp-tools .fp-line #measure{flex-basis:100%}.fp-tools button:not(.btn-ai){padding:10px}}
 </style>
-<link rel="stylesheet" href="fp-ui.css?v=1"><script defer src="fp-ui.js?v=1"></script></head>
+<link rel="stylesheet" href="fp-ui.css?v=1"><script defer src="fp-ui.js?v=1"></script><link rel="stylesheet" href="fp-finish.css?v=20261225"></head>
 <body class="fp-cinema fp-workspace fp-nutrition_log"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-dashboard-return" href="dashboard.php"><span aria-hidden="true">&#8592;</span> Dashboard</a><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="container">

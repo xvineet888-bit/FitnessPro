@@ -202,7 +202,7 @@ body.fp-inbox>.container{max-width:800px!important}
 #nothing,#inbox-status{color:#b3bcaf;text-align:center;margin:14px 0;font-size:14px}
 @media(max-width:520px){.chat-line .conv-card{padding:11px 6px;gap:8px}.chat-line .contact-name{font-size:14px}.chat-line .avatar{height:39px;width:39px}.chat-line{padding-right:5px}.chat-line .msg-preview{font-size:12px}}
 </style>
-</head>
+<link rel="stylesheet" href="fp-finish.css?v=20261225"></head>
 <body class="fp-cinema fp-workspace fp-inbox"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-dashboard-return" href="dashboard.php"><span aria-hidden="true">&#8592;</span> Dashboard</a><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
 <div class="container">

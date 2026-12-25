@@ -230,7 +230,7 @@ if(isset($_POST['delete_account']) && !isset($_POST['update_password'])){
 <link rel="stylesheet" href="premium-athletic.css">
 
 <link rel="stylesheet" href="cinematic-ui.css">
-<link rel="stylesheet" href="fp-ui.css?v=1"><script defer src="fp-ui.js?v=1"></script></head>
+<link rel="stylesheet" href="fp-ui.css?v=1"><script defer src="fp-ui.js?v=1"></script><link rel="stylesheet" href="fp-finish.css?v=20261225"></head>
 <body class="fp-cinema fp-workspace fp-settings"><nav class="fp-nav" aria-label="FitnessPro navigation"><a class="fp-dashboard-return" href="dashboard.php"><span aria-hidden="true">&#8592;</span> Dashboard</a><a class="fp-brand" href="dashboard.php">FITNESS<span>PRO</span></a><div class="fp-links"><a href="workout_journal.php">Training</a><a href="nutrition_log.php">Nutrition</a><a href="community.php">Community</a></div><a class="fp-account" href="profile.php">Profile</a></nav>
 
     <div class="container"><div class="fp-actions"><a class="fp-chip" href="hub.php?tab=blocked">Blocked members</a><a class="fp-chip" href="forgot.php">Recovery code</a><a class="fp-chip" href="contact.php">Send feedback</a></div>

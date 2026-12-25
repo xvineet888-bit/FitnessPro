@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="premium-athletic.css">
 
 <link rel="stylesheet" href="cinematic-ui.css">
-</head>
+<link rel="stylesheet" href="fp-finish.css?v=20261225"></head>
 <body class="fp-cinema fp-privacy">
     <nav class="fp-public-nav" aria-label="Public navigation"><a class="fp-brand" href="index.php">FITNESS<span>PRO</span></a><a href="index.php">Back to home</a></nav>
     <div class="container">
